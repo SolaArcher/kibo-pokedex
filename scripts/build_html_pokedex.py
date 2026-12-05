@@ -160,7 +160,7 @@ html_template = """<!DOCTYPE html>
       <h3>👑 主線／傳說與每週限次</h3>
       <ul class="rare-list">
         <li><b>主線贈送</b>：灰葉苗雞、菜雞、烏爾</li>
-        <li><b>傳說奇波</b>：柯瑞夏（NO.196）、阿瑪爾蒂亞（NO.197）<span class="rare-note">└ 每週二選一，共可捕捉 1 隻</span></li>
+        <li><b>傳說奇波</b>：柯瑞夏、阿瑪爾蒂亞<span class="rare-note">└ 每週二選一，共可捕捉 1 隻</span></li>
         <li><b>稀有奇波</b>：星雲伊歐、絨心布里尼<span class="rare-note">└ 每週限抓各 2 隻（每週一、週四刷新）</span></li>
       </ul>
     </div>
