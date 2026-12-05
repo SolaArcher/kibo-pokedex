@@ -71,7 +71,7 @@ for c in chains:
 
 out_dir = r"C:\Users\Sola\.gemini\antigravity\scratch\kibo_pokedex"
 os.makedirs(out_dir, exist_ok=True)
-out_html = os.path.join(out_dir, "kibo_pokedex.html")
+out_html = os.path.join(out_dir, "index.html")
 
 html_template = """<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -115,6 +115,8 @@ html_template = """<!DOCTYPE html>
   .kibo.owned { border-color: #22c55e; background: #14332a; }
   .kibo.owned::after { content: "✓"; position: absolute; top: 5px; right: 7px; background: #22c55e; color: #052e16; font-weight: bold; font-size: 11px; width: 18px; height: 18px; line-height: 18px; border-radius: 50%; }
   .kibo img { width: 78px; height: 78px; object-fit: contain; display: block; margin: 0 auto 4px; }
+  .kibo.kibo-bond { width: 210px; padding: 12px 14px; }
+  .kibo.kibo-bond img { width: 148px; height: 148px; margin: 0 auto 8px; image-rendering: -webkit-optimize-contrast; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45)); }
   .kibo .num { font-size: 11px; color: var(--muted); }
   .kibo .name { font-size: 14px; font-weight: bold; margin: 2px 0; }
   .kibo .elems { display: flex; justify-content: center; gap: 4px; margin-top: 3px; }
@@ -204,8 +206,8 @@ function render() {
       card.innerHTML = `
         <div class="chain-head"><span class="badge b-bond">💖 ${b.char} 好感度 6 取得（野外抓不到）</span></div>
         <div class="chain-flow">
-          <div class="kibo${owned.has(key) ? " owned" : ""}" style="width:168px;">
-            ${b.img ? `<img src="${b.img}" alt="${b.name}" />` : `<div style="height:78px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:12px;">待補圖</div>`}
+          <div class="kibo kibo-bond${owned.has(key) ? " owned" : ""}">
+            ${b.img ? `<img src="${b.img}" alt="${b.name}" />` : `<div style="height:148px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:12px;">待補圖</div>`}
             <div class="num">${b.num} · ${b.note}</div>
             <div class="name">${b.name}</div>
             <div class="elems">${b.elem.map(renderElem).join("")}</div>
@@ -351,10 +353,10 @@ render();
 </html>
 """
 
-with open(r"C:\Users\Sola\.gemini\antigravity\brain\a2ce1c78-b81e-4f05-85a2-b80a25cff8ec\scratch\extra_kibos.json", "r", encoding="utf-8") as f:
+with open(os.path.join(out_dir, "data", "extra_kibos.json"), "r", encoding="utf-8") as f:
     extra_data = json.load(f)
 
-with open(r"C:\Users\Sola\.gemini\antigravity\brain\a2ce1c78-b81e-4f05-85a2-b80a25cff8ec\scratch\elem_icons.json", "r", encoding="utf-8") as f:
+with open(os.path.join(out_dir, "data", "elem_icons.json"), "r", encoding="utf-8") as f:
     elem_icons = json.load(f)
 
 html_final = html_template.replace("__DATA__", json.dumps(chains, ensure_ascii=False)).replace("__EXTRA__", json.dumps(extra_data, ensure_ascii=False)).replace("__ELEM_ICONS__", json.dumps(elem_icons, ensure_ascii=False))
