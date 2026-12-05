@@ -137,6 +137,44 @@ html_template = """<!DOCTYPE html>
   .skill-card .sk-label { font-size: 13px; font-weight: bold; color: #fde68a; margin-bottom: 7px; }
   .skill-card img { width: 100%; max-width: 420px; height: auto; border-radius: 8px; display: block; }
   .home-kibo-wrap { padding-top: 10px; border-top: 1px dashed rgba(51,65,85,0.85); }
+  .elem-page { display: flex; flex-direction: column; gap: 18px; }
+  .elem-top-grid { display: grid; grid-template-columns: minmax(320px, 1.15fr) minmax(280px, 0.85fr); gap: 16px; }
+  @media (max-width: 820px) { .elem-top-grid { grid-template-columns: 1fr; } }
+  .elem-panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+  .elem-panel h2 { margin: 0 0 6px; font-size: 17px; color: #f8fafc; }
+  .elem-panel .ep-sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .elem-svg-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .elem-svg { width: 100%; max-width: 420px; height: auto; user-select: none; }
+  .elem-node { cursor: pointer; transition: opacity .15s; }
+  .elem-node:hover circle { stroke-width: 3.5; }
+  .elem-extras { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; padding-top: 8px; border-top: 1px dashed rgba(51,65,85,0.8); width: 100%; }
+  .elem-pill-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--border); background: var(--card2); color: var(--text); font-size: 13px; font-weight: bold; cursor: pointer; transition: .15s; }
+  .elem-pill-btn:hover { border-color: var(--accent); }
+  .elem-pill-btn.active { border-color: #38bdf8; background: #0c4a6e; box-shadow: 0 0 10px rgba(56,189,248,0.35); }
+  .elem-pill-btn img { width: 20px; height: 20px; border-radius: 50%; }
+  .elem-legend { display: flex; gap: 16px; font-size: 12px; color: #cbd5e1; justify-content: center; }
+  .elem-detail-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(51,65,85,0.75); }
+  .elem-detail-head img { width: 42px; height: 42px; border-radius: 50%; }
+  .elem-detail-head .ed-name { font-size: 20px; font-weight: bold; }
+  .elem-detail-row { background: rgba(15,23,42,0.55); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; border-left: 3px solid transparent; }
+  .elem-detail-row.strong { border-left-color: #22c55e; }
+  .elem-detail-row.weak { border-left-color: #ef4444; }
+  .elem-detail-row.neutral { border-left-color: #94a3b8; }
+  .elem-detail-row .ed-lbl { font-size: 14px; font-weight: bold; margin-bottom: 10px; color: #cbd5e1; }
+  .elem-detail-row.strong .ed-lbl { color: #4ade80; }
+  .elem-detail-row.weak .ed-lbl { color: #f87171; }
+  .elem-detail-row .el { font-size: 14px; padding: 4px 10px 4px 5px; gap: 5px; }
+  .elem-detail-row .el img { width: 20px; height: 20px; }
+  .elem-detail-note { font-size: 14.5px; line-height: 1.8; color: #f1f5f9; }
+  .elem-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .calc-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .calc-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .elem-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .elem-table th { text-align: left; padding: 9px 10px; color: #94a3b8; border-bottom: 1px solid var(--border); font-size: 12px; }
+  .elem-table td { padding: 9px 10px; border-bottom: 1px solid rgba(51,65,85,0.5); vertical-align: middle; }
+  .elem-table tr { cursor: pointer; transition: background .12s; }
+  .elem-table tbody tr:hover { background: rgba(56,189,248,0.08); }
+  .elem-table tbody tr.active-row { background: rgba(2,132,199,0.22); }
   .chain-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
   .kibo { background: var(--card2); border: 2px solid var(--border); border-radius: 10px; padding: 8px 10px; width: 132px; text-align: center; transition: .15s; position: relative; }
   .kibo:hover { border-color: var(--accent); transform: translateY(-2px); }
@@ -170,6 +208,7 @@ html_template = """<!DOCTYPE html>
   <div class="main-tabs">
     <button class="main-tab active" data-section="pokedex">📖 奇波圖鑑</button>
     <button class="main-tab" data-section="home">🏡 家園放置推薦</button>
+    <button class="main-tab" data-section="elem">⚡ 屬性相剋</button>
   </div>
 
   <div class="rare-wrap" id="rareWrap">
@@ -201,7 +240,7 @@ html_template = """<!DOCTYPE html>
   </div>
   </div>
 
-  <div class="controls">
+  <div class="controls" id="controlsBar">
     <input id="search" type="text" placeholder="搜尋奇波名稱、編號或屬性..." />
     <div id="pokedexFilters" style="display:flex;flex-wrap:wrap;gap:8px;">
       <button class="btn active" data-filter="all">全部 (66)</button>
@@ -237,6 +276,238 @@ function renderElem(e) {
 let owned = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
 let section = "pokedex";
 let filter = "all";
+let selectedElem = "火";
+let enemyElems = [];
+
+const ELEM_RULES = {
+  "火": { strong: ["冰", "木"], weak: ["水", "地"], color: "#ff6b6b" },
+  "冰": { strong: ["木", "雷"], weak: ["火", "風"], color: "#22d3ee" },
+  "木": { strong: ["風", "水"], weak: ["火", "冰"], color: "#a3e635" },
+  "風": { strong: ["地", "冰"], weak: ["雷", "木"], color: "#fb923c" },
+  "地": { strong: ["雷", "火"], weak: ["風", "水"], color: "#d97742" },
+  "雷": { strong: ["水", "風"], weak: ["地", "冰"], color: "#818cf8" },
+  "水": { strong: ["火", "地"], weak: ["雷", "木"], color: "#60a5fa" },
+  "光": { strong: ["暗"], weak: ["暗"], color: "#facc15" },
+  "暗": { strong: ["光"], weak: ["光"], color: "#c084fc" },
+  "無": { strong: [], weak: [], color: "#94a3b8" }
+};
+const RING_ELEMS = ["火", "冰", "木", "風", "地", "雷", "水"];
+
+function renderElemPage(list) {
+  const wrap = document.createElement("div");
+  wrap.className = "elem-page";
+
+  // 1. Build interactive 7-node SVG ring
+  const cx = 200, cy = 185, R = 132;
+  const pos = {};
+  RING_ELEMS.forEach((e, i) => {
+    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 7;
+    pos[e] = { x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang) };
+  });
+
+  const cur = ELEM_RULES[selectedElem];
+  let edgesSvg = "";
+  if (RING_ELEMS.includes(selectedElem)) {
+    // Draw subtle base ring
+    for (let i = 0; i < 7; i++) {
+      const a = pos[RING_ELEMS[i]], b = pos[RING_ELEMS[(i + 1) % 7]];
+      edgesSvg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="rgba(148,163,184,0.16)" stroke-width="1.5" />`;
+    }
+    const drawArrow = (from, to, color, dashed) => {
+      const p1 = pos[from], p2 = pos[to];
+      const dx = p2.x - p1.x, dy = p2.y - p1.y;
+      const dist = Math.hypot(dx, dy);
+      const sx = p1.x + (dx / dist) * 30, sy = p1.y + (dy / dist) * 30;
+      const ex = p2.x - (dx / dist) * 33, ey = p2.y - (dy / dist) * 33;
+      const marker = color === "#22c55e" ? "url(#arrGreen)" : "url(#arrRed)";
+      return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${color}" stroke-width="3" ${dashed ? 'stroke-dasharray="6,4"' : ""} marker-end="${marker}" />`;
+    };
+    cur.strong.forEach(t => { edgesSvg += drawArrow(selectedElem, t, "#22c55e", false); });
+    cur.weak.forEach(s => { edgesSvg += drawArrow(s, selectedElem, "#ef4444", true); });
+  } else {
+    for (let i = 0; i < 7; i++) {
+      const a = pos[RING_ELEMS[i]], b = pos[RING_ELEMS[(i + 1) % 7]];
+      edgesSvg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="rgba(148,163,184,0.14)" stroke-width="1.5" />`;
+    }
+  }
+
+  let nodesSvg = "";
+  RING_ELEMS.forEach(e => {
+    const p = pos[e];
+    const isSel = e === selectedElem;
+    const isRel = isSel || cur.strong.includes(e) || cur.weak.includes(e);
+    const op = (!RING_ELEMS.includes(selectedElem) || isRel) ? 1 : 0.32;
+    const stroke = isSel ? "#38bdf8" : (cur.strong.includes(e) ? "#22c55e" : (cur.weak.includes(e) ? "#ef4444" : "#475569"));
+    const sw = isSel ? 4 : (isRel ? 3 : 1.5);
+    const ic = ELEM_ICONS[e] || "";
+    nodesSvg += `
+      <g class="elem-node" data-elem="${e}" opacity="${op}">
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="26" fill="#1e293b" stroke="${stroke}" stroke-width="${sw}" />
+        ${ic ? `<image href="${ic}" x="${(p.x - 16).toFixed(1)}" y="${(p.y - 19).toFixed(1)}" width="32" height="32" />` : ""}
+        <text x="${p.x.toFixed(1)}" y="${(p.y + 22).toFixed(1)}" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="bold">${e}</text>
+      </g>
+    `;
+  });
+
+  // Detail panel for selectedElem
+  const strongChips = cur.strong.length ? cur.strong.map(renderElem).join("") : `<span style="color:#94a3b8;font-size:13px;">無剋制對象</span>`;
+  const weakChips = cur.weak.length ? cur.weak.map(renderElem).join("") : `<span style="color:#94a3b8;font-size:13px;">無被剋屬性</span>`;
+
+  // 2. Enemy Weakness Calculator
+  const allElems = Object.keys(ELEM_RULES);
+  const calcBtnsHtml = allElems.map(e => `
+    <button class="elem-pill-btn${enemyElems.includes(e) ? " active" : ""}" data-enemy="${e}">
+      ${ELEM_ICONS[e] ? `<img src="${ELEM_ICONS[e]}" alt="${e}" />` : ""}${e}
+    </button>
+  `).join("");
+
+  let calcResHtml = `<div style="color:#94a3b8;font-size:13px;">請點選上方 1～2 個敵人屬性，系統會自動計算最佳出戰屬性與避開屬性。</div>`;
+  if (enemyElems.length > 0) {
+    const scores = {};
+    allElems.forEach(att => {
+      if (att === "無") return;
+      let sc = 0;
+      enemyElems.forEach(def => {
+        if (ELEM_RULES[att].strong.includes(def)) sc += 1;
+        if (ELEM_RULES[att].weak.includes(def)) sc -= 1;
+      });
+      scores[att] = sc;
+    });
+    const best2 = allElems.filter(e => scores[e] >= 2);
+    const best1 = allElems.filter(e => scores[e] === 1);
+    const avoid = allElems.filter(e => scores[e] <= -1);
+    calcResHtml = `
+      <div class="calc-res">
+        <div class="elem-detail-row strong" style="margin:0;">
+          <div class="ed-lbl">🔥 推薦出戰（剋制增傷）</div>
+          <div class="elem-chips">
+            ${best2.map(e => `<span style="display:inline-flex;align-items:center;gap:4px;">${renderElem(e)}<b style="color:#4ade80;font-size:11px;">雙剋</b></span>`).join("")}
+            ${best1.map(renderElem).join("")}
+            ${(!best2.length && !best1.length) ? `<span style="color:#94a3b8;font-size:13px;">無特別剋制（任選即可）</span>` : ""}
+          </div>
+        </div>
+        <div class="elem-detail-row weak" style="margin:0;">
+          <div class="ed-lbl">⚠️ 建議避開（被剋減傷）</div>
+          <div class="elem-chips">
+            ${avoid.length ? avoid.map(renderElem).join("") : `<span style="color:#94a3b8;font-size:13px;">無被剋風險</span>`}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // 3. Full Table
+  const tableRows = allElems.map(e => {
+    const r = ELEM_RULES[e];
+    return `
+      <tr class="${e === selectedElem ? "active-row" : ""}" data-row-elem="${e}">
+        <td>${renderElem(e)}</td>
+        <td><div class="elem-chips">${r.strong.length ? r.strong.map(renderElem).join("") : `<span style="color:#64748b;">—</span>`}</div></td>
+        <td><div class="elem-chips">${r.weak.length ? r.weak.map(renderElem).join("") : `<span style="color:#64748b;">—</span>`}</div></td>
+      </tr>
+    `;
+  }).join("");
+
+  wrap.innerHTML = `
+    <div class="elem-top-grid">
+      <div class="elem-panel">
+        <h2>🔄 互動式屬性相剋圓盤</h2>
+        <div class="ep-sub">點擊任意屬性查看剋制方向（7 大元素各自剋 2、被 2 剋；光暗互剋；無屬性不參與相剋）</div>
+        <div class="elem-svg-wrap">
+          <svg class="elem-svg" viewBox="0 0 400 370">
+            <defs>
+              <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e" />
+              </marker>
+              <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+              </marker>
+            </defs>
+            ${edgesSvg}
+            ${nodesSvg}
+          </svg>
+          <div class="elem-legend">
+            <span><b style="color:#22c55e;">━━▶</b> 剋制 (+25% 傷害)</span>
+            <span><b style="color:#ef4444;">- - ▶</b> 被剋 (-25% 傷害)</span>
+          </div>
+          <div class="elem-extras">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button class="elem-pill-btn${selectedElem === "光" ? " active" : ""}" data-elem="光">${ELEM_ICONS["光"] ? `<img src="${ELEM_ICONS["光"]}" />` : ""}光</button>
+              <span style="color:#facc15;font-weight:bold;">⇄ 互剋</span>
+              <button class="elem-pill-btn${selectedElem === "暗" ? " active" : ""}" data-elem="暗">${ELEM_ICONS["暗"] ? `<img src="${ELEM_ICONS["暗"]}" />` : ""}暗</button>
+            </div>
+            <button class="elem-pill-btn${selectedElem === "無" ? " active" : ""}" data-elem="無">${ELEM_ICONS["無"] ? `<img src="${ELEM_ICONS["無"]}" />` : ""}無（無相剋）</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="elem-panel">
+        <div class="elem-detail-head">
+          ${ELEM_ICONS[selectedElem] ? `<img src="${ELEM_ICONS[selectedElem]}" alt="${selectedElem}" />` : ""}
+          <div>
+            <div class="ed-name" style="color:${cur.color};">${selectedElem} 屬性</div>
+            <div style="font-size:12px;color:#94a3b8;">目前選取的相剋關係</div>
+          </div>
+        </div>
+        <div class="elem-detail-row strong">
+          <div class="ed-lbl">⚔️ 剋制對象（我方攻擊 +25%）</div>
+          <div class="elem-chips">${strongChips}</div>
+        </div>
+        <div class="elem-detail-row weak">
+          <div class="ed-lbl">🛡️ 被剋屬性（攻擊對方 -25%／受擊較痛）</div>
+          <div class="elem-chips">${weakChips}</div>
+        </div>
+        <div class="elem-detail-row neutral" style="margin-bottom:0;">
+          <div class="ed-lbl">💡 機制重點</div>
+          <div class="elem-detail-note">
+            • 剋制增傷 <b>+25%</b>、被剋減傷 <b>-25%</b>。<br>
+            • <b>光 ⇄ 暗</b> 為雙向互剋（雙方互打皆享增傷）。<br>
+            • <b>無屬性</b> 不剋制任何屬性，也不會被剋制。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="elem-panel">
+      <h2>🎯 敵人弱點速查器（支援單／雙屬性）</h2>
+      <div class="ep-sub">點選敵人或 Boss 的屬性（最多可複選 2 個，再點一次可取消）</div>
+      <div class="calc-btns">${calcBtnsHtml}</div>
+      ${calcResHtml}
+    </div>
+
+    <div class="elem-panel">
+      <h2>📋 屬性相剋一覽表</h2>
+      <div class="ep-sub">點擊任一列可聯動高亮上方圓盤</div>
+      <table class="elem-table">
+        <thead>
+          <tr><th>屬性</th><th>⚔️ 剋制（打誰痛）</th><th>🛡️ 被剋（怕誰打）</th></tr>
+        </thead>
+        <tbody>${tableRows}</tbody>
+      </table>
+    </div>
+  `;
+
+  wrap.querySelectorAll("[data-elem]").forEach(el => {
+    el.onclick = () => { selectedElem = el.dataset.elem; render(); };
+  });
+  wrap.querySelectorAll("[data-row-elem]").forEach(el => {
+    el.onclick = () => { selectedElem = el.dataset.rowElem; render(); };
+  });
+  wrap.querySelectorAll("[data-enemy]").forEach(el => {
+    el.onclick = () => {
+      const e = el.dataset.enemy;
+      if (enemyElems.includes(e)) {
+        enemyElems = enemyElems.filter(x => x !== e);
+      } else {
+        if (enemyElems.length >= 2) enemyElems.shift();
+        enemyElems.push(e);
+      }
+      render();
+    };
+  });
+
+  list.appendChild(wrap);
+}
 
 function save() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify([...owned]));
@@ -247,6 +518,11 @@ function render() {
   const list = document.getElementById("list");
   list.innerHTML = "";
   let totalKibos = 0, ownedKibos = 0;
+
+  if (section === "elem") {
+    renderElemPage(list);
+    return;
+  }
 
   if (section === "home") {
     const grid = document.createElement("div");
@@ -433,8 +709,10 @@ document.querySelectorAll(".main-tab").forEach(t => {
     t.classList.add("active");
     section = t.dataset.section;
     const isPokedex = section === "pokedex";
+    const isElem = section === "elem";
     document.getElementById("rareWrap").classList.toggle("hidden", !isPokedex);
     document.getElementById("pokedexFilters").classList.toggle("hidden", !isPokedex);
+    document.getElementById("controlsBar").classList.toggle("hidden", isElem);
     document.getElementById("search").placeholder = isPokedex ? "搜尋奇波名稱、編號或屬性..." : "搜尋家園類別、技能或推薦奇波...";
     document.getElementById("search").value = "";
     render();
