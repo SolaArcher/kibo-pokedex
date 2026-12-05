@@ -93,6 +93,8 @@ html_template = """<!DOCTYPE html>
   .rare-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
   .rare-box h3 { margin: 0 0 8px; font-size: 15px; color: #fde68a; }
   .rare-box p { margin: 0; font-size: 13px; line-height: 1.7; color: #cbd5e1; }
+  .rare-box .rare-list { margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.65; color: #cbd5e1; display: flex; flex-direction: column; gap: 6px; }
+  .rare-box .rare-note { display: block; font-size: 12px; color: #94a3b8; padding-left: 10px; }
   .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; position: sticky; top: 0; background: rgba(15,23,42,0.95); padding: 10px 0; z-index: 10; border-bottom: 1px solid var(--border); }
   .controls input { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; width: 220px; }
   .btn { padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-size: 13px; transition: .15s; }
@@ -156,7 +158,11 @@ html_template = """<!DOCTYPE html>
     </div>
     <div class="rare-box">
       <h3>👑 主線／傳說與每週限次</h3>
-      <p><b>主線送</b>：灰葉苗雞、菜雞、烏爾<br><b>傳說（NO.196/197，每週共用1次、只能抓1隻）</b>：柯瑞夏、阿瑪爾蒂亞<br><b>稀有（每週只能抓2隻）</b>：星雲伊歐、絨心布里尼</p>
+      <ul class="rare-list">
+        <li><b>主線贈送</b>：灰葉苗雞、菜雞、烏爾</li>
+        <li><b>傳說奇波</b>：柯瑞夏（NO.196）、阿瑪爾蒂亞（NO.197）<span class="rare-note">└ 每週二選一，共可捕捉 1 隻</span></li>
+        <li><b>稀有奇波</b>：星雲伊歐、絨心布里尼<span class="rare-note">└ 每週限抓各 2 隻（每週一、週四刷新）</span></li>
+      </ul>
     </div>
   </div>
 
