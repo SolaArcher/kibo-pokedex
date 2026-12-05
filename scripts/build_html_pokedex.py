@@ -48,7 +48,7 @@ for block in rows:
             need_txt = re.sub(r"Lv\.\s*\d+", "", need_txt)
             need_txt = fix_tc(re.sub(r"\s+", " ", need_txt).strip(" 、,"))
             chain.append({"type": "need", "cond": need_txt})
-    if chain:
+    if chain and not any(x.get("type") == "kibo" and x.get("num") in ("NO.0", "NO.000", "") for x in chain):
         chains.append(chain)
 
 hatch_only = ["導電螳", "雪球", "青華幼狐", "鷹嘴獸", "寶藍雛龍", "熾龍仔", "幼雷爪翼", "小雪狼"]
@@ -176,8 +176,46 @@ html_template = """<!DOCTYPE html>
   .elem-table tbody tr:hover { background: rgba(56,189,248,0.08); }
   .elem-table tbody tr.active-row { background: rgba(2,132,199,0.22); }
   .chain-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-  .kibo { background: var(--card2); border: 2px solid var(--border); border-radius: 10px; padding: 8px 10px; width: 132px; text-align: center; transition: .15s; position: relative; }
+  .kibo { background: var(--card2); border: 2px solid var(--border); border-radius: 10px; padding: 8px 10px; width: 132px; text-align: center; cursor: pointer; transition: .15s; position: relative; }
   .kibo:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .modal-mask { position: fixed; inset: 0; background: rgba(2,6,23,0.75); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+  .modal-box { background: #1e293b; border: 1px solid #475569; border-radius: 16px; width: 100%; max-width: 580px; max-height: 86vh; overflow-y: auto; padding: 20px 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); position: relative; }
+  .modal-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #475569; background: #0f172a; color: #cbd5e1; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .modal-close:hover { border-color: var(--accent); color: #fff; }
+  .modal-head { display: flex; align-items: center; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(71,85,105,0.7); margin-bottom: 16px; }
+  .modal-head > img { width: 84px; height: 84px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45)); }
+  .modal-title { font-size: 20px; font-weight: bold; color: #f8fafc; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .modal-num { font-size: 12px; color: #94a3b8; font-weight: normal; }
+  .modal-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .m-tag { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: rgba(15,23,42,0.75); border: 1px solid rgba(148,163,184,0.28); color: #cbd5e1; }
+  .lv-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: linear-gradient(135deg, rgba(15,23,42,0.85), rgba(30,41,59,0.65)); border: 1px solid rgba(56,189,248,0.22); border-radius: 14px; padding: 11px 16px; margin-bottom: 16px; flex-wrap: wrap; }
+  .lv-bar-lbl { font-size: 13px; font-weight: bold; color: #cbd5e1; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
+  .lv-track-wrap { position: relative; display: flex; align-items: center; justify-content: space-between; flex: 1; min-width: 230px; max-width: 340px; padding: 0 2px; }
+  .lv-track-bg { position: absolute; left: 16px; right: 16px; top: 50%; height: 3px; background: #334155; transform: translateY(-50%); border-radius: 999px; z-index: 0; }
+  .lv-track-fill { position: absolute; left: 16px; top: 50%; height: 3px; background: linear-gradient(90deg, #38bdf8, #818cf8); transform: translateY(-50%); border-radius: 999px; z-index: 1; transition: width .22s ease; box-shadow: 0 0 8px rgba(56,189,248,0.55); }
+  .lv-btn { position: relative; z-index: 2; padding: 5px 11px; border-radius: 999px; border: 1.5px solid #475569; background: #0f172a; color: #94a3b8; font-size: 12px; font-weight: bold; cursor: pointer; transition: all .18s ease; }
+  .lv-btn:hover { border-color: #38bdf8; color: #f8fafc; transform: translateY(-1px); }
+  .lv-btn.passed { border-color: rgba(56,189,248,0.55); color: #bae6fd; background: #132238; }
+  .lv-btn.active { border-color: #7dd3fc; background: linear-gradient(135deg, #0284c7, #6366f1); color: #fff; transform: scale(1.08); box-shadow: 0 0 12px rgba(56,189,248,0.6); }
+  .hl-num { color: #38bdf8; font-weight: bold; }
+  .m-skill-list { display: flex; flex-direction: column; gap: 12px; }
+  .m-skill { background: rgba(15,23,42,0.62); border: 1px solid #334155; border-radius: 12px; padding: 13px 15px; }
+  .m-skill-name { font-size: 15px; font-weight: bold; color: #f8fafc; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .m-skill-badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(250,204,21,0.16); color: #fde047; border: 1px solid rgba(250,204,21,0.4); }
+  .m-skill-debuff { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(244,63,94,0.16); color: #fda4af; border: 1px solid rgba(244,63,94,0.42); }
+  .m-skill-desc { font-size: 14px; line-height: 1.75; color: #e2e8f0; }
+  .hl-team { background: rgba(250,204,21,0.18); color: #fef08a; padding: 1px 5px; border-radius: 4px; font-weight: bold; border-bottom: 1px solid rgba(250,204,21,0.55); }
+  .hl-debuff { background: rgba(244,63,94,0.16); color: #fecdd3; padding: 1px 5px; border-radius: 4px; font-weight: bold; border-bottom: 1px solid rgba(244,63,94,0.55); }
+  .hl-火 { color: #ff6b6b; font-weight: bold; }
+  .hl-水 { color: #60a5fa; font-weight: bold; }
+  .hl-冰 { color: #22d3ee; font-weight: bold; }
+  .hl-雷 { color: #818cf8; font-weight: bold; }
+  .hl-木 { color: #a3e635; font-weight: bold; }
+  .hl-風 { color: #fb923c; font-weight: bold; }
+  .hl-地 { color: #d97742; font-weight: bold; }
+  .hl-光 { color: #facc15; font-weight: bold; }
+  .hl-暗 { color: #c084fc; font-weight: bold; }
+  .hl-無 { color: #cbd5e1; font-weight: bold; }
   .kibo img { width: 78px; height: 78px; object-fit: contain; display: block; margin: 0 auto 4px; }
   .kibo.kibo-bond { width: 168px; padding: 10px 12px; }
   .kibo.kibo-bond > img { width: 108px; height: 108px; margin: 0 auto 6px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.4)); }
@@ -243,7 +281,7 @@ html_template = """<!DOCTYPE html>
   <div class="controls" id="controlsBar">
     <input id="search" type="text" placeholder="搜尋奇波名稱、編號或屬性..." />
     <div id="pokedexFilters" style="display:flex;flex-wrap:wrap;gap:8px;">
-      <button class="btn active" data-filter="all">全部 (66)</button>
+      <button class="btn active" data-filter="all">全部 (65)</button>
       <button class="btn" data-filter="hatch">🥚 只能孵蛋</button>
       <button class="btn" data-filter="item">🛒 需買道具進化</button>
       <button class="btn" data-filter="story">📖 主線贈送</button>
@@ -255,12 +293,111 @@ html_template = """<!DOCTYPE html>
   <div class="chain-list" id="list"></div>
 </div>
 
+<div class="modal-mask hidden" id="kiboModal">
+  <div class="modal-box" id="kiboModalBox"></div>
+</div>
+
 <script>
 const CHAINS = __DATA__;
 const EXTRA = __EXTRA__;
 const ELEM_ICONS = __ELEM_ICONS__;
 const HOME_GUIDE = __HOME_GUIDE__;
+const KIBO_SKILLS = __KIBO_SKILLS__;
 const STORAGE_KEY = "azur_promilia_kibo_owned_v1";
+
+function formatSkillDesc(text) {
+  if (!text) return "";
+  let s = text;
+  // Colorize element damage & element marks
+  s = s.replace(/([火水冰雷木風地光暗無])(屬性傷害|屬性超限傷害|屬性|印記)/g, '<span class="hl-$1">$1$2</span>');
+  // Highlight numeric multipliers & durations
+  s = s.replace(/(\d+(?:\.\d+)?%|\d+(?:\.\d+)?秒)/g, '<span class="hl-num">$1</span>');
+  // Highlight partner / team buff clauses until sentence end, stopping before self-conditions or follow-up attack clauses
+  s = s.replace(/((?:(?:立刻解除|提高|恢復|使|為)(?:自身[及與和]|自身外|周圍|附近|範圍內|領域內)?)?(?:<span class="hl-[^"]+">[^<]+<\/span>)?(?:搭檔|友方全體|友方|隊伍|全隊)(?:(?!，(?:本奇波|賦予者|並|同時|隨後|對敵方))[^。；！])*)/g, '<span class="hl-team">$1</span>');
+  // Highlight special buff stack definitions like 「緣」：每層使持有者...
+  s = s.replace(/(「[^」]+」：(?:(?!，(?:本奇波|賦予者|並|同時|隨後|對敵方))[^。；！])*持有者(?:(?!，(?:本奇波|賦予者|並|同時|隨後|對敵方))[^。；！])*)/g, '<span class="hl-team">$1</span>');
+  // Highlight enemy debuff clauses (e.g. 賦予敵方「...」效果，使敵方... / 使敵方...降低/提高)
+  s = s.replace(/((?:賦予(?:目標|敵方)「[^」]+」效果(?:，使(?:目標|敵方)[^。；！]*)?|使(?:目標|敵方)(?:受到的|攻擊力|防禦力|抗性|移動速度|速度|暴擊)[^。；！]*)(?:(?!，(?:本奇波|賦予者|並|同時|隨後))[^。；！])*)/g, '<span class="hl-debuff">$1</span>');
+  return s;
+}
+
+let modalSkillLv = 5;
+
+function openKiboModal(k) {
+  const modal = document.getElementById("kiboModal");
+  const box = document.getElementById("kiboModalBox");
+  const skData = KIBO_SKILLS[(k.num || "").toUpperCase()] || KIBO_SKILLS[k.name] || null;
+  const stage = (skData && skData.stage) || k.stage || "";
+  const race = (skData && skData.race) || "";
+  const skills = (skData && skData.skills) || [];
+
+  const renderModalContent = () => {
+    const fillPct = ((modalSkillLv - 1) / 4) * 100;
+    const lvBtns = [1, 2, 3, 4, 5].map(lv => {
+      const cls = modalSkillLv === lv ? " active" : (lv < modalSkillLv ? " passed" : "");
+      return `<button class="lv-btn${cls}" data-lv="${lv}">Lv.${lv}</button>`;
+    }).join("");
+
+    const skillsHtml = skills.length
+      ? skills.map(sk => {
+          const descText = (sk.levels && sk.levels[String(modalSkillLv)]) || sk.desc || "";
+          const hasTeam = /(搭檔|友方|隊伍|全隊)/.test(descText);
+          const hasDebuff = /(賦予(?:目標|敵方)「|使(?:目標|敵方)(?:受到的|攻擊力|防禦力|抗性|移動速度|速度|暴擊))/.test(descText);
+          return `
+            <div class="m-skill">
+              <div class="m-skill-name">
+                <span>${sk.name}</span>
+                <span class="m-tag" style="font-size:11px;padding:1px 7px;color:#38bdf8;border-color:rgba(56,189,248,0.35);">Lv.${modalSkillLv}</span>
+                ${hasTeam ? '<span class="m-skill-badge">★ 隊伍／搭檔加成</span>' : ''}
+                ${hasDebuff ? '<span class="m-skill-debuff">▼ 敵方減益</span>' : ''}
+              </div>
+              <div class="m-skill-desc">${formatSkillDesc(descText)}</div>
+            </div>
+          `;
+        }).join("")
+      : '<div style="color:#94a3b8;font-size:14px;padding:12px 0;">尚無此奇波的戰鬥技能資料</div>';
+
+    box.innerHTML = `
+      <button class="modal-close" id="modalCloseBtn">✕</button>
+      <div class="modal-head">
+        ${k.img ? `<img src="${k.img}" alt="${k.name}" referrerpolicy="no-referrer" />` : ""}
+        <div>
+          <div class="modal-title">${k.name} <span class="modal-num">${k.num || ""}</span></div>
+          <div class="modal-tags">
+            ${(k.elem || []).map(renderElem).join("")}
+            ${stage ? `<span class="m-tag">${stage}</span>` : ""}
+            ${race ? `<span class="m-tag">${race}</span>` : ""}
+          </div>
+        </div>
+      </div>
+      ${skills.length ? `
+        <div class="lv-bar">
+          <span class="lv-bar-lbl">🎯 技能等級</span>
+          <div class="lv-track-wrap">
+            <div class="lv-track-bg"></div>
+            <div class="lv-track-fill" style="width:calc((100% - 32px) * ${fillPct / 100});"></div>
+            ${lvBtns}
+          </div>
+        </div>
+      ` : ""}
+      <div class="m-skill-list">${skillsHtml}</div>
+    `;
+    box.querySelector("#modalCloseBtn").onclick = () => modal.classList.add("hidden");
+    box.querySelectorAll(".lv-btn").forEach(btn => {
+      btn.onclick = () => {
+        modalSkillLv = Number(btn.dataset.lv);
+        renderModalContent();
+      };
+    });
+  };
+
+  renderModalContent();
+  modal.classList.remove("hidden");
+}
+
+document.getElementById("kiboModal").onclick = (e) => {
+  if (e.target.id === "kiboModal") e.target.classList.add("hidden");
+};
 
 const KIBO_BY_NAME = {};
 CHAINS.forEach(chain => {
@@ -548,7 +685,7 @@ function render() {
           if (!k) return "";
           const key = k.num + "_" + k.name;
           return `
-            <div class="kibo" style="cursor:default;">
+            <div class="kibo" data-kibo-name="${k.name}">
               <img src="${k.img}" alt="${k.name}" loading="lazy" referrerpolicy="no-referrer" />
               <div class="num">${k.num} · ${k.stage}</div>
               <div class="name">${k.name}</div>
@@ -572,6 +709,9 @@ function render() {
         </div>
         ${kibosHtml}
       `;
+      card.querySelectorAll(".kibo[data-kibo-name]").forEach(el => {
+        el.onclick = () => { const k = KIBO_BY_NAME[el.dataset.kiboName]; if (k) openKiboModal(k); };
+      });
       grid.appendChild(card);
     });
     list.appendChild(grid);
@@ -597,6 +737,7 @@ function render() {
           </div>
         </div>
       `;
+      card.querySelector(".kibo").onclick = () => openKiboModal(b);
       list.appendChild(card);
     });
     document.getElementById("stats").textContent = `好感度6專屬奇波：共 ${EXTRA.bond.length} 位角色`;
@@ -621,6 +762,7 @@ function render() {
           </div>
         </div>
       `;
+      card.querySelector(".kibo").onclick = () => openKiboModal(eg);
       list.appendChild(card);
     });
   }
@@ -643,6 +785,7 @@ function render() {
           </div>
         </div>
       `;
+      card.querySelector(".kibo").onclick = () => openKiboModal(st);
       list.appendChild(card);
     });
   }
@@ -688,6 +831,7 @@ function render() {
           <div class="name">${it.name}</div>
           <div class="elems">${it.elem.map(renderElem).join("")}</div>
         `;
+        div.onclick = () => openKiboModal(it);
         flow.appendChild(div);
       } else {
         const arr = document.createElement("div");
@@ -749,12 +893,16 @@ with open(os.path.join(out_dir, "data", "elem_icons.json"), "r", encoding="utf-8
 with open(os.path.join(out_dir, "data", "home_guide.json"), "r", encoding="utf-8") as f:
     home_guide = json.load(f)
 
+with open(os.path.join(out_dir, "data", "kibo_skills.json"), "r", encoding="utf-8") as f:
+    kibo_skills = json.load(f)
+
 html_final = (
     html_template
     .replace("__DATA__", json.dumps(chains, ensure_ascii=False))
     .replace("__EXTRA__", json.dumps(extra_data, ensure_ascii=False))
     .replace("__ELEM_ICONS__", json.dumps(elem_icons, ensure_ascii=False))
     .replace("__HOME_GUIDE__", json.dumps(home_guide, ensure_ascii=False))
+    .replace("__KIBO_SKILLS__", json.dumps(kibo_skills, ensure_ascii=False))
 )
 with open(out_html, "w", encoding="utf-8") as f:
     f.write(html_final)
