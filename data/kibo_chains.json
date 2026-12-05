@@ -1,0 +1,2186 @@
+[
+  [
+    {
+      "type": "kibo",
+      "num": "NO.0",
+      "name": "赛可洛",
+      "elem": "风",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "风元素微粒*30 Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.0",
+      "name": "托纳缇欧",
+      "elem": "风",
+      "stage": "成熟期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.0",
+      "name": "托纳缇欧",
+      "elem": "风",
+      "stage": "成熟期"
+    },
+    {
+      "type": "need",
+      "cond": "风元素微粒*50、风信叶子球*1 Lv.80"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.0",
+      "name": "伊欧利安",
+      "elem": "风",
+      "stage": "超限体"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.1",
+      "name": "小芽狐",
+      "elem": "木",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.2",
+      "name": "蓬尾狐",
+      "elem": "木",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.2",
+      "name": "蓬尾狐",
+      "elem": "木",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.3",
+      "name": "萝冠灵狐",
+      "elem": "木",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.4",
+      "name": "焰哞哞",
+      "elem": "火",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.5",
+      "name": "焰牛牛",
+      "elem": "火",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.5",
+      "name": "焰牛牛",
+      "elem": "火",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.6",
+      "name": "烈焰角牛",
+      "elem": "火",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.7",
+      "name": "河狸仔",
+      "elem": "水",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.8",
+      "name": "波河狸",
+      "elem": "水",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.8",
+      "name": "波河狸",
+      "elem": "水",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.9",
+      "name": "河狸大师",
+      "elem": "水",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.12",
+      "name": "苗鸡",
+      "elem": "木",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.13",
+      "name": "菜鸡",
+      "elem": "木",
+      "stage": "成熟期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.12A",
+      "name": "苗鸡",
+      "elem": "木",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.30"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.13A",
+      "name": "菜鸡",
+      "elem": "木",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.14",
+      "name": "椒鸡",
+      "elem": "火",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.15",
+      "name": "辣鸡",
+      "elem": "火",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.20",
+      "name": "火灵仔",
+      "elem": "火",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.20"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.21",
+      "name": "火灵偶",
+      "elem": "火",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.21",
+      "name": "火灵偶",
+      "elem": "火",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.22",
+      "name": "焰灵偶",
+      "elem": "火",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.23",
+      "name": "风灵仔",
+      "elem": "风",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.20"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.24",
+      "name": "风灵偶",
+      "elem": "风",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.24",
+      "name": "风灵偶",
+      "elem": "风",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.25",
+      "name": "岚灵偶",
+      "elem": "风",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.26",
+      "name": "木灵仔",
+      "elem": "木",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.20"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.27",
+      "name": "木灵偶",
+      "elem": "木",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.27",
+      "name": "木灵偶",
+      "elem": "木",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.28",
+      "name": "蔓灵偶",
+      "elem": "木",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.29",
+      "name": "冰灵仔",
+      "elem": "冰",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.20"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.30",
+      "name": "冰灵偶",
+      "elem": "冰",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.30",
+      "name": "冰灵偶",
+      "elem": "冰",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.31",
+      "name": "霜灵偶",
+      "elem": "冰",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.32",
+      "name": "水灵仔",
+      "elem": "水",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.20"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.33",
+      "name": "水灵偶",
+      "elem": "水",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.33",
+      "name": "水灵偶",
+      "elem": "水",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.34",
+      "name": "汐灵偶",
+      "elem": "水",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.35",
+      "name": "雷灵仔",
+      "elem": "雷",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.20"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.36",
+      "name": "雷灵偶",
+      "elem": "雷",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.36",
+      "name": "雷灵偶",
+      "elem": "雷",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.37",
+      "name": "电灵偶",
+      "elem": "雷",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.40",
+      "name": "风灵苞",
+      "elem": "风",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.30"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.41",
+      "name": "风灵朵",
+      "elem": "风",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.41",
+      "name": "风灵朵",
+      "elem": "风",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.42",
+      "name": "岚音花",
+      "elem": "风",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.43",
+      "name": "木灵苞",
+      "elem": "木",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.30"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.44",
+      "name": "木灵朵",
+      "elem": "木",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.44",
+      "name": "木灵朵",
+      "elem": "木",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.45",
+      "name": "蔓音花",
+      "elem": "木",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.46",
+      "name": "雷灵苞",
+      "elem": "雷",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.20"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.47",
+      "name": "雷灵朵",
+      "elem": "雷",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.47",
+      "name": "雷灵朵",
+      "elem": "雷",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.48",
+      "name": "电音花",
+      "elem": "雷",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.49",
+      "name": "火花雀",
+      "elem": "火",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.20"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.50",
+      "name": "焰火雀",
+      "elem": "火",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.50",
+      "name": "焰火雀",
+      "elem": "火",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.51",
+      "name": "火烈鹰",
+      "elem": "火",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.52",
+      "name": "柔风鹰",
+      "elem": "风",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.30"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.53",
+      "name": "旋风鹰",
+      "elem": "风",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.53",
+      "name": "旋风鹰",
+      "elem": "风",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.54",
+      "name": "风剪鹰",
+      "elem": "风",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.55",
+      "name": "伶牙狼",
+      "elem": "风",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.20"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.56",
+      "name": "迅狼",
+      "elem": "风",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.57",
+      "name": "加多利",
+      "elem": "地",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.20"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.58",
+      "name": "加杜",
+      "elem": "地",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.59",
+      "name": "棕木鹿",
+      "elem": "木",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.60",
+      "name": "松野鹿",
+      "elem": "木",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.60",
+      "name": "松野鹿",
+      "elem": "木",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.61",
+      "name": "森境鹿",
+      "elem": "木",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.63",
+      "name": "萤萤",
+      "elem": "光",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.30"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.64",
+      "name": "闪闪萤",
+      "elem": "光",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.64",
+      "name": "闪闪萤",
+      "elem": "光",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.65",
+      "name": "晶晶萤",
+      "elem": "光",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.66",
+      "name": "呼姆猴",
+      "elem": "雷",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.67",
+      "name": "环尾猴",
+      "elem": "雷",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.67",
+      "name": "环尾猴",
+      "elem": "雷",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.68",
+      "name": "环影猴",
+      "elem": "雷",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.69",
+      "name": "雾粘蛙",
+      "elem": "暗",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "怨念的气息*1 Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.70",
+      "name": "雾球蛙",
+      "elem": "暗",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.71",
+      "name": "小音浮",
+      "elem": "风/雷",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.72",
+      "name": "乐乐蛙",
+      "elem": "风/雷",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.72",
+      "name": "乐乐蛙",
+      "elem": "风/雷",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.73",
+      "name": "音霸蛙",
+      "elem": "风/雷",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.74",
+      "name": "噼啪丁",
+      "elem": "雷",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.75",
+      "name": "雷雷云",
+      "elem": "雷",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.76",
+      "name": "啵啵丁",
+      "elem": "风/木",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.77",
+      "name": "绒绒云",
+      "elem": "风/木",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.78",
+      "name": "焰羊羊",
+      "elem": "火",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.30"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.79",
+      "name": "尾火羊",
+      "elem": "火",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.79",
+      "name": "尾火羊",
+      "elem": "火",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.80",
+      "name": "炎灼角羊",
+      "elem": "火",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.81",
+      "name": "小雪狼",
+      "elem": "冰",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.30"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.82",
+      "name": "冰速狼",
+      "elem": "冰",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.82",
+      "name": "冰速狼",
+      "elem": "冰",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.83",
+      "name": "霜刃狼",
+      "elem": "冰",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.84",
+      "name": "小岩蹄",
+      "elem": "地",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.85",
+      "name": "重岩蹄",
+      "elem": "地",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.88",
+      "name": "长尾啾",
+      "elem": "风",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.89",
+      "name": "飞信雀",
+      "elem": "风",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.90",
+      "name": "跳跳稻草人",
+      "elem": "地",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.91",
+      "name": "秋日守望者",
+      "elem": "地",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.92",
+      "name": "幽幽稻草人",
+      "elem": "暗/地",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.93",
+      "name": "暗夜守望者",
+      "elem": "暗/地",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.95",
+      "name": "茸茸鼠",
+      "elem": "雷",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.96",
+      "name": "球飞鼠",
+      "elem": "雷",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.96",
+      "name": "球飞鼠",
+      "elem": "雷",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.97",
+      "name": "绒翼鼠",
+      "elem": "雷",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.98",
+      "name": "普隆",
+      "elem": "地",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.99",
+      "name": "磐甲兽",
+      "elem": "地",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.100",
+      "name": "滚地犰",
+      "elem": "火/地",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.30"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.101",
+      "name": "覆甲犰",
+      "elem": "火/地",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.101",
+      "name": "覆甲犰",
+      "elem": "火/地",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "火热的熔岩*1 Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.102",
+      "name": "熔岩犰",
+      "elem": "火/地",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.103",
+      "name": "岩甲蜥",
+      "elem": "地",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.104",
+      "name": "穿甲蜥",
+      "elem": "地",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.104",
+      "name": "穿甲蜥",
+      "elem": "地",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "地底的宝物*1 Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.105",
+      "name": "钻山蜥",
+      "elem": "地",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.106",
+      "name": "红宝虫",
+      "elem": "火/地",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.25"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.107",
+      "name": "赤晶甲",
+      "elem": "火/地",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.107",
+      "name": "赤晶甲",
+      "elem": "火/地",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "格外坚硬的矿石*1 Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.108",
+      "name": "炎晶甲",
+      "elem": "火/地",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.109",
+      "name": "蓝宝刺",
+      "elem": "冰/地",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.110",
+      "name": "蓝角刺",
+      "elem": "冰/地",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.110",
+      "name": "蓝角刺",
+      "elem": "冰/地",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.111",
+      "name": "蓝晶刺",
+      "elem": "冰/地",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.112",
+      "name": "兔耳鳐",
+      "elem": "水",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.30"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.113",
+      "name": "飞鳐",
+      "elem": "水",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.113",
+      "name": "飞鳐",
+      "elem": "水",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.114",
+      "name": "星鳐",
+      "elem": "水",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.115",
+      "name": "小星喵",
+      "elem": "光",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.116",
+      "name": "落星猫",
+      "elem": "光",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.117",
+      "name": "小暮鸮",
+      "elem": "暗",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.30"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.118",
+      "name": "夜猫鸮",
+      "elem": "暗",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.119",
+      "name": "竖耳蝠",
+      "elem": "暗",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.120",
+      "name": "嘻哈蝠",
+      "elem": "暗",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.120",
+      "name": "嘻哈蝠",
+      "elem": "暗",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.121",
+      "name": "笑面蝠",
+      "elem": "暗",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.122",
+      "name": "小黑小白",
+      "elem": "暗",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.123",
+      "name": "黑白无安",
+      "elem": "暗",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.124",
+      "name": "燃喵",
+      "elem": "火",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.125",
+      "name": "炎豹",
+      "elem": "火",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.125",
+      "name": "炎豹",
+      "elem": "火",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.126",
+      "name": "烈豹",
+      "elem": "火",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.128",
+      "name": "咩嗷仔",
+      "elem": "地",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.129",
+      "name": "咩呜狼",
+      "elem": "地",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.129",
+      "name": "咩呜狼",
+      "elem": "地",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "明暗石*1 Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.130",
+      "name": "羊面悍狼",
+      "elem": "地",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.131",
+      "name": "火岩灵",
+      "elem": "火",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.132",
+      "name": "火岩卫",
+      "elem": "火",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.133",
+      "name": "水岩灵",
+      "elem": "水",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.134",
+      "name": "水岩卫",
+      "elem": "水",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.137",
+      "name": "布鲁达",
+      "elem": "水",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.138",
+      "name": "蓝羽西格尼",
+      "elem": "水",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.139",
+      "name": "粒粒蜥",
+      "elem": "木/地",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.140",
+      "name": "粒扎德",
+      "elem": "木/地",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.140",
+      "name": "粒扎德",
+      "elem": "木/地",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.141",
+      "name": "粒粒大王",
+      "elem": "木/地",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.142",
+      "name": "稚牙虎",
+      "elem": "冰",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.143",
+      "name": "尖牙虎",
+      "elem": "冰",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.143",
+      "name": "尖牙虎",
+      "elem": "冰",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.144",
+      "name": "利牙虎",
+      "elem": "冰",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.145",
+      "name": "猪古力",
+      "elem": "雷/地",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.146",
+      "name": "拉加野猪",
+      "elem": "雷/地",
+      "stage": "成熟期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.146",
+      "name": "拉加野猪",
+      "elem": "雷/地",
+      "stage": "成熟期"
+    },
+    {
+      "type": "need",
+      "cond": "惊雷锐冠*1 Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.147",
+      "name": "铁鬃霸主",
+      "elem": "雷/地",
+      "stage": "完全体"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.148",
+      "name": "猪勇力",
+      "elem": "火/地",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.149",
+      "name": "灼加野猪",
+      "elem": "火/地",
+      "stage": "成熟期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.149",
+      "name": "灼加野猪",
+      "elem": "火/地",
+      "stage": "成熟期"
+    },
+    {
+      "type": "need",
+      "cond": "惊雷锐冠*1 Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.150",
+      "name": "炎鬃霸主",
+      "elem": "火/地",
+      "stage": "完全体"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.151",
+      "name": "木兜兜",
+      "elem": "木",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.152",
+      "name": "林蓬蓬",
+      "elem": "木",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.152",
+      "name": "林蓬蓬",
+      "elem": "木",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.153",
+      "name": "森浮浮",
+      "elem": "木",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.154",
+      "name": "爆爆鲨",
+      "elem": "水/火",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.155",
+      "name": "烈猛鲨",
+      "elem": "水/火",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.155",
+      "name": "烈猛鲨",
+      "elem": "水/火",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.156",
+      "name": "猎燃狂鲨",
+      "elem": "水/火",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.160",
+      "name": "铁球蜥",
+      "elem": "地",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.161",
+      "name": "三角蜥",
+      "elem": "地",
+      "stage": "成熟期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.161",
+      "name": "三角蜥",
+      "elem": "地",
+      "stage": "成熟期"
+    },
+    {
+      "type": "need",
+      "cond": "无畏荣章*1 Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.162",
+      "name": "角斗蜥",
+      "elem": "地",
+      "stage": "完全体"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.163",
+      "name": "雷咚咚",
+      "elem": "雷/地",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "雷鸣活木*1 Lv.70"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.164",
+      "name": "雷冠牦",
+      "elem": "雷/地",
+      "stage": "完全体"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.166",
+      "name": "幼雷爪翼",
+      "elem": "雷",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.167",
+      "name": "霆羽兽",
+      "elem": "雷",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.168",
+      "name": "小浮蝶",
+      "elem": "风/光",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.30"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.169",
+      "name": "浮蝶",
+      "elem": "风/光",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.169",
+      "name": "浮蝶",
+      "elem": "风/光",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.45"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.170",
+      "name": "幻蝶",
+      "elem": "风/光",
+      "stage": "成熟期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.170",
+      "name": "幻蝶",
+      "elem": "风/光",
+      "stage": "成熟期"
+    },
+    {
+      "type": "need",
+      "cond": "蝶变映镜*1 Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.171",
+      "name": "森彩灵蝶",
+      "elem": "风/光",
+      "stage": "完全体"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.172",
+      "name": "小夜蝠",
+      "elem": "暗/风",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.30"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.173",
+      "name": "夜蝠",
+      "elem": "暗/风",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.173",
+      "name": "夜蝠",
+      "elem": "暗/风",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.45"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.174",
+      "name": "影蝠",
+      "elem": "暗/风",
+      "stage": "成熟期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.174",
+      "name": "影蝠",
+      "elem": "暗/风",
+      "stage": "成熟期"
+    },
+    {
+      "type": "need",
+      "cond": "血月雾华*1 Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.175",
+      "name": "怯影之翼",
+      "elem": "暗/风",
+      "stage": "完全体"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.176",
+      "name": "导电螳",
+      "elem": "雷/光",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.177",
+      "name": "电锯螳",
+      "elem": "雷/光",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.178",
+      "name": "雪球",
+      "elem": "冰",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.179",
+      "name": "绒耳",
+      "elem": "冰",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.179",
+      "name": "绒耳",
+      "elem": "冰",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.180",
+      "name": "碎冰兔",
+      "elem": "冰",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.181",
+      "name": "青华幼狐",
+      "elem": "火/风",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.182",
+      "name": "绮华灵狐",
+      "elem": "火/风",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.182",
+      "name": "绮华灵狐",
+      "elem": "火/风",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.183",
+      "name": "梦华九尾",
+      "elem": "火/风",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.184",
+      "name": "鹰嘴兽",
+      "elem": "风/光",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.185",
+      "name": "小狮鹫",
+      "elem": "风/光",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.185",
+      "name": "小狮鹫",
+      "elem": "风/光",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.186",
+      "name": "风翼狮鹫",
+      "elem": "风/光",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.187",
+      "name": "库库",
+      "elem": "风/水",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.188",
+      "name": "库库尔",
+      "elem": "风/水",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.188",
+      "name": "库库尔",
+      "elem": "风/水",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.189",
+      "name": "库库尔克",
+      "elem": "风/水",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.190",
+      "name": "宝蓝雏龙",
+      "elem": "水/木",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.50"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.191",
+      "name": "碧空幼龙",
+      "elem": "水/木",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.191",
+      "name": "碧空幼龙",
+      "elem": "水/木",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.70"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.192",
+      "name": "碧羽灵龙",
+      "elem": "水/木",
+      "stage": "成熟期"
+    }
+  ],
+  [
+    {
+      "type": "kibo",
+      "num": "NO.193",
+      "name": "炽龙仔",
+      "elem": "火",
+      "stage": "幼年期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.40"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.194",
+      "name": "炽煌龙",
+      "elem": "火",
+      "stage": "成长期"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.194",
+      "name": "炽煌龙",
+      "elem": "火",
+      "stage": "成长期"
+    },
+    {
+      "type": "need",
+      "cond": "Lv.60"
+    },
+    {
+      "type": "kibo",
+      "num": "NO.195",
+      "name": "燎焰炽龙",
+      "elem": "火",
+      "stage": "成熟期"
+    }
+  ]
+]
