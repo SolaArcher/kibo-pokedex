@@ -46,7 +46,8 @@
   .b-hatch { background: #4c1d95; color: #e9d5ff; }
   .b-item { background: #78350f; color: #fde68a; }
   .b-story { background: #064e3b; color: #a7f3d0; }
-  .b-home { background: #0f766e; color: #ccfbf1; font-size: 13px; padding: 4px 11px; }
+  .b-home { background: linear-gradient(135deg, rgba(14,116,144,0.45), rgba(37,99,235,0.35)); border: 1.5px solid #38bdf8; color: #f0f9ff; font-size: 14.5px; padding: 5px 14px; box-shadow: 0 0 10px rgba(56,189,248,0.22); letter-spacing: 0.3px; }
+  .b-home .cnt-num { font-size: 18px; color: #fde047; font-weight: 900; margin: 0 2px; }
   .b-normal { background: #334155; color: #cbd5e1; }
   .home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; }
   @media (max-width: 540px) { .home-grid { grid-template-columns: 1fr; } }
@@ -208,9 +209,9 @@
     <div id="pokedexFilters" style="display:flex;flex-wrap:wrap;gap:8px;">
       <button class="btn active" data-filter="all">全部 (65)</button>
       <button class="btn" data-filter="hatch">🥚 只能孵蛋</button>
-      <button class="btn" data-filter="item">🛒 需買道具進化</button>
-      <button class="btn" data-filter="story">📖 主線贈送</button>
       <button class="btn" data-filter="bond">💖 好感度6取得</button>
+      <button class="btn" data-filter="story">📖 主線贈送</button>
+      <button class="btn" data-filter="item">🛒 需買道具進化</button>
     </div>
     <div class="stats" id="stats"></div>
   </div>
@@ -625,7 +626,7 @@ function render() {
         <div class="home-head">
           <img class="home-icon" src="${h.icon}" alt="${h.cat}" />
           <span class="home-title">${h.cat}</span>
-          <span class="badge b-home">${h.count}</span>
+          <span class="badge b-home">${h.count.replace(/(\d+)/g, '<span class="cnt-num">$1</span>')}</span>
         </div>
         <div class="home-pick">${h.pick}</div>
         <div>
@@ -670,10 +671,44 @@ function render() {
   }
 
   if (filter === "hatch") {
-    EXTRA.egg.forEach(eg => {
+    const ghostChain = EXTRA.egg.filter(eg => ["NO.157", "NO.158", "NO.159"].includes(eg.num));
+    const otherEggs = EXTRA.egg.filter(eg => !["NO.157", "NO.158", "NO.159"].includes(eg.num));
+
+    if (ghostChain.length > 0) {
+      const hay = ghostChain.map(eg => eg.num + " " + eg.name + " " + eg.elem.join(" ") + " 閃耀奇波蛋").join(" ").toLowerCase();
+      if (!q || hay.includes(q)) {
+        const card = document.createElement("div");
+        card.className = "chain-card";
+        card.innerHTML = `<div class="chain-head"><span class="badge b-hatch">🥚 只能孵蛋（所有閃耀奇波蛋有機率孵出）</span></div>`;
+        const flow = document.createElement("div");
+        flow.className = "chain-flow";
+        const stages = { "NO.157": "幼年期", "NO.158": "成長期", "NO.159": "成熟期" };
+        ghostChain.forEach((eg, idx) => {
+          const div = document.createElement("div");
+          div.className = "kibo";
+          div.innerHTML = `
+            <img src="${eg.img}" alt="${eg.name}" />
+            <div class="num">${eg.num} · ${stages[eg.num] || ""}</div>
+            <div class="name">${eg.name}</div>
+            <div class="elems">${eg.elem.map(renderElem).join("")}</div>
+          `;
+          div.onclick = () => openKiboModal(eg);
+          flow.appendChild(div);
+          if (idx < ghostChain.length - 1) {
+            const arr = document.createElement("div");
+            arr.className = "arrow";
+            arr.innerHTML = `<div>━━▶</div>`;
+            flow.appendChild(arr);
+          }
+        });
+        card.appendChild(flow);
+        list.appendChild(card);
+      }
+    }
+
+    otherEggs.forEach(eg => {
       const hay = (eg.num + " " + eg.name + " " + eg.elem.join(" ") + " " + eg.note).toLowerCase();
       if (q && !hay.includes(q)) return;
-      const key = eg.num + "_" + eg.name;
       const card = document.createElement("div");
       card.className = "chain-card";
       card.innerHTML = `
@@ -778,11 +813,9 @@ document.querySelectorAll(".main-tab").forEach(t => {
     t.classList.add("active");
     section = t.dataset.section;
     const isPokedex = section === "pokedex";
-    const isElem = section === "elem";
     document.getElementById("rareWrap").classList.toggle("hidden", !isPokedex);
     document.getElementById("pokedexFilters").classList.toggle("hidden", !isPokedex);
-    document.getElementById("controlsBar").classList.toggle("hidden", isElem);
-    document.getElementById("search").placeholder = isPokedex ? "搜尋奇波名稱、編號或屬性..." : "搜尋家園類別、技能或推薦奇波...";
+    document.getElementById("controlsBar").classList.toggle("hidden", !isPokedex);
     document.getElementById("search").value = "";
     render();
   };
