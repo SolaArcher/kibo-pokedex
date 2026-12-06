@@ -176,6 +176,32 @@ html_template = """<!DOCTYPE html>
   .elem-table tr { cursor: pointer; transition: background .12s; }
   .elem-table tbody tr:hover { background: rgba(56,189,248,0.08); }
   .elem-table tbody tr.active-row { background: rgba(2,132,199,0.22); }
+  .eq-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+  .eq-set-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+  .eq-set-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid rgba(51,65,85,0.75); }
+  .eq-set-title { font-size: 18px; font-weight: bold; color: #f8fafc; }
+  .eq-bonus-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .eq-bonus { background: rgba(15,23,42,0.58); border-left: 3px solid #38bdf8; border-radius: 0 8px 8px 0; padding: 8px 12px; font-size: 13.5px; line-height: 1.65; color: #e2e8f0; }
+  .eq-bonus b.eq-cnt { color: #fde047; margin-right: 6px; }
+  .eq-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .eq-item { background: var(--card2); border: 2px solid var(--border); border-radius: 12px; padding: 10px; width: 136px; text-align: center; cursor: pointer; transition: .15s; position: relative; }
+  .eq-item:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.35); }
+  .eq-r-金 { border-color: rgba(245,158,11,0.75); background: linear-gradient(180deg, rgba(120,53,15,0.28), var(--card2)); }
+  .eq-r-紫 { border-color: rgba(168,85,247,0.75); background: linear-gradient(180deg, rgba(88,28,135,0.28), var(--card2)); }
+  .eq-r-藍 { border-color: rgba(59,130,246,0.7); background: linear-gradient(180deg, rgba(30,58,138,0.28), var(--card2)); }
+  .eq-r-綠 { border-color: rgba(34,197,94,0.65); background: linear-gradient(180deg, rgba(20,83,45,0.25), var(--card2)); }
+  .eq-r-白 { border-color: rgba(148,163,184,0.5); }
+  .eq-item img { width: 76px; height: 76px; object-fit: contain; display: block; margin: 0 auto 6px; }
+  .eq-item .eq-name { font-size: 13.5px; font-weight: bold; color: #f8fafc; margin-bottom: 4px; }
+  .eq-item .eq-meta { font-size: 11px; color: #94a3b8; display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; }
+  .eq-pill { font-size: 10.5px; padding: 1px 6px; border-radius: 999px; font-weight: bold; }
+  .eq-p-金 { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.5); }
+  .eq-p-紫 { background: rgba(168,85,247,0.2); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.5); }
+  .eq-p-藍 { background: rgba(59,130,246,0.2); color: #93c5fd; border: 1px solid rgba(59,130,246,0.5); }
+  .eq-p-綠 { background: rgba(34,197,94,0.2); color: #86efac; border: 1px solid rgba(34,197,94,0.5); }
+  .eq-p-白 { background: rgba(148,163,184,0.2); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.45); }
+  .eq-elem-dot { position: absolute; top: 6px; right: 6px; font-size: 10px; padding: 1px 5px; border-radius: 999px; background: rgba(56,189,248,0.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45); }
+  .eq-item img.eq-elem-icon { position: absolute; top: 7px; left: 7px; width: 20px; height: 20px; margin: 0; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,0.45); }
   .chain-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
   .kibo { background: var(--card2); border: 2px solid var(--border); border-radius: 10px; padding: 8px 10px; width: 132px; text-align: center; cursor: pointer; transition: .15s; position: relative; }
   .kibo:hover { border-color: var(--accent); transform: translateY(-2px); }
@@ -248,6 +274,7 @@ html_template = """<!DOCTYPE html>
     <button class="main-tab active" data-section="pokedex">📖 奇波圖鑑</button>
     <button class="main-tab" data-section="home">🏡 家園放置推薦</button>
     <button class="main-tab" data-section="elem">⚡ 屬性相剋</button>
+    <button class="main-tab" data-section="equip">⚔️ 裝備圖鑑</button>
   </div>
 
   <div class="rare-wrap" id="rareWrap">
@@ -304,7 +331,165 @@ const EXTRA = __EXTRA__;
 const ELEM_ICONS = __ELEM_ICONS__;
 const HOME_GUIDE = __HOME_GUIDE__;
 const KIBO_SKILLS = __KIBO_SKILLS__;
+const EQUIPMENT = __EQUIPMENT__;
 const STORAGE_KEY = "azur_promilia_kibo_owned_v1";
+let eqRarityFilter = "all";
+let eqEnhLv = 15;
+
+function openEquipModal(it, setObj) {
+  const modal = document.getElementById("kiboModal");
+  const box = document.getElementById("kiboModalBox");
+  const lvs = Object.keys(it.mainLvs || {}).map(Number).sort((a,b) => a - b);
+  const steps = lvs.length > 0 ? [0, 3, 6, 9, 12, 15].filter(x => it.mainLvs[String(x)] !== undefined) : [];
+  if (steps.length && !steps.includes(eqEnhLv)) eqEnhLv = steps[steps.length - 1];
+
+  const renderEqModal = () => {
+    const curVal = (it.mainLvs && it.mainLvs[String(eqEnhLv)]) || "";
+    const idx = steps.indexOf(eqEnhLv);
+    const fillPct = steps.length > 1 ? (idx / (steps.length - 1)) * 100 : 100;
+    const lvBtns = steps.map((lv, i) => {
+      const cls = lv === eqEnhLv ? " active" : (i < idx ? " passed" : "");
+      return `<button class="lv-btn${cls}" data-eqlv="${lv}">+${lv}</button>`;
+    }).join("");
+
+    const starHtml = it.maxStar > 0
+      ? `<div class="m-skill"><div class="m-skill-name"><span>⭐ 升星上限與詞條解鎖</span><span class="eq-pill eq-p-${it.rarity}">最高 ${it.maxStar} 星</span></div><div class="m-skill-desc">此階級裝備最高可升至 <span class="hl-num">${it.maxStar} 星</span>${it.starSteps && it.starSteps.length ? `；於 <span class="hl-num">${it.starSteps.map(s => s + "★").join("、")}</span> 解鎖／提升專屬詞條等級` : ""}。${it.hasElemAttr ? '<br>✨ 此裝備可附帶<span class="hl-team">對應元素屬性詞條</span>。' : ""}</div></div>`
+      : "";
+
+    const setHtml = setObj
+      ? `<div class="m-skill"><div class="m-skill-name"><span>🧩 套裝效果：${setObj.name}</span></div><div class="m-skill-desc">${setObj.bonuses.map(b => `<div><b style="color:#fde047;">${b.count} 件套：</b>${formatSkillDesc(b.desc)}</div>`).join("")}</div></div>`
+      : "";
+
+    const wayHtml = it.ways && it.ways.length
+      ? `<div class="m-skill"><div class="m-skill-name"><span>📍 取得途徑</span></div><div class="m-skill-desc">${it.ways.join(" ／ ")}</div></div>`
+      : "";
+
+    box.innerHTML = `
+      <button class="modal-close" id="modalCloseBtn">✕</button>
+      <div class="modal-head">
+        ${it.img ? `<img src="${it.img}" alt="${it.name}" referrerpolicy="no-referrer" />` : ""}
+        <div>
+          <div class="modal-title">${it.name} <span class="eq-pill eq-p-${it.rarity}">${it.rarity}裝</span></div>
+          <div class="modal-tags">
+            ${it.elem ? renderElem(it.elem) : ""}
+            ${it.slot ? `<span class="m-tag">${it.slot}</span>` : ""}
+            ${setObj ? `<span class="m-tag" style="color:#7dd3fc;border-color:rgba(56,189,248,0.4);">套裝：${setObj.name}</span>` : '<span class="m-tag">獨立裝備</span>'}
+            ${it.maxStar > 0 ? `<span class="m-tag" style="color:#fde047;">最高 ${it.maxStar}★</span>` : ""}
+          </div>
+        </div>
+      </div>
+      ${steps.length ? `
+        <div class="lv-bar">
+          <span class="lv-bar-lbl">🎯 強化等級</span>
+          <div class="lv-track-wrap">
+            <div class="lv-track-bg"></div>
+            <div class="lv-track-fill" style="width:calc((100% - 32px) * ${fillPct / 100});"></div>
+            ${lvBtns}
+          </div>
+        </div>
+      ` : ""}
+      <div class="m-skill-list">
+        ${it.mainAttr ? `<div class="m-skill"><div class="m-skill-name"><span>📊 主屬性（+${eqEnhLv}）</span></div><div class="m-skill-desc">${it.mainAttr.replace("%","")}：<span class="hl-num" style="font-size:17px;">${curVal}</span></div></div>` : ""}
+        ${starHtml}
+        ${setHtml}
+        ${wayHtml}
+      </div>
+    `;
+    box.querySelector("#modalCloseBtn").onclick = () => modal.classList.add("hidden");
+    box.querySelectorAll("[data-eqlv]").forEach(btn => {
+      btn.onclick = () => { eqEnhLv = Number(btn.dataset.eqlv); renderEqModal(); };
+    });
+  };
+  renderEqModal();
+  modal.classList.remove("hidden");
+}
+
+function renderEquipPage(list) {
+  const bar = document.createElement("div");
+  bar.className = "eq-toolbar";
+  const filters = [
+    ["all", "全部 (147)"], ["金", "🟡 金裝 (96)"], ["紫", "🟣 紫裝 (26)"],
+    ["藍", "🔵 藍裝 (10)"], ["綠", "🟢 綠裝 (10)"], ["白", "⚪ 白裝 (5)"]
+  ];
+  bar.innerHTML = filters.map(([k, lbl]) =>
+    `<button class="btn${eqRarityFilter === k ? " active" : ""}" data-eqr="${k}">${lbl}</button>`
+  ).join("");
+  bar.querySelectorAll("[data-eqr]").forEach(b => {
+    b.onclick = () => { eqRarityFilter = b.dataset.eqr; render(); };
+  });
+  list.appendChild(bar);
+
+  const matchR = (it) => eqRarityFilter === "all" || it.rarity === eqRarityFilter;
+
+  const makeItemCard = (it, setObj) => {
+    const div = document.createElement("div");
+    div.className = "eq-item eq-r-" + it.rarity;
+    const elemBadge = it.elem && ELEM_ICONS[it.elem]
+      ? `<img class="eq-elem-icon" src="${ELEM_ICONS[it.elem]}" alt="${it.elem}" title="${it.elem}屬性" />`
+      : "";
+    div.innerHTML = `
+      ${elemBadge}
+      <img src="${it.img}" alt="${it.name}" loading="lazy" referrerpolicy="no-referrer" />
+      <div class="eq-name">${it.name}</div>
+      <div class="eq-meta">
+        <span class="eq-pill eq-p-${it.rarity}">${it.rarity}</span>
+        ${it.slot ? `<span>${it.slot}</span>` : ""}
+        ${it.maxStar > 0 ? `<span style="color:#fde047;">★${it.maxStar}</span>` : ""}
+      </div>
+    `;
+    div.onclick = () => openEquipModal(it, setObj);
+    return div;
+  };
+
+  const topWeapons = EQUIPMENT.loose.filter(it => it.slot === "武器" && (it.rarity === "金" || it.rarity === "紫") && matchR(it));
+  if (topWeapons.length) {
+    const wCard = document.createElement("div");
+    wCard.className = "eq-set-card";
+    wCard.innerHTML = `
+      <div class="eq-set-head">
+        <span class="eq-set-title">⚔️ 功能性武器散件</span>
+      </div>
+      <div class="eq-grid"></div>
+    `;
+    const wGrid = wCard.querySelector(".eq-grid");
+    topWeapons.forEach(it => wGrid.appendChild(makeItemCard(it, null)));
+    list.appendChild(wCard);
+  }
+
+  EQUIPMENT.sets.forEach(s => {
+    const items = s.items.filter(matchR);
+    if (!items.length) return;
+    const card = document.createElement("div");
+    card.className = "eq-set-card";
+    card.innerHTML = `
+      <div class="eq-set-head">
+        <span class="eq-set-title">🧩 ${s.name}</span>
+      </div>
+      <div class="eq-bonus-list">
+        ${s.bonuses.map(b => `<div class="eq-bonus"><b class="eq-cnt">${b.count} 件套</b>${formatSkillDesc(b.desc)}</div>`).join("")}
+      </div>
+      <div class="eq-grid"></div>
+    `;
+    const grid = card.querySelector(".eq-grid");
+    items.forEach(it => grid.appendChild(makeItemCard(it, s)));
+    list.appendChild(card);
+  });
+
+  const loose = EQUIPMENT.loose.filter(it => !(it.slot === "武器" && (it.rarity === "金" || it.rarity === "紫")) && matchR(it));
+  if (loose.length) {
+    const card = document.createElement("div");
+    card.className = "eq-set-card";
+    card.innerHTML = `
+      <div class="eq-set-head">
+        <span class="eq-set-title">🗡️ 獨立散件</span>
+      </div>
+      <div class="eq-grid"></div>
+    `;
+    const grid = card.querySelector(".eq-grid");
+    loose.forEach(it => grid.appendChild(makeItemCard(it, null)));
+    list.appendChild(card);
+  }
+}
 
 function formatSkillDesc(text) {
   if (!text) return "";
@@ -657,6 +842,11 @@ function render() {
   list.innerHTML = "";
   let totalKibos = 0, ownedKibos = 0;
 
+  if (section === "equip") {
+    renderEquipPage(list);
+    return;
+  }
+
   if (section === "elem") {
     renderElemPage(list);
     return;
@@ -929,6 +1119,9 @@ with open(os.path.join(out_dir, "data", "home_guide.json"), "r", encoding="utf-8
 with open(os.path.join(out_dir, "data", "kibo_skills.json"), "r", encoding="utf-8") as f:
     kibo_skills = json.load(f)
 
+with open(os.path.join(out_dir, "data", "equipment.json"), "r", encoding="utf-8") as f:
+    equipment_data = json.load(f)
+
 html_final = (
     html_template
     .replace("__DATA__", json.dumps(chains, ensure_ascii=False))
@@ -936,6 +1129,7 @@ html_final = (
     .replace("__ELEM_ICONS__", json.dumps(elem_icons, ensure_ascii=False))
     .replace("__HOME_GUIDE__", json.dumps(home_guide, ensure_ascii=False))
     .replace("__KIBO_SKILLS__", json.dumps(kibo_skills, ensure_ascii=False))
+    .replace("__EQUIPMENT__", json.dumps(equipment_data, ensure_ascii=False))
 )
 with open(out_html, "w", encoding="utf-8") as f:
     f.write(html_final)
