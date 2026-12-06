@@ -242,6 +242,29 @@ html_template = """<!DOCTYPE html>
   .eq-entry-details { margin-top: 8px; }
   .eq-entry-details summary { font-size: 12px; color: #94a3b8; cursor: pointer; user-select: none; }
   .eq-entry-details summary:hover { color: #38bdf8; }
+  .eq-qual-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; padding: 8px 12px; background: rgba(15,23,42,0.55); border: 1px solid rgba(148,163,184,0.16); border-radius: 12px; }
+  .eq-qual-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .eq-qual-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.28); background: rgba(30,41,59,0.7); color: #cbd5e1; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .15s; }
+  .eq-qual-btn:hover { border-color: #94a3b8; color: #fff; }
+  .eq-qual-btn.q1.active { background: #475569; border-color: #cbd5e1; color: #fff; }
+  .eq-qual-btn.q2.active { background: #15803d; border-color: #4ade80; color: #fff; }
+  .eq-qual-btn.q3.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  .eq-qual-btn.q4.active { background: #7e22ce; border-color: #c084fc; color: #fff; }
+  .eq-qual-btn.q5.active { background: linear-gradient(135deg, #d97706, #eab308); border-color: #fef08a; color: #0f172a; }
+  .eq-qual-note { margin-top: 8px; font-size: 11.5px; color: #94a3b8; }
+  .eq-qual-guide { background: rgba(15,23,42,0.68); border: 1px solid rgba(250,204,21,0.28); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+  .eq-qual-guide-title { font-size: 15px; font-weight: 700; color: #fde047; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .eq-qual-guide-desc { font-size: 12.5px; color: #cbd5e1; margin-bottom: 10px; line-height: 1.55; }
+  .eq-qual-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .eq-qual-tbl th, .eq-qual-tbl td { padding: 7px 10px; border-bottom: 1px solid rgba(148,163,184,0.14); text-align: left; }
+  .eq-qual-tbl th { color: #94a3b8; font-weight: 600; font-size: 12px; background: rgba(30,41,59,0.55); }
+  .eq-qual-tbl tr:last-child td { border-bottom: none; }
+  .eq-qbadge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .eq-qbadge.q1 { background: rgba(100,116,139,0.35); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.45); }
+  .eq-qbadge.q2 { background: rgba(21,128,61,0.35); color: #86efac; border: 1px solid rgba(74,222,128,0.45); }
+  .eq-qbadge.q3 { background: rgba(29,78,216,0.35); color: #93c5fd; border: 1px solid rgba(96,165,250,0.45); }
+  .eq-qbadge.q4 { background: rgba(126,34,206,0.35); color: #d8b4fe; border: 1px solid rgba(192,132,252,0.45); }
+  .eq-qbadge.q5 { background: linear-gradient(135deg, rgba(217,119,6,0.85), rgba(234,179,8,0.85)); color: #0f172a; border: 1px solid #fef08a; }
   .eq-lv-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12.5px; }
   .eq-lv-table td { padding: 4px 8px; border-bottom: 1px solid rgba(51,65,85,0.45); }
   .eq-lv-table td:first-child { width: 52px; color: #38bdf8; font-weight: bold; }
@@ -380,24 +403,39 @@ const STORAGE_KEY = "azur_promilia_kibo_owned_v1";
 let eqRarityFilter = "all";
 let eqEnhLv = 15;
 let eqStarLv = 6;
+let eqQuality = 5;
+const EQ_QUALITIES = [
+  { id: 1, name: "新手", mult: 1.6 },
+  { id: 2, name: "進階", mult: 1.7 },
+  { id: 3, name: "精良", mult: 1.8 },
+  { id: 4, name: "史詩", mult: 1.9 },
+  { id: 5, name: "傳奇", mult: 2.0 },
+];
 
 function openEquipModal(it, setObj) {
   const modal = document.getElementById("kiboModal");
   const box = document.getElementById("kiboModalBox");
   const lvs = Object.keys(it.mainLvs || {}).map(Number).sort((a,b) => a - b);
-  const steps = lvs.length > 0 ? [0, 3, 6, 9, 12, 15].filter(x => it.mainLvs[String(x)] !== undefined) : [];
+  const maxLv = lvs.length ? lvs[lvs.length - 1] : 0;
+  const baseSteps = [0, 3, 6, 9, 12, 15].filter(x => it.mainLvs && it.mainLvs[String(x)] !== undefined);
+  if (lvs.length && !baseSteps.includes(maxLv)) baseSteps.push(maxLv);
+  const steps = baseSteps.sort((a,b) => a - b);
   if (steps.length && !steps.includes(eqEnhLv)) eqEnhLv = steps[steps.length - 1];
   eqStarLv = it.maxStar || 0;
 
-  const rarityLabel = { "金": "傳奇", "紫": "史詩", "藍": "進階", "綠": "精良", "白": "新手" };
+  const rarityLabel = { "金": "金裝", "紫": "紫裝", "藍": "藍裝", "綠": "綠裝", "白": "白裝" };
   const renderEqModal = () => {
-    const curVal = (it.mainLvs && it.mainLvs[String(eqEnhLv)]) || "";
+    const qObj = EQ_QUALITIES.find(q => q.id === eqQuality) || EQ_QUALITIES[4];
+    const qMult = qObj.mult;
     const idx = steps.indexOf(eqEnhLv);
     const fillPct = steps.length > 1 ? (idx / (steps.length - 1)) * 100 : 100;
     const lvBtns = steps.map((lv, i) => {
       const cls = lv === eqEnhLv ? " active" : (i < idx ? " passed" : "");
       return `<button class="lv-btn${cls}" data-eqlv="${lv}">+${lv}</button>`;
     }).join("");
+    const qualBtns = EQ_QUALITIES.map(q =>
+      `<button class="eq-qual-btn q${q.id}${q.id === eqQuality ? " active" : ""}" data-eqq="${q.id}">${q.name}</button>`
+    ).join("");
 
     // Star level bar (0..maxStar)
     let starBarHtml = "";
@@ -486,6 +524,10 @@ function openEquipModal(it, setObj) {
         </div>
       </div>
       ${steps.length ? `
+        <div class="eq-qual-bar">
+          <span class="lv-bar-lbl">🏅 裝備品階</span>
+          <div class="eq-qual-btns">${qualBtns}</div>
+        </div>
         <div class="lv-bar">
           <span class="lv-bar-lbl">🎯 強化等級</span>
           <div class="lv-track-wrap">
@@ -497,13 +539,35 @@ function openEquipModal(it, setObj) {
       ` : ""}
       ${starBarHtml}
       <div class="m-skill-list">
-        ${(it.mainAttr || it.elem) ? `<div class="m-skill"><div class="m-skill-name"><span>📊 主屬性（+${eqEnhLv}）</span></div><div class="m-skill-desc" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">${it.elem ? `<span>${renderElem(it.elem)} <span class="hl-${it.elem}">${it.elem}屬性傷害增幅</span>：<span class="hl-num" style="font-size:17px;">+${(4.5 * (1 + 0.2 * eqEnhLv)).toFixed(1)}%</span></span>` : ""}${it.mainAttr ? `<span>${it.mainAttr.replace("%","")}：<span class="hl-num" style="font-size:17px;">${curVal}</span></span>` : ""}</div></div>` : ""}
+        ${(it.mainAttr || it.elem || (it.mainAttrs && it.mainAttrs.length)) ? (() => {
+          const parts = [];
+          if (it.elem) {
+            const rawEl = it.elemRaw && it.elemRaw[String(eqEnhLv)];
+            const elPct = rawEl !== undefined ? (rawEl * qMult / 100) : (4.5 * (1 + 0.2 * eqEnhLv) * qMult);
+            parts.push(`<span>${renderElem(it.elem)} <span class="hl-${it.elem}">${it.elem}屬性傷害增幅</span>：<span class="hl-num" style="font-size:17px;">+${elPct.toFixed(1)}%</span></span>`);
+          }
+          if (it.mainAttrs && it.mainAttrs.length) {
+            it.mainAttrs.forEach(ma => {
+              const rv = ma.raw && ma.raw[String(eqEnhLv)];
+              if (rv === undefined) return;
+              const valStr = ma.isPct ? `+${(rv * qMult / 100).toFixed(1)}%` : `+${Math.round(rv * qMult)}`;
+              parts.push(`<span>${ma.name}：<span class="hl-num" style="font-size:17px;">${valStr}</span></span>`);
+            });
+          } else if (it.mainAttr) {
+            const curVal = (it.mainLvs && it.mainLvs[String(eqEnhLv)]) || "";
+            parts.push(`<span>${it.mainAttr.replace("%","")}：<span class="hl-num" style="font-size:17px;">${curVal}</span></span>`);
+          }
+          return `<div class="m-skill"><div class="m-skill-name"><span>📊 主屬性（+${eqEnhLv} · ${qObj.name}）</span></div><div class="m-skill-desc" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">${parts.join("")}</div></div>`;
+        })() : ""}
         ${entriesHtml}
         ${setHtml}
         ${wayHtml}
       </div>
     `;
     box.querySelector("#modalCloseBtn").onclick = () => modal.classList.add("hidden");
+    box.querySelectorAll("[data-eqq]").forEach(btn => {
+      btn.onclick = () => { eqQuality = Number(btn.dataset.eqq); renderEqModal(); };
+    });
     box.querySelectorAll("[data-eqlv]").forEach(btn => {
       btn.onclick = () => { eqEnhLv = Number(btn.dataset.eqlv); renderEqModal(); };
     });
@@ -518,10 +582,10 @@ function openEquipModal(it, setObj) {
 function renderEquipPage(list) {
   const bar = document.createElement("div");
   bar.className = "eq-toolbar";
-  const rarityLabel = { "金": "傳奇", "紫": "史詩", "藍": "進階", "綠": "精良", "白": "新手" };
+  const rarityLabel = { "金": "金裝", "紫": "紫裝", "藍": "藍裝", "綠": "綠裝", "白": "白裝" };
   const filters = [
-    ["all", "全部 (147)"], ["金", "🟡 傳奇 (96)"], ["紫", "🟣 史詩 (26)"],
-    ["藍", "🔵 進階 (10)"], ["綠", "🟢 精良 (10)"], ["白", "⚪ 新手 (5)"]
+    ["all", "全部 (147)"], ["金", "🟡 金裝 (96)"], ["紫", "🟣 紫裝 (26)"],
+    ["藍", "🔵 藍裝 (10)"], ["綠", "🟢 綠裝 (10)"], ["白", "⚪ 白裝 (5)"]
   ];
   bar.innerHTML = filters.map(([k, lbl]) =>
     `<button class="btn${eqRarityFilter === k ? " active" : ""}" data-eqr="${k}">${lbl}</button>`
@@ -530,6 +594,31 @@ function renderEquipPage(list) {
     b.onclick = () => { eqRarityFilter = b.dataset.eqr; render(); };
   });
   list.appendChild(bar);
+
+  // Quality tier explanation card above weapons
+  const qGuide = document.createElement("div");
+  qGuide.className = "eq-qual-guide";
+  qGuide.innerHTML = `
+    <div class="eq-qual-guide-title">🏅 裝備品質與強度倍率對照</div>
+    <div class="eq-qual-guide-desc">裝備打造或掉落時會隨機獲得 5 種品階，品階直接決定強化後的<b>主屬性</b>與<b>元素傷害增幅</b>倍率（每高一階 +10%，副詞條僅與同調星級有關）。點擊下方任一裝備即可自由切換品階與強化等級查看數值。</div>
+    <table class="eq-qual-tbl">
+      <thead>
+        <tr>
+          <th>品階</th>
+          <th>實際倍率</th>
+          <th>以「曠野烈陽 +12」為例（火傷 / 攻擊力）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="eq-qbadge q1">新手</span></td><td><span class="hl-num">× 1.6</span>（+60%）</td><td>+24.5% / +20.4%</td></tr>
+        <tr><td><span class="eq-qbadge q2">進階</span></td><td><span class="hl-num">× 1.7</span>（+70%）</td><td>+26.0% / +21.7%</td></tr>
+        <tr><td><span class="eq-qbadge q3">精良</span></td><td><span class="hl-num">× 1.8</span>（+80%）</td><td>+27.5% / +23.0%</td></tr>
+        <tr><td><span class="eq-qbadge q4">史詩</span></td><td><span class="hl-num">× 1.9</span>（+90%）</td><td>+29.1% / +24.2%</td></tr>
+        <tr><td><span class="eq-qbadge q5">傳奇</span></td><td><span class="hl-num" style="color:#fde047;">× 2.0</span>（+100%）</td><td><b style="color:#fde047;">+30.6% / +25.5%</b></td></tr>
+      </tbody>
+    </table>
+  `;
+  list.appendChild(qGuide);
 
   const matchR = (it) => eqRarityFilter === "all" || it.rarity === eqRarityFilter;
 
