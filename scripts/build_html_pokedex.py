@@ -35,12 +35,15 @@ for block in rows:
             if chain and chain[-1]["type"] == "kibo" and chain[-1]["num"] == num.strip() and chain[-1]["name"] == fix_tc(name.strip()):
                 continue
             elem = [fix_tc(e1)] + ([fix_tc(e2)] if e2 else [])
+            st_fixed = fix_tc(stage.strip()).replace("完全体", "超限體").replace("完全體", "超限體")
+            if num.strip().upper() == "NO.161":
+                st_fixed = "成長期"
             chain.append({
                 "type": "kibo",
                 "num": num.strip(),
                 "name": fix_tc(name.strip()),
                 "elem": elem,
-                "stage": fix_tc(stage.strip()),
+                "stage": st_fixed,
                 "img": img.strip(),
             })
         elif need_html:
@@ -68,6 +71,34 @@ for c in chains:
     if any(k in names for k in main_story):
         tags.append("story")
     c.append({"type": "meta", "tags": tags})
+
+# Merge official 3217420 icons & 18 missing kibos, then sort all chains by NO.xxx
+patch_path = os.path.join(r"C:\Users\Sola\.gemini\antigravity\scratch\kibo_pokedex", "data", "official_kibo_patch.json")
+if os.path.exists(patch_path):
+    with open(patch_path, "r", encoding="utf-8") as f:
+        patch = json.load(f)
+    off_imgs = patch.get("official_imgs", {})
+    for c in chains:
+        for it in c:
+            if it.get("type") == "kibo":
+                n_up = it["num"].upper()
+                if n_up in off_imgs:
+                    it["img"] = off_imgs[n_up]
+                # Normalize NO.1 -> NO.001 for clean display
+                m_num = re.match(r"^NO\.(\d+)([A-Z]*)$", n_up)
+                if m_num:
+                    it["num"] = f"NO.{int(m_num.group(1)):03d}{m_num.group(2)}"
+    chains.extend(patch.get("extra_chains", []))
+
+def chain_sort_key(c):
+    for it in c:
+        if it.get("type") == "kibo":
+            m = re.match(r"^NO\.(\d+)", it["num"].upper())
+            if m:
+                return int(m.group(1))
+    return 9999
+
+chains.sort(key=chain_sort_key)
 
 out_dir = r"C:\Users\Sola\.gemini\antigravity\scratch\kibo_pokedex"
 os.makedirs(out_dir, exist_ok=True)
@@ -121,6 +152,8 @@ html_template = """<!DOCTYPE html>
   .b-hatch { background: #4c1d95; color: #e9d5ff; }
   .b-item { background: #78350f; color: #fde68a; }
   .b-story { background: #064e3b; color: #a7f3d0; }
+  .b-legend { background: linear-gradient(90deg, #b45309, #d97706); color: #fef3c7; }
+  .b-weekly { background: #6d28d9; color: #ede9fe; }
   .b-home { background: linear-gradient(135deg, rgba(14,116,144,0.45), rgba(37,99,235,0.35)); border: 1.5px solid #38bdf8; color: #f0f9ff; font-size: 14.5px; padding: 5px 14px; box-shadow: 0 0 10px rgba(56,189,248,0.22); letter-spacing: 0.3px; }
   .b-home .cnt-num { font-size: 18px; color: #fde047; font-weight: 900; margin: 0 2px; }
   .b-normal { background: #334155; color: #cbd5e1; }
@@ -320,7 +353,7 @@ html_template = """<!DOCTYPE html>
   <div class="controls" id="controlsBar">
     <input id="search" type="text" placeholder="搜尋奇波名稱、編號或屬性..." />
     <div id="pokedexFilters" style="display:flex;flex-wrap:wrap;gap:8px;">
-      <button class="btn active" data-filter="all">全部 (65)</button>
+      <button class="btn active" data-filter="all">全部 (81)</button>
       <button class="btn" data-filter="hatch">🥚 只能孵蛋</button>
       <button class="btn" data-filter="bond">💖 好感度6取得</button>
       <button class="btn" data-filter="story">📖 主線贈送</button>
@@ -356,6 +389,7 @@ function openEquipModal(it, setObj) {
   if (steps.length && !steps.includes(eqEnhLv)) eqEnhLv = steps[steps.length - 1];
   eqStarLv = it.maxStar || 0;
 
+  const rarityLabel = { "金": "傳奇", "紫": "史詩", "藍": "進階", "綠": "精良", "白": "新手" };
   const renderEqModal = () => {
     const curVal = (it.mainLvs && it.mainLvs[String(eqEnhLv)]) || "";
     const idx = steps.indexOf(eqEnhLv);
@@ -442,7 +476,7 @@ function openEquipModal(it, setObj) {
       <div class="modal-head">
         ${it.img ? `<img src="${it.img}" alt="${it.name}" referrerpolicy="no-referrer" />` : ""}
         <div>
-          <div class="modal-title">${it.name} <span class="eq-pill eq-p-${it.rarity}">${it.rarity}裝</span></div>
+          <div class="modal-title">${it.name} <span class="eq-pill eq-p-${it.rarity}">${rarityLabel[it.rarity] || it.rarity}</span></div>
           <div class="modal-tags">
             ${it.elem ? renderElem(it.elem) : ""}
             ${it.slot ? `<span class="m-tag">${it.slot}</span>` : ""}
@@ -463,7 +497,7 @@ function openEquipModal(it, setObj) {
       ` : ""}
       ${starBarHtml}
       <div class="m-skill-list">
-        ${it.mainAttr ? `<div class="m-skill"><div class="m-skill-name"><span>📊 主屬性（+${eqEnhLv}）</span></div><div class="m-skill-desc">${it.mainAttr.replace("%","")}：<span class="hl-num" style="font-size:17px;">${curVal}</span></div></div>` : ""}
+        ${(it.mainAttr || it.elem) ? `<div class="m-skill"><div class="m-skill-name"><span>📊 主屬性（+${eqEnhLv}）</span></div><div class="m-skill-desc" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">${it.elem ? `<span>${renderElem(it.elem)} <span class="hl-${it.elem}">${it.elem}屬性傷害增幅</span>：<span class="hl-num" style="font-size:17px;">+${(4.5 * (1 + 0.2 * eqEnhLv)).toFixed(1)}%</span></span>` : ""}${it.mainAttr ? `<span>${it.mainAttr.replace("%","")}：<span class="hl-num" style="font-size:17px;">${curVal}</span></span>` : ""}</div></div>` : ""}
         ${entriesHtml}
         ${setHtml}
         ${wayHtml}
@@ -484,9 +518,10 @@ function openEquipModal(it, setObj) {
 function renderEquipPage(list) {
   const bar = document.createElement("div");
   bar.className = "eq-toolbar";
+  const rarityLabel = { "金": "傳奇", "紫": "史詩", "藍": "進階", "綠": "精良", "白": "新手" };
   const filters = [
-    ["all", "全部 (147)"], ["金", "🟡 金裝 (96)"], ["紫", "🟣 紫裝 (26)"],
-    ["藍", "🔵 藍裝 (10)"], ["綠", "🟢 綠裝 (10)"], ["白", "⚪ 白裝 (5)"]
+    ["all", "全部 (147)"], ["金", "🟡 傳奇 (96)"], ["紫", "🟣 史詩 (26)"],
+    ["藍", "🔵 進階 (10)"], ["綠", "🟢 精良 (10)"], ["白", "⚪ 新手 (5)"]
   ];
   bar.innerHTML = filters.map(([k, lbl]) =>
     `<button class="btn${eqRarityFilter === k ? " active" : ""}" data-eqr="${k}">${lbl}</button>`
@@ -509,7 +544,7 @@ function renderEquipPage(list) {
       <img src="${it.img}" alt="${it.name}" loading="lazy" referrerpolicy="no-referrer" />
       <div class="eq-name">${it.name}</div>
       <div class="eq-meta">
-        <span class="eq-pill eq-p-${it.rarity}">${it.rarity}</span>
+        <span class="eq-pill eq-p-${it.rarity}">${rarityLabel[it.rarity] || it.rarity}</span>
         ${it.slot ? `<span>${it.slot}</span>` : ""}
         ${it.maxStar > 0 ? `<span style="color:#fde047;">★${it.maxStar}</span>` : ""}
       </div>
@@ -1118,6 +1153,8 @@ function render() {
       if (meta.tags.includes("hatch")) head.innerHTML += '<span class="badge b-hatch">🥚 只能孵蛋（恆光之蛋可自選）</span>';
       if (meta.tags.includes("item")) head.innerHTML += '<span class="badge b-item">🛒 需先買道具進化</span>';
       if (meta.tags.includes("story")) head.innerHTML += '<span class="badge b-story">📖 主線贈送</span>';
+      if (meta.tags.includes("legend")) head.innerHTML += '<span class="badge b-legend">👑 傳說（每週二選一・只能抓1隻）</span>';
+      if (meta.tags.includes("weekly")) head.innerHTML += '<span class="badge b-weekly">✨ 每週稀有（每週限抓各2隻・週一／週四刷新）</span>';
       card.appendChild(head);
     }
 
