@@ -202,6 +202,17 @@ html_template = """<!DOCTYPE html>
   .eq-p-白 { background: rgba(148,163,184,0.2); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.45); }
   .eq-elem-dot { position: absolute; top: 6px; right: 6px; font-size: 10px; padding: 1px 5px; border-radius: 999px; background: rgba(56,189,248,0.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45); }
   .eq-item img.eq-elem-icon { position: absolute; top: 7px; left: 7px; width: 20px; height: 20px; margin: 0; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,0.45); }
+  .eq-entry-card { background: rgba(15,23,42,0.58); border: 1px solid #334155; border-radius: 10px; padding: 11px 13px; margin-top: 8px; }
+  .eq-entry-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; flex-wrap: wrap; }
+  .eq-entry-name { font-size: 14.5px; font-weight: bold; color: #7dd3fc; }
+  .eq-entry-route { font-size: 11.5px; color: #94a3b8; margin-top: 5px; }
+  .eq-entry-details { margin-top: 8px; }
+  .eq-entry-details summary { font-size: 12px; color: #94a3b8; cursor: pointer; user-select: none; }
+  .eq-entry-details summary:hover { color: #38bdf8; }
+  .eq-lv-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12.5px; }
+  .eq-lv-table td { padding: 4px 8px; border-bottom: 1px solid rgba(51,65,85,0.45); }
+  .eq-lv-table td:first-child { width: 52px; color: #38bdf8; font-weight: bold; }
+  .eq-lv-table tr.cur-lv { background: rgba(56,189,248,0.14); }
   .chain-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
   .kibo { background: var(--card2); border: 2px solid var(--border); border-radius: 10px; padding: 8px 10px; width: 132px; text-align: center; cursor: pointer; transition: .15s; position: relative; }
   .kibo:hover { border-color: var(--accent); transform: translateY(-2px); }
@@ -335,6 +346,7 @@ const EQUIPMENT = __EQUIPMENT__;
 const STORAGE_KEY = "azur_promilia_kibo_owned_v1";
 let eqRarityFilter = "all";
 let eqEnhLv = 15;
+let eqStarLv = 6;
 
 function openEquipModal(it, setObj) {
   const modal = document.getElementById("kiboModal");
@@ -342,6 +354,7 @@ function openEquipModal(it, setObj) {
   const lvs = Object.keys(it.mainLvs || {}).map(Number).sort((a,b) => a - b);
   const steps = lvs.length > 0 ? [0, 3, 6, 9, 12, 15].filter(x => it.mainLvs[String(x)] !== undefined) : [];
   if (steps.length && !steps.includes(eqEnhLv)) eqEnhLv = steps[steps.length - 1];
+  eqStarLv = it.maxStar || 0;
 
   const renderEqModal = () => {
     const curVal = (it.mainLvs && it.mainLvs[String(eqEnhLv)]) || "";
@@ -352,9 +365,69 @@ function openEquipModal(it, setObj) {
       return `<button class="lv-btn${cls}" data-eqlv="${lv}">+${lv}</button>`;
     }).join("");
 
-    const starHtml = it.maxStar > 0
-      ? `<div class="m-skill"><div class="m-skill-name"><span>⭐ 升星上限與詞條解鎖</span><span class="eq-pill eq-p-${it.rarity}">最高 ${it.maxStar} 星</span></div><div class="m-skill-desc">此階級裝備最高可升至 <span class="hl-num">${it.maxStar} 星</span>${it.starSteps && it.starSteps.length ? `；於 <span class="hl-num">${it.starSteps.map(s => s + "★").join("、")}</span> 解鎖／提升專屬詞條等級` : ""}。${it.hasElemAttr ? '<br>✨ 此裝備可附帶<span class="hl-team">對應元素屬性詞條</span>。' : ""}</div></div>`
-      : "";
+    // Star level bar (0..maxStar)
+    let starBarHtml = "";
+    if (it.maxStar > 0) {
+      const stars = [];
+      for (let s = 0; s <= it.maxStar; s++) stars.push(s);
+      const sFill = (eqStarLv / it.maxStar) * 100;
+      const sBtns = stars.map(s => {
+        const cls = s === eqStarLv ? " active" : (s < eqStarLv ? " passed" : "");
+        return `<button class="lv-btn${cls}" data-eqstar="${s}">${s}★</button>`;
+      }).join("");
+      starBarHtml = `
+        <div class="lv-bar">
+          <span class="lv-bar-lbl">⭐ 同調星級</span>
+          <div class="lv-track-wrap">
+            <div class="lv-track-bg"></div>
+            <div class="lv-track-fill" style="width:calc((100% - 32px) * ${sFill / 100});"></div>
+            ${sBtns}
+          </div>
+        </div>
+      `;
+    }
+
+    // Entries list with live star calculation + expandable Lv.1~Lv.15 table
+    const defs = EQUIPMENT.entryDefs || {};
+    const entries = it.entries || [];
+    let entriesHtml = "";
+    if (entries.length) {
+      const cards = entries.map(en => {
+        const def = defs[en.id];
+        if (!def) return "";
+        // Determine active level at eqStarLv
+        let activeLv = 0;
+        en.steps.forEach(st => { if (st.star <= eqStarLv) activeLv = st.lv; });
+        const unlockStar = en.steps[0] ? en.steps[0].star : 0;
+        const routeStr = en.steps.map(st => `同調 ${st.star}★→Lv.${st.lv}`).join(" ／ ");
+        const curDesc = activeLv > 0 ? (def.lvs[String(activeLv)] || "") : `同調 ${unlockStar}★ 解鎖此詞條`;
+        const allLvKeys = Object.keys(def.lvs).map(Number).sort((a,b) => a - b);
+        const rowsHtml = allLvKeys.map(lk => `
+          <tr class="${lk === activeLv ? "cur-lv" : ""}">
+            <td>Lv.${lk}</td>
+            <td>${formatSkillDesc(def.lvs[String(lk)])}</td>
+          </tr>
+        `).join("");
+
+        return `
+          <div class="eq-entry-card">
+            <div class="eq-entry-head">
+              <span class="eq-entry-name">${def.name}</span>
+              ${activeLv > 0
+                ? `<span class="m-tag" style="color:#38bdf8;border-color:rgba(56,189,248,0.45);">Lv.${activeLv}</span>`
+                : `<span class="m-tag" style="color:#94a3b8;">同調 ${unlockStar}★ 解鎖</span>`}
+            </div>
+            <div class="m-skill-desc" style="${activeLv === 0 ? "color:#64748b;" : ""}">${activeLv > 0 ? formatSkillDesc(curDesc) : curDesc}</div>
+            <div class="eq-entry-route">${routeStr}</div>
+            <details class="eq-entry-details">
+              <summary>查看各等級疊加效果（Lv.1～Lv.${allLvKeys[allLvKeys.length - 1] || 1}）</summary>
+              <table class="eq-lv-table"><tbody>${rowsHtml}</tbody></table>
+            </details>
+          </div>
+        `;
+      }).join("");
+      entriesHtml = `<div class="m-skill"><div class="m-skill-name"><span>✨ 專屬同調詞條（目前 ${eqStarLv}★）</span></div>${cards}</div>`;
+    }
 
     const setHtml = setObj
       ? `<div class="m-skill"><div class="m-skill-name"><span>🧩 套裝效果：${setObj.name}</span></div><div class="m-skill-desc">${setObj.bonuses.map(b => `<div><b style="color:#fde047;">${b.count} 件套：</b>${formatSkillDesc(b.desc)}</div>`).join("")}</div></div>`
@@ -388,9 +461,10 @@ function openEquipModal(it, setObj) {
           </div>
         </div>
       ` : ""}
+      ${starBarHtml}
       <div class="m-skill-list">
         ${it.mainAttr ? `<div class="m-skill"><div class="m-skill-name"><span>📊 主屬性（+${eqEnhLv}）</span></div><div class="m-skill-desc">${it.mainAttr.replace("%","")}：<span class="hl-num" style="font-size:17px;">${curVal}</span></div></div>` : ""}
-        ${starHtml}
+        ${entriesHtml}
         ${setHtml}
         ${wayHtml}
       </div>
@@ -398,6 +472,9 @@ function openEquipModal(it, setObj) {
     box.querySelector("#modalCloseBtn").onclick = () => modal.classList.add("hidden");
     box.querySelectorAll("[data-eqlv]").forEach(btn => {
       btn.onclick = () => { eqEnhLv = Number(btn.dataset.eqlv); renderEqModal(); };
+    });
+    box.querySelectorAll("[data-eqstar]").forEach(btn => {
+      btn.onclick = () => { eqStarLv = Number(btn.dataset.eqstar); renderEqModal(); };
     });
   };
   renderEqModal();
