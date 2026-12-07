@@ -239,9 +239,54 @@ html_template = """<!DOCTYPE html>
   .eq-entry-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; flex-wrap: wrap; }
   .eq-entry-name { font-size: 14.5px; font-weight: bold; color: #7dd3fc; }
   .eq-entry-route { font-size: 11.5px; color: #94a3b8; margin-top: 5px; }
-  .eq-entry-details { margin-top: 8px; }
-  .eq-entry-details summary { font-size: 12px; color: #94a3b8; cursor: pointer; user-select: none; }
-  .eq-entry-details summary:hover { color: #38bdf8; }
+  .eq-entry-details { margin-top: 10px; }
+  .eq-entry-details summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 9px;
+    background: rgba(56,189,248,0.10);
+    border: 1px solid rgba(56,189,248,0.35);
+    color: #7dd3fc;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: all .15s;
+  }
+  .eq-entry-details summary::-webkit-details-marker { display: none; }
+  .eq-entry-details summary:hover {
+    background: rgba(56,189,248,0.18);
+    border-color: rgba(125,211,252,0.7);
+    color: #e0f2fe;
+  }
+  .eq-entry-details[open] summary {
+    background: rgba(56,189,248,0.16);
+    border-color: rgba(56,189,248,0.55);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .eq-entry-details .eq-det-arrow {
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(15,23,42,0.55);
+    color: #bae6fd;
+    white-space: nowrap;
+  }
+  .eq-entry-details .eq-det-arrow::after { content: "點擊展開 ▼"; }
+  .eq-entry-details[open] .eq-det-arrow::after { content: "收合 ▲"; }
+  .eq-entry-details[open] .eq-lv-table {
+    margin-top: 0;
+    border: 1px solid rgba(56,189,248,0.28);
+    border-top: none;
+    border-bottom-left-radius: 9px;
+    border-bottom-right-radius: 9px;
+    overflow: hidden;
+  }
   .eq-qual-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; padding: 8px 12px; background: rgba(15,23,42,0.55); border: 1px solid rgba(148,163,184,0.16); border-radius: 12px; }
   .eq-qual-btns { display: flex; gap: 6px; flex-wrap: wrap; }
   .eq-qual-btn { padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.28); background: rgba(30,41,59,0.7); color: #cbd5e1; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .15s; }
@@ -492,7 +537,7 @@ function openEquipModal(it, setObj) {
             <div class="m-skill-desc" style="${activeLv === 0 ? "color:#64748b;" : ""}">${activeLv > 0 ? formatSkillDesc(curDesc) : curDesc}</div>
             <div class="eq-entry-route">${routeStr}</div>
             <details class="eq-entry-details">
-              <summary>查看各等級疊加效果（Lv.1～Lv.${allLvKeys[allLvKeys.length - 1] || 1}）</summary>
+              <summary><span>📊 Lv.1～Lv.${allLvKeys[allLvKeys.length - 1] || 1} 疊加效果表</span><span class="eq-det-arrow"></span></summary>
               <table class="eq-lv-table"><tbody>${rowsHtml}</tbody></table>
             </details>
           </div>
