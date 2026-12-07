@@ -375,6 +375,149 @@ html_template = """<!DOCTYPE html>
   .el-無 { color: #94a3b8; border-color: rgba(148,163,184,0.45); }
   .arrow { display: flex; flex-direction: column; align-items: center; color: #38bdf8; font-size: 12px; min-width: 70px; text-align: center; }
   .arrow .cond { background: #0f172a; border: 1px solid #334155; padding: 2px 7px; border-radius: 6px; color: #fde68a; font-size: 11px; margin-bottom: 2px; max-width: 140px; }
+  /* Team Guides Tab */
+  .tm-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .tm-toolbar .btn { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+  .tm-toolbar .btn img { width: 18px; height: 18px; border-radius: 50%; margin: 0; }
+  .tm-lv-bar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:10px 0; padding:10px 14px; border-radius:12px; background:rgba(56,189,248,.08); border:1px solid rgba(56,189,248,.35); }
+.tm-lv-lbl { font-weight:800; color:#7dd3fc; margin-right:4px; }
+.tm-lv-desc { font-size:13.5px; color:#e2e8f0; margin-left:6px; }
+.tm-lv-tag { margin-top:5px; font-size:12.5px; color:#fde68a; background:rgba(250,204,21,.1); border:1px solid rgba(250,204,21,.35); border-radius:8px; padding:2px 8px; display:inline-block; }
+.tm-ver-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding: 10px 14px; background: rgba(56,189,248,0.10); border: 1px solid rgba(56,189,248,0.35); border-radius: 12px; font-size: 14px; color: #e0f2fe; }
+  .tm-ver-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #0284c7; color: #ffffff; font-weight: 800; font-size: 13px; margin-right: 6px; }
+  .tm-counter-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(74,222,128,0.4); }
+  .tm-counter-tag img { width: 17px; height: 17px; border-radius: 50%; margin: 0; }
+  .tm-sub-box { margin: 12px 0; background: rgba(15,23,42,0.62); border: 1px solid rgba(56,189,248,0.28); border-radius: 12px; overflow: hidden; }
+  .tm-sub-title { padding: 8px 12px; background: rgba(30,41,59,0.85); color: #bae6fd; font-size: 14.5px; font-weight: 800; border-bottom: 1px solid rgba(148,163,184,0.16); }
+  .tm-sub-tbl { width: 100%; border-collapse: collapse; font-size: 14.2px; color: #f8fafc; }
+  .tm-sub-tbl th, .tm-sub-tbl td { padding: 8px 11px; border-bottom: 1px solid rgba(148,163,184,0.14); text-align: left; vertical-align: top; }
+  .tm-sub-tbl th { color: #e2e8f0; font-size: 13.5px; background: rgba(15,23,42,0.55); white-space: nowrap; }
+  .tm-sub-tbl tr:last-child td { border-bottom: none; }
+  .tm-legend { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; padding: 10px 14px; background: rgba(15,23,42,0.72); border: 1px solid rgba(148,163,184,0.22); border-radius: 12px; font-size: 14.5px; color: #f1f5f9; }
+  .tm-card { background: linear-gradient(180deg, rgba(22,30,49,0.95), rgba(15,23,42,0.96)); border: 1px solid rgba(148,163,184,0.24); border-radius: 16px; padding: 18px; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
+  .tm-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .tm-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tm-title { font-size: 21px; font-weight: 800; color: #ffffff; }
+  .tm-badge { font-size: 13.5px; font-weight: 700; padding: 3px 11px; border-radius: 999px; background: linear-gradient(135deg, rgba(217,119,6,0.9), rgba(234,179,8,0.9)); color: #0f172a; }
+  .tm-badge.sr4 { background: rgba(139,92,246,0.34); color: #ede9fe; border: 1px solid rgba(167,139,250,0.6); }
+  .tm-model { font-size: 13.5px; font-weight: 700; padding: 3px 11px; border-radius: 999px; background: rgba(56,189,248,0.18); color: #bae6fd; border: 1px solid rgba(56,189,248,0.45); }
+  .tm-summary { font-size: 15.5px; font-weight: 500; text-shadow: 0 0 0.45px rgba(248,250,252,0.5); color: #f8fafc; line-height: 1.65; margin-bottom: 12px; letter-spacing: 0.15px; }
+  .tm-pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 780px) { .tm-pc-grid { grid-template-columns: 1fr; } }
+  .tm-pc-box { border-radius: 10px; padding: 9px 12px; font-size: 14px; line-height: 1.6; }
+  .tm-pc-box.pros { background: rgba(22,163,74,0.12); border: 1px solid rgba(74,222,128,0.35); color: #dcfce7; }
+  .tm-pc-box.cons { background: rgba(244,63,94,0.11); border: 1px solid rgba(251,113,133,0.36); color: #ffe4e6; }
+  .tm-pc-lbl { font-weight: 800; font-size: 13.5px; margin-bottom: 3px; }
+  .tm-pc-box.pros .tm-pc-lbl { color: #86efac; }
+  .tm-pc-box.cons .tm-pc-lbl { color: #fda4af; }
+  .tm-rank-box { background: rgba(15,23,42,0.78); border: 1px solid rgba(250,204,21,0.35); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+  .tm-rank-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .tm-rank-title { font-size: 16.5px; font-weight: 800; color: #fde047; }
+  .tm-rank-note { font-size: 12.8px; color: #cbd5e1; }
+  .tm-rank-tbl { width: 100%; border-collapse: collapse; font-size: 13.8px; color: #f8fafc; }
+  .tm-rank-tbl th, .tm-rank-tbl td { padding: 7px 10px; border-bottom: 1px solid rgba(148,163,184,0.14); text-align: left; vertical-align: middle; }
+  .tm-rank-tbl th { color: #94a3b8; font-size: 12.5px; font-weight: 700; background: rgba(30,41,59,0.65); white-space: nowrap; }
+  .tm-rank-tbl tbody tr { cursor: pointer; transition: background .15s; }
+  .tm-rank-tbl tbody tr:hover { background: rgba(56,189,248,0.12); }
+  .tm-rank-tbl tr:last-child td { border-bottom: none; }
+  .tm-rank-num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px; font-weight: 900; font-size: 13px; background: rgba(51,65,85,0.85); color: #e2e8f0; }
+  .tm-rank-num.r1 { background: linear-gradient(135deg, #d97706, #facc15); color: #0f172a; }
+  .tm-rank-num.r2 { background: linear-gradient(135deg, #64748b, #cbd5e1); color: #0f172a; }
+  .tm-rank-num.r3 { background: linear-gradient(135deg, #9a3412, #fb923c); color: #ffffff; }
+  .tm-bar-wrap { display: flex; align-items: center; gap: 8px; min-width: 150px; }
+  .tm-bar-bg { flex: 1; height: 8px; background: rgba(51,65,85,0.7); border-radius: 999px; overflow: hidden; }
+  .tm-bar-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #facc15); border-radius: 999px; }
+  .tm-bar-val { font-weight: 800; color: #7dd3fc; font-size: 13px; min-width: 42px; text-align: right; }
+  .tm-rank-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; background: rgba(250,204,21,0.18); color: #fef08a; border: 1px solid rgba(250,204,21,0.48); }
+  .tm-roster-bar { background: rgba(30,41,59,0.68); border: 1px solid rgba(56,189,248,0.34); border-radius: 12px; padding: 10px 13px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .tm-roster-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .tm-roster-cur { font-size: 13.8px; font-weight: 800; color: #e0f2fe; }
+  .tm-roster-cur b { color: #fde047; }
+  .tm-reset-btn { padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.45); background: rgba(15,23,42,0.75); color: #cbd5e1; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .tm-reset-btn:hover { border-color: #7dd3fc; color: #ffffff; }
+  .tm-roster-rows { display: flex; flex-direction: column; gap: 7px; }
+  .tm-roster-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .tm-roster-slot { font-size: 12.8px; font-weight: 800; color: #7dd3fc; min-width: 92px; }
+  .tm-alt-bar { background: rgba(56,189,248,0.10); border: 1px solid rgba(56,189,248,0.32); border-radius: 10px; padding: 7px 9px; margin-bottom: 2px; }
+  .tm-alt-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+  .tm-alt-lbl { font-size: 12.2px; font-weight: 800; color: #7dd3fc; }
+  .tm-cmp-btn { padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(250,204,21,0.65); background: rgba(250,204,21,0.16); color: #fef08a; font-size: 12px; font-weight: 800; cursor: pointer; transition: all .15s; white-space: nowrap; }
+  .tm-cmp-btn:hover { background: rgba(250,204,21,0.32); color: #ffffff; transform: translateY(-1px); }
+  .modal-box.cmp-modal { max-width: 1140px; width: 96vw; padding: 20px 22px; }
+  .cmp-head { margin-bottom: 12px; padding-right: 36px; }
+  .cmp-title { font-size: 19px; font-weight: 800; color: #ffffff; margin-bottom: 4px; }
+  .cmp-sub { font-size: 13.5px; color: #cbd5e1; }
+  .cmp-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .cmp-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 4px 5px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.38); background: rgba(15,23,42,0.75); color: #94a3b8; font-size: 13px; font-weight: 700; cursor: pointer; transition: all .15s; }
+  .cmp-chip img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; object-position: center 15%; }
+  .cmp-chip.on { background: rgba(2,132,199,0.38); border-color: #7dd3fc; color: #ffffff; }
+  .cmp-scroll { overflow-x: auto; border: 1px solid rgba(148,163,184,0.24); border-radius: 12px; background: rgba(15,23,42,0.75); }
+  .cmp-tbl { width: 100%; border-collapse: collapse; font-size: 13.8px; color: #f8fafc; min-width: 640px; }
+  .cmp-tbl th, .cmp-tbl td { padding: 10px 12px; border-bottom: 1px solid rgba(148,163,184,0.16); border-right: 1px solid rgba(148,163,184,0.12); vertical-align: top; text-align: left; }
+  .cmp-tbl th:last-child, .cmp-tbl td:last-child { border-right: none; }
+  .cmp-tbl tr:last-child td, .cmp-tbl tr:last-child th { border-bottom: none; }
+  .cmp-tbl .cmp-row-lbl { width: 118px; min-width: 106px; background: rgba(30,41,59,0.92); color: #bae6fd; font-weight: 800; font-size: 13.2px; position: sticky; left: 0; z-index: 2; white-space: nowrap; }
+  .cmp-col-head { background: rgba(30,41,59,0.72); min-width: 215px; }
+  .cmp-col-head.cur { background: linear-gradient(180deg, rgba(2,132,199,0.28), rgba(30,41,59,0.85)); }
+  .cmp-char-top { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+  .cmp-char-name { font-size: 16.5px; font-weight: 800; color: #ffffff; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .cmp-char-name img { width: 17px; height: 17px; border-radius: 50%; margin: 0; }
+  .cmp-apply-btn { width: 100%; margin-top: 8px; padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(56,189,248,0.6); background: rgba(2,132,199,0.32); color: #e0f2fe; font-size: 13px; font-weight: 800; cursor: pointer; transition: all .15s; }
+  .cmp-apply-btn:hover { background: #0284c7; color: #ffffff; }
+  .cmp-apply-btn.active { background: rgba(34,197,94,0.24); border-color: rgba(74,222,128,0.65); color: #86efac; cursor: default; }
+  .cmp-verdict { color: #fef08a; font-weight: 600; line-height: 1.55; }
+  .cmp-tbl ul { margin: 0; padding-left: 16px; }
+  .cmp-tbl li { margin: 3px 0; line-height: 1.5; }
+  .tm-alt-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tm-alt-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 4px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.35); background: rgba(15,23,42,0.85); color: #e2e8f0; font-size: 12.8px; font-weight: 700; cursor: pointer; transition: all .15s; }
+  .tm-alt-pill:hover { border-color: #7dd3fc; color: #ffffff; transform: translateY(-1px); }
+  .tm-alt-pill.active { background: linear-gradient(135deg, rgba(2,132,199,0.85), rgba(56,189,248,0.75)); border-color: #bae6fd; color: #ffffff; box-shadow: 0 0 10px rgba(56,189,248,0.45); }
+  .tm-alt-pill img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; object-position: center 15%; background: #1e293b; border: 1px solid rgba(255,255,255,0.35); }
+  .tm-alt-tag { font-size: 11px; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: rgba(15,23,42,0.55); color: #fde047; }
+  .tm-alt-pill.active .tm-alt-tag { background: rgba(15,23,42,0.4); color: #fef08a; }
+  .tm-flow { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr; gap: 10px; align-items: stretch; margin-bottom: 16px; }
+  @media (max-width: 960px) { .tm-flow { grid-template-columns: 1fr; } .tm-arrow { transform: rotate(90deg); height: 22px; } }
+  .tm-arrow { display: flex; align-items: center; justify-content: center; color: #38bdf8; font-size: 22px; font-weight: 900; text-shadow: 0 0 12px rgba(56,189,248,0.55); }
+  .tm-node { background: rgba(15,23,42,0.82); border: 1px solid rgba(148,163,184,0.26); border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 10px; }
+  .tm-node.dps { border-color: rgba(250,204,21,0.58); background: linear-gradient(180deg, rgba(45,35,18,0.45), rgba(15,23,42,0.9)); }
+  .tm-node.sub { border-color: rgba(244,63,94,0.48); background: linear-gradient(180deg, rgba(45,20,30,0.4), rgba(15,23,42,0.9)); }
+  .tm-node-top { display: flex; align-items: center; gap: 11px; }
+  .tm-ava-wrap { width: 66px; height: 66px; border-radius: 13px; overflow: hidden; flex-shrink: 0; border: 2px solid #94a3b8; background: radial-gradient(circle at 50% 35%, #1e293b, #0b1120); display: flex; align-items: center; justify-content: center; }
+  .tm-ava-wrap.r5 { border-color: #facc15; box-shadow: 0 0 10px rgba(250,204,21,0.32); }
+  .tm-ava-wrap.r4 { border-color: #a78bfa; box-shadow: 0 0 8px rgba(167,139,250,0.3); }
+  .tm-ava { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; image-rendering: -webkit-optimize-contrast; filter: contrast(1.06) saturate(1.04); }
+  .tm-ava.zoom { transform: scale(1.16); transform-origin: center 22%; }
+  .tm-ava-placeholder { width: 58px; height: 58px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; color: #bae6fd; background: radial-gradient(circle at 30% 30%, #38bdf8, #1e293b); border: 2px solid #7dd3fc; }
+  .tm-node-info { min-width: 0; flex: 1; }
+  .tm-node-name { font-size: 18px; font-weight: 800; color: #ffffff; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tm-node-alt { font-size: 13px; color: #e2e8f0; font-weight: 500; }
+  .tm-role-tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-top: 4px; }
+  .tm-role-tag.dps { background: rgba(250,204,21,0.24); color: #fef08a; border: 1px solid rgba(250,204,21,0.5); }
+  .tm-role-tag.sub { background: rgba(244,63,94,0.22); color: #fecdd3; border: 1px solid rgba(244,63,94,0.5); }
+  .tm-role-tag.sup { background: rgba(56,189,248,0.2); color: #bae6fd; border: 1px solid rgba(56,189,248,0.45); }
+  .tm-node-elems { display: inline-flex; gap: 3px; align-items: center; }
+  .tm-node-elems img { width: 19px; height: 19px; border-radius: 50%; margin: 0; }
+  .tm-src-box { background: rgba(30,41,59,0.65); border: 1px solid rgba(148,163,184,0.18); border-radius: 10px; padding: 8px 10px; font-size: 14.2px; line-height: 1.6; color: #f8fafc; }
+  .tm-src-lbl { font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .tm-src-lbl .tm-link { color: #7dd3fc; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; font-size: 13.5px; }
+  .tm-src-lbl .tm-link:hover { color: #e0f2fe; }
+  .tm-src-box ul { margin: 0; padding-left: 16px; }
+  .tm-src-box li { margin: 3px 0; }
+  .tg { display: inline-block; font-size: 12px; font-weight: 800; padding: 0 6px; border-radius: 4px; margin-right: 5px; vertical-align: 1px; }
+  .tg-team { background: rgba(250,204,21,0.24); color: #fef08a; border: 1px solid rgba(250,204,21,0.55); }
+  .tg-partner { background: rgba(56,189,248,0.24); color: #bae6fd; border: 1px solid rgba(56,189,248,0.55); }
+  .tg-self { background: rgba(167,139,250,0.26); color: #ede9fe; border: 1px solid rgba(167,139,250,0.55); }
+  .tg-enemy { background: rgba(244,63,94,0.24); color: #fecdd3; border: 1px solid rgba(244,63,94,0.55); }
+  .tm-build-tbl { width: 100%; border-collapse: collapse; font-size: 14.8px; color: #f8fafc; margin-bottom: 12px; background: rgba(15,23,42,0.62); border-radius: 10px; overflow: hidden; }
+  .tm-build-tbl th, .tm-build-tbl td { padding: 9px 11px; border-bottom: 1px solid rgba(148,163,184,0.16); text-align: left; vertical-align: top; }
+  .tm-build-tbl th { background: rgba(30,41,59,0.85); color: #e2e8f0; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .tm-build-tbl tr:last-child td { border-bottom: none; }
+  .tm-click { color: #7dd3fc; font-weight: 700; cursor: pointer; border-bottom: 1px dashed rgba(125,211,252,0.65); }
+  .tm-click:hover { color: #fde047; border-bottom-color: #fde047; }
+  .tm-subs { font-size: 14.5px; color: #f1f5f9; background: rgba(30,41,59,0.65); border-left: 3px solid #38bdf8; padding: 9px 13px; border-radius: 6px; margin-bottom: 12px; line-height: 1.6; }
+  .tm-step-tbl { width: 100%; border-collapse: collapse; font-size: 14.2px; color: #f8fafc; }
+  .tm-step-tbl th, .tm-step-tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(148,163,184,0.15); text-align: left; vertical-align: top; }
+  .tm-step-tbl th { background: rgba(15,23,42,0.88); color: #e2e8f0; font-size: 13.5px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -387,6 +530,7 @@ html_template = """<!DOCTYPE html>
     <button class="main-tab" data-section="home">🏡 家園放置推薦</button>
     <button class="main-tab" data-section="elem">⚡ 屬性相剋</button>
     <button class="main-tab" data-section="equip">⚔️ 裝備圖鑑</button>
+    <button class="main-tab" data-section="teams">👥 角色配隊</button>
   </div>
 
   <div class="rare-wrap" id="rareWrap">
@@ -444,6 +588,8 @@ const ELEM_ICONS = __ELEM_ICONS__;
 const HOME_GUIDE = __HOME_GUIDE__;
 const KIBO_SKILLS = __KIBO_SKILLS__;
 const EQUIPMENT = __EQUIPMENT__;
+const TEAM_GUIDES = __TEAM_GUIDES__;
+let teamFilter = "all";
 const STORAGE_KEY = "azur_promilia_kibo_owned_v1";
 let eqRarityFilter = "all";
 let eqEnhLv = 15;
@@ -862,6 +1008,678 @@ const ELEM_RULES = {
 };
 const RING_ELEMS = ["火", "冰", "木", "風", "地", "雷", "水"];
 
+let teamNodeSel = {};
+
+function fmtTeamLine(txt) {
+  if (!txt) return "";
+  let s = txt;
+  // Detect target scope badge at front so user sees at a glance: 全隊 / 搭檔 / 自身 / 敵方
+  let badge = "";
+  if (/^不依賴|^吃滿/.test(s)) {
+    badge = '<span class="tg tg-self">自身</span>';
+  } else if (/^趁勝追擊/.test(s)) {
+    badge = '<span class="tg tg-team">全隊</span>';
+  } else if (/敵方|掛「|使敵方|被破韌|易傷/.test(s)) {
+    badge = '<span class="tg tg-enemy">敵方</span>';
+  } else if (/搭檔/.test(s)) {
+    badge = '<span class="tg tg-partner">搭檔</span>';
+  } else if (/^產 \+|全隊|友方|主控|切人可繼承|治療後受治療|隊伍|離場/.test(s)) {
+    badge = '<span class="tg tg-team">全隊</span>';
+  } else if (/自身|入場|暴擊|超限強度 \+120|消印記|大招|星鳴|不消耗|不依賴/.test(s)) {
+    badge = '<span class="tg tg-self">自身</span>';
+  }
+  s = s.replace(/([+-]?\d+(?:\.\d+)?%?(?:~\d+(?:\.\d+)?%)?(?:×\d+)?)/g, '<span class="hl-num">$1</span>');
+  return badge + s;
+}
+
+function findEquipByName(name) {
+  if (!name) return null;
+  for (const it of (EQUIPMENT.loose || [])) {
+    if (it.name === name) return { it, setObj: null };
+  }
+  for (const s of (EQUIPMENT.sets || [])) {
+    for (const it of (s.items || [])) {
+      if (it.name === name) return { it, setObj: s };
+    }
+  }
+  return null;
+}
+
+function openAltCompareModal(teamObj, nodeIdx) {
+  const baseNd = teamObj.nodes[nodeIdx];
+  const alts = baseNd.alts || [];
+  if (!alts.length) return;
+  const candidates = [Object.assign({ _altIdx: -1, tag: "推薦預設" }, baseNd)].concat(
+    alts.map((a, i) => Object.assign({ _altIdx: i }, a))
+  );
+  const selKey = teamObj.id + "_" + nodeIdx;
+  const activeAltIdx = (selKey in teamNodeSel) ? teamNodeSel[selKey] : -1;
+  let picked = new Set(candidates.map(c => c._altIdx));
+
+  const mask = document.createElement("div");
+  mask.className = "modal-mask";
+  mask.onclick = e => { if (e.target === mask) mask.remove(); };
+
+  const box = document.createElement("div");
+  box.className = "modal-box cmp-modal";
+
+  function draw() {
+    const cols = candidates.filter(c => picked.has(c._altIdx));
+    const chipsHtml = candidates.map(c => {
+      const on = picked.has(c._altIdx);
+      return `<button class="cmp-chip${on ? " on" : ""}" data-pick="${c._altIdx}">
+        ${c.img ? `<img src="${c.img}" alt="${c.name}" referrerpolicy="no-referrer" />` : ""}
+        <span>${c.name}</span>
+        <span class="tm-alt-tag">${c.tag || ""}</span>
+      </button>`;
+    }).join("");
+
+    const headCols = cols.map(c => {
+      const isCur = c._altIdx === activeAltIdx;
+      const isSb = c.name === "星臨者";
+      const elems = (c.elems || []).map(el => ELEM_ICONS[el] ? `<img src="${ELEM_ICONS[el]}" alt="${el}" />` : "").join("");
+      return `<th class="cmp-col-head${isCur ? " cur" : ""}">
+        <div class="cmp-char-top">
+          <div class="tm-ava-wrap r${c.rarity}" style="width:48px;height:48px;">
+            <img class="tm-ava${isSb ? "" : " zoom"}" src="${c.img}" alt="${c.name}" referrerpolicy="no-referrer" />
+          </div>
+          <div>
+            <div class="cmp-char-name"><span>${c.name}</span>${elems}</div>
+            <div style="font-size:12px;color:#cbd5e1;margin-top:2px;">${c.rarity}★ · ${c.role}</div>
+          </div>
+        </div>
+        <span class="tm-alt-tag">${c.tag || ""}</span>
+      </th>`;
+    }).join("");
+
+    const row = (lbl, fn) => `<tr><th class="cmp-row-lbl">${lbl}</th>${cols.map(c => `<td>${fn(c)}</td>`).join("")}</tr>`;
+    const bodyHtml = [
+      row("💥 傷害／增傷", c => fmtTeamLine((c.cmp && c.cmp.dmg) || "—")),
+      row("✨ 印記產出", c => fmtTeamLine((c.cmp && c.cmp.marks) || "—")),
+      row("🛡️ 地圖難度 3「躍之星湧」 生存", c => (c.cmp && c.cmp.surv) || "—"),
+      row("💰 造價／操作", c => (c.cmp && c.cmp.cost) || "—"),
+      row("👤 核心技能", c => `<ul>${(c.skillBuffs || []).map(l => `<li>${fmtTeamLine(l)}</li>`).join("")}</ul>`),
+      row("🧩 推薦套裝", c => `<div style="font-weight:700;color:#bae6fd;margin-bottom:3px;">${c.setName} 4件</div><div>${fmtTeamLine(c.setBuff)}</div>`),
+      row("🐾 搭配奇波", c => `<div style="font-weight:700;color:#7dd3fc;margin-bottom:3px;">${c.kiboName}</div><div>${fmtTeamLine(c.kiboBuff)}</div>`),
+      row("🎯 選用建議", c => {
+        const isCur = c._altIdx === activeAltIdx;
+        return `<div class="cmp-verdict">${(c.cmp && c.cmp.verdict) || ""}</div>
+          <button class="cmp-apply-btn${isCur ? " active" : ""}" data-apply="${c._altIdx}">${isCur ? "✓ 目前顯示中" : "套用此角色到卡片"}</button>`;
+      })
+    ].join("");
+
+    box.innerHTML = `
+      <button class="modal-close" title="關閉">×</button>
+      <div class="cmp-head">
+        <div class="cmp-title">⚖️ ${teamObj.title} — 替代角色並排比較（共 ${candidates.length} 位）</div>
+        <div class="cmp-sub">點選下方角色標籤可自由勾選要並排比較的對象（適合 4～5 位候選時聚焦對比），或直接點擊「套用此角色」切換主卡片。</div>
+      </div>
+      <div class="cmp-chips">${chipsHtml}</div>
+      <div class="cmp-scroll">
+        <table class="cmp-tbl">
+          <thead><tr><th class="cmp-row-lbl">比較項目</th>${headCols}</tr></thead>
+          <tbody>${bodyHtml}</tbody>
+        </table>
+      </div>
+    `;
+    box.querySelector(".modal-close").onclick = () => mask.remove();
+    box.querySelectorAll("[data-pick]").forEach(btn => {
+      btn.onclick = () => {
+        const id = parseInt(btn.dataset.pick, 10);
+        if (picked.has(id)) {
+          if (picked.size > 1) picked.delete(id);
+        } else {
+          picked.add(id);
+        }
+        draw();
+      };
+    });
+    box.querySelectorAll("[data-apply]").forEach(btn => {
+      btn.onclick = () => {
+        const id = parseInt(btn.dataset.apply, 10);
+        teamNodeSel[selKey] = id;
+        mask.remove();
+        render();
+      };
+    });
+  }
+
+  draw();
+  mask.appendChild(box);
+  document.body.appendChild(mask);
+}
+
+// ===== 整組陣容切換（每個陣容都有獨立、已核對的資料）=====
+let teamVariantSel = {};
+let teamHeroLv = 80;
+const TEAM_LV_INFO = { 60: "星識 30 以上｜臨階 V", 70: "星識 40 以上｜臨階 VI", 80: "星識 50 以上｜臨階 VII" };
+function tvLv(v) { return (v && v.byLv && v.byLv[teamHeroLv]) ? Object.assign({}, v, v.byLv[teamHeroLv]) : v; }
+
+function tmNodeHtml(nd) {
+  const isStarborne = nd.name === "星臨者";
+  const ava = nd.img
+    ? `<div class="tm-ava-wrap r${nd.rarity}"><img class="tm-ava${isStarborne ? "" : " zoom"}" src="${nd.img}" alt="${nd.name}" loading="lazy" referrerpolicy="no-referrer" /></div>`
+    : `<div class="tm-ava-placeholder">✦</div>`;
+  const elemsHtml = (nd.elems || []).map(el => ELEM_ICONS[el] ? `<img src="${ELEM_ICONS[el]}" alt="${el}" title="${el}" />` : "").join("");
+  const roleIcon = nd.roleType === "dps" ? "👑 " : (nd.roleType === "sub" ? "⚔️ " : "✨ ");
+  const skLis = (nd.skillBuffs || []).map(line => `<li>${fmtTeamLine(line)}</li>`).join("");
+  return `
+    <div class="tm-node ${nd.roleType}">
+      <div class="tm-node-top">
+        ${ava}
+        <div class="tm-node-info">
+          <div class="tm-node-name"><span>${nd.name}</span><span class="tm-node-elems">${elemsHtml}</span></div>
+          <span class="tm-role-tag ${nd.roleType}">${roleIcon}${nd.role}</span>
+          ${nd.lvTag ? `<div class="tm-lv-tag">${nd.lvTag}</div>` : ""}
+        </div>
+      </div>
+      <div class="tm-src-box">
+        <div class="tm-src-lbl"><span>👤 角色技能（誰提供／消耗）</span></div>
+        <ul>${skLis}</ul>
+      </div>
+      <div class="tm-src-box">
+        <div class="tm-src-lbl"><span>🛡️ 套裝：${nd.setName}</span></div>
+        <div>${fmtTeamLine(nd.setBuff)}</div>
+      </div>
+      <div class="tm-src-box">
+        <div class="tm-src-lbl"><span>🐾 搭配奇波</span><span class="tm-link" data-open-kibo="${nd.kiboName}">${nd.kiboName} ↗</span></div>
+        <div>${fmtTeamLine(nd.kiboBuff)}</div>
+        ${nd.kiboAltName ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(148,163,184,0.28);"><div class="tm-src-lbl" style="margin-bottom:2px;"><span style="color:#fde68a;">🔄 奇波平替</span><span class="tm-link" data-open-kibo="${nd.kiboAltName}">${nd.kiboAltName} ↗</span></div><div style="font-size:13.2px;color:#e2e8f0;">${fmtTeamLine(nd.kiboAltBuff || "")}</div></div>` : ""}
+      </div>
+    </div>`;
+}
+
+function openVariantCompare(t) {
+  const mask = document.createElement("div");
+  mask.className = "modal-mask";
+  mask.onclick = e => { if (e.target === mask) mask.remove(); };
+  const box = document.createElement("div");
+  box.className = "modal-box cmp-modal";
+  const vs = t.variants.map(tvLv);
+  const cur = teamVariantSel[t.id] || 0;
+  const head = vs.map((v, i) => `<th class="cmp-col-head${i === cur ? " cur" : ""}"><div class="cmp-char-name"><span>${v.label}</span></div><span class="tm-alt-tag">${v.tag || ""}</span></th>`).join("");
+  const row = (lbl, fn) => `<tr><th class="cmp-row-lbl">${lbl}</th>${vs.map(v => `<td>${fn(v)}</td>`).join("")}</tr>`;
+  const ul = arr => `<ul>${(arr || []).map(x => `<li>${x}</li>`).join("")}</ul>`;
+  box.innerHTML = `
+    <button class="modal-close" title="關閉">×</button>
+    <div class="cmp-head">
+      <div class="cmp-title">⚖️ ${t.title}：陣容比較</div>
+      <div class="cmp-sub">${t.levelNote || ""}</div>
+    </div>
+    <div class="cmp-scroll">
+      <table class="cmp-tbl">
+        <thead><tr><th class="cmp-row-lbl">比較項目</th>${head}</tr></thead>
+        <tbody>
+          ${row("💥 給主C的增益", v => v.cmp.buffs)}
+          ${row("✨ 印記", v => v.cmp.marks)}
+          ${row("🛡️ 保命", v => v.cmp.surv)}
+          ${row("💰 需要的角色", v => v.needs || v.cmp.cost)}
+          ${row("✅ 優點", v => ul(v.pros))}
+          ${row("⚠️ 缺點", v => ul(v.cons))}
+          ${row("", (v) => { const i = vs.indexOf(v); return `<button class="cmp-apply-btn${i === cur ? " active" : ""}" data-apply="${i}">${i === cur ? "✓ 目前顯示中" : "切換成這個陣容"}</button>`; })}
+        </tbody>
+      </table>
+    </div>`;
+  box.querySelector(".modal-close").onclick = () => mask.remove();
+  box.querySelectorAll("[data-apply]").forEach(b => {
+    b.onclick = () => { teamVariantSel[t.id] = parseInt(b.dataset.apply, 10); mask.remove(); render(); };
+  });
+  mask.appendChild(box);
+  document.body.appendChild(mask);
+}
+
+function renderVariantTeamCard(t) {
+  const card = document.createElement("div");
+  card.className = "tm-card";
+  card.id = "tm-card-" + t.id;
+  const vi = Math.min(teamVariantSel[t.id] || 0, t.variants.length - 1);
+  const v = tvLv(t.variants[vi]);
+
+  const pills = t.variants.map((x, i) => `
+    <button class="tm-alt-pill${i === vi ? " active" : ""}" data-var-team="${t.id}" data-var-idx="${i}">
+      <span>${x.label}</span>${x.tag ? `<span class="tm-alt-tag">${x.tag}</span>` : ""}
+    </button>`).join("");
+  const rosterBarHtml = `
+    <div class="tm-roster-bar">
+      <div class="tm-roster-top">
+        <span class="tm-roster-cur">🎛️ 選擇陣容（共 ${t.variants.length} 種，切換後下方全部內容跟著換）</span>
+        <button class="tm-cmp-btn" data-var-cmp="${t.id}">⚖️ 並排比較</button>
+      </div>
+      <div class="tm-roster-rows"><div class="tm-roster-row">${pills}</div></div>
+      <div style="font-size:13px;color:#cbd5e1;margin-top:6px;">需要的角色：${v.needs || ""}</div>
+    </div>`;
+
+  const flowHtml = v.nodes.map((nd, i) => tmNodeHtml(nd) + (i < v.nodes.length - 1 ? `<div class="tm-arrow" title="右側隊友提供印記與增益給左側主C">⬅</div>` : "")).join("");
+
+  const buildRows = (v.builds || []).map((b, i) => {
+    const nd = v.nodes[i] || {};
+    return `
+      <tr>
+        <td style="font-weight:700;color:#ffffff;white-space:nowrap;">${b.name}</td>
+        <td><b>${b.set}</b></td>
+        <td><span class="tm-click" data-open-eq="${b.weapon}">${b.weapon}</span>${b.weaponAlt ? `<div style="font-size:13px;color:#e2e8f0;">過渡：${b.weaponAlt}</div>` : ""}</td>
+        <td style="color:#f8fafc;">${b.soul}</td>
+        <td style="min-width:165px;"><span class="tm-click" data-open-kibo="${b.kibo}">${b.kibo}</span><div style="font-size:12.5px;color:#cbd5e1;margin-top:3px;line-height:1.45;">${fmtTeamLine(nd.kiboBuff || "")}</div>${(b.kiboAltName || b.kiboAlt) ? `<div style="margin-top:6px;padding-top:5px;border-top:1px dashed rgba(148,163,184,0.28);font-size:12.5px;color:#e2e8f0;line-height:1.45;"><span style="color:#fde68a;font-weight:700;">平替：</span>${b.kiboAltName ? `<span class="tm-click" data-open-kibo="${b.kiboAltName}">${b.kiboAltName} ↗</span><div style="margin-top:2px;color:#cbd5e1;">${fmtTeamLine(b.kiboAltBuff || "")}</div>` : b.kiboAlt}</div>` : ""}</td>
+        <td style="color:#f1f5f9;">${b.reason}</td>
+      </tr>`;
+  }).join("");
+
+  const stepRows = (v.steps || []).map((st, i) => `
+    <tr>
+      <td style="font-weight:800;color:#38bdf8;white-space:nowrap;">${i + 1}</td>
+      <td style="font-weight:700;color:#f8fafc;white-space:nowrap;">${st.actor}</td>
+      <td>${st.action}</td>
+      <td style="color:#fde047;font-weight:700;">${st.marks}</td>
+      <td>${fmtTeamLine(st.buffs)}</td>
+      <td style="color:#7dd3fc;font-weight:600;">${st.dmg}</td>
+    </tr>`).join("");
+
+  const cInfo = t.mainElem && ELEM_RULES && ELEM_RULES[t.mainElem];
+  const counterHtml = (cInfo && cInfo.strong && cInfo.strong.length)
+    ? `<span class="tm-counter-tag">剋制 ${cInfo.strong.map(el => (ELEM_ICONS[el] ? `<img src="${ELEM_ICONS[el]}" alt="${el}" />` : "") + el).join(" / ")} (+25%)</span>`
+    : "";
+  const mainElemIcon = t.mainElem && ELEM_ICONS[t.mainElem]
+    ? `<img src="${ELEM_ICONS[t.mainElem]}" alt="${t.mainElem}" style="width:24px;height:24px;border-radius:50%;margin:0;" />`
+    : "";
+  const li = arr => (arr || []).map(x => `<li>${x}</li>`).join("");
+
+  card.innerHTML = `
+    <div class="tm-head">
+      <div class="tm-title-wrap">
+        ${mainElemIcon}
+        <span class="tm-title">${t.title}</span>
+        <span class="tm-badge ${t.tier}">${t.badge}</span>
+        ${counterHtml}
+      </div>
+    </div>
+    <div class="tm-summary">${v.summary}</div>
+    ${t.levelNote ? `<div style="font-size:13px;color:#fde68a;margin:4px 0 10px;">📌 ${t.levelNote}</div>` : ""}
+    ${rosterBarHtml}
+    <div class="tm-pc-grid">
+      <div class="tm-pc-box pros"><div class="tm-pc-lbl">✅ 這個陣容的優點</div><ul style="margin:0;padding-left:18px;">${li(v.pros)}</ul></div>
+      <div class="tm-pc-box cons"><div class="tm-pc-lbl">⚠️ 這個陣容的缺點</div><ul style="margin:0;padding-left:18px;">${li(v.cons)}</ul></div>
+    </div>
+    <div class="tm-flow">${flowHtml}</div>
+    <table class="tm-build-tbl">
+      <thead><tr><th>角色</th><th>套裝</th><th>武器</th><th>靈子</th><th>奇波（含團隊／搭檔增益）</th><th>理由</th></tr></thead>
+      <tbody>${buildRows}</tbody>
+    </table>
+    ${(t.notes && t.notes.length) ? `<div class="tm-pc-box" style="margin-top:12px;"><div class="tm-pc-lbl">📝 注意事項</div><ul style="margin:0;padding-left:18px;">${li(t.notes)}</ul></div>` : ""}
+    <details class="eq-entry-details">
+      <summary><span>📊 出手順序與印記流向（共 ${(v.steps || []).length} 步）</span><span class="eq-det-arrow"></span></summary>
+      <div class="eq-lv-table" style="overflow-x:auto;">
+        <table class="tm-step-tbl">
+          <thead><tr><th>順序</th><th>角色</th><th>施放動作</th><th>印記產出／消耗</th><th>觸發的增益</th><th>技能倍率</th></tr></thead>
+          <tbody>${stepRows}</tbody>
+        </table>
+      </div>
+    </details>`;
+
+  card.querySelectorAll("[data-var-idx]").forEach(b => {
+    b.onclick = () => { teamVariantSel[t.id] = parseInt(b.dataset.varIdx, 10); render(); };
+  });
+  card.querySelectorAll("[data-var-cmp]").forEach(b => { b.onclick = () => openVariantCompare(t); });
+  card.querySelectorAll("[data-open-eq]").forEach(el => {
+    el.onclick = () => { const hit = findEquipByName(el.dataset.openEq); if (hit) openEquipModal(hit.it, hit.setObj); };
+  });
+  card.querySelectorAll("[data-open-kibo]").forEach(el => {
+    el.onclick = () => {
+      const nm = el.dataset.openKibo;
+      const k = KIBO_BY_NAME[nm];
+      if (k) openKiboModal(k);
+      else if (KIBO_SKILLS[nm]) openKiboModal({ name: nm, num: "", elem: [], stage: "" });
+    };
+  });
+  return card;
+}
+
+function renderTeamsPage(list) {
+  const verBar = document.createElement("div");
+  verBar.className = "tm-ver-bar";
+  verBar.innerHTML = `
+    <div><span class="tm-ver-pill">公測 Ver 1.0</span><b>2026-11-26 開服版本</b>｜以下配隊機制、印記數值與出裝皆依當期版本整理，後續遊戲改版將同步更新。</div>
+  `;
+  list.appendChild(verBar);
+
+  const lvBar = document.createElement("div");
+  lvBar.className = "tm-lv-bar";
+  lvBar.innerHTML = `
+    <span class="tm-lv-lbl">角色等級</span>
+    ${[60, 70, 80].map(lv => `<button class="btn${teamHeroLv === lv ? " active" : ""}" data-tm-lv="${lv}">Lv${lv}</button>`).join("")}
+    <span class="tm-lv-desc">${TEAM_LV_INFO[teamHeroLv]}｜星賜全裝｜倍率旁標示技能等級</span>`;
+  lvBar.querySelectorAll("[data-tm-lv]").forEach(b => {
+    b.onclick = () => { teamHeroLv = parseInt(b.dataset.tmLv, 10); render(); };
+  });
+  list.appendChild(lvBar);
+
+  const bar = document.createElement("div");
+  bar.className = "tm-toolbar";
+  const elemBtn = (el, label) => ELEM_ICONS[el] ? `<img src="${ELEM_ICONS[el]}" alt="${el}" />${label}` : label;
+  const filters = [
+    ["all", `全部隊伍 (${TEAM_GUIDES.length})`],
+    ["風", elemBtn("風", "風隊")],
+    ["火", elemBtn("火", "火隊")],
+    ["光", elemBtn("光", "光隊")],
+    ["雷", elemBtn("雷", "雷隊")],
+    ["暗", elemBtn("暗", "暗冰隊")],
+    ["地", elemBtn("地", "地隊")],
+    ["sr4", "🟣 純四星開荒"]
+  ];
+  bar.innerHTML = filters.map(([k, lbl]) =>
+    `<button class="btn${teamFilter === k ? " active" : ""}" data-tmf="${k}">${lbl}</button>`
+  ).join("");
+  bar.querySelectorAll("[data-tmf]").forEach(b => {
+    b.onclick = () => { teamFilter = b.dataset.tmf; render(); };
+  });
+  list.appendChild(bar);
+
+  const legend = document.createElement("div");
+  legend.className = "tm-legend";
+  legend.innerHTML = `
+    <span style="font-weight:700;color:#ffffff;">增益對象標示：</span>
+    <span><span class="tg tg-team">全隊</span>全隊／友方／主控共享</span>
+    <span><span class="tg tg-partner">搭檔</span>奇波僅給搭配角色</span>
+    <span><span class="tg tg-self">自身</span>僅角色自身生效</span>
+    <span><span class="tg tg-enemy">敵方</span>掛在敵人身上的易傷／破韌減益</span>
+    <span style="margin-left:auto;font-size:13.5px;color:#e2e8f0;">💡 卡片由右向左（⬅）代表隊友把印記與增益灌給左側主C</span>
+  `;
+  list.appendChild(legend);
+
+  // 傷害排名：尚未經過實測驗證，暫不顯示（原排名分數為推估，非實測）
+  if (false) {
+    const rankBox = document.createElement("div");
+    rankBox.className = "tm-rank-box";
+    const rankRows = TEAM_GUIDES.map(t => {
+      const r = t.rank || 0;
+      const sc = t.dpsScore || 0;
+      const rt = t.ratings || {};
+      const ic = t.mainElem && ELEM_ICONS[t.mainElem] ? `<img src="${ELEM_ICONS[t.mainElem]}" alt="${t.mainElem}" style="width:18px;height:18px;border-radius:50%;vertical-align:-3px;margin-right:6px;" />` : "";
+      const lineup = (t.nodes || []).map(n => n.name).join(" ＋ ");
+      return `
+        <tr data-jump-team="tm-card-${t.id}">
+          <td><span class="tm-rank-num${r <= 3 ? " r" + r : ""}">#${r}</span></td>
+          <td style="font-weight:800;color:#ffffff;">${ic}${t.title}<div style="font-size:12px;color:#94a3b8;font-weight:500;">推薦陣容：${lineup}</div></td>
+          <td>
+            <div class="tm-bar-wrap">
+              <div class="tm-bar-bg"><div class="tm-bar-fill" style="width:${sc}%;"></div></div>
+              <span class="tm-bar-val">${sc} 分</span>
+            </div>
+          </td>
+          <td style="color:#fde047;white-space:nowrap;">${rt.boss || "—"}</td>
+          <td style="color:#7dd3fc;white-space:nowrap;">${rt.aoe || "—"}</td>
+          <td style="color:#86efac;white-space:nowrap;">${rt.surv || "—"}</td>
+        </tr>`;
+    }).join("");
+    rankBox.innerHTML = `
+      <div class="tm-rank-head">
+        <span class="tm-rank-title">🏆 地圖難度 3「躍之星湧」（怪物 Lv11～60）全隊伍傷害計算排名總覽（由高至低）</span>
+        <span class="tm-rank-note">統一基準：Lv.70~80・0+1 金武・中性無剋制環境單輪 DPS 推算（遇剋制屬性再 ×1.25）｜點擊任一列快速跳轉</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="tm-rank-tbl">
+          <thead>
+            <tr><th>排名</th><th>隊伍與推薦陣容</th><th>綜合傷害指數</th><th>對單 BOSS</th><th>對群清雜</th><th>地圖難度 3「躍之星湧」 生存</th></tr>
+          </thead>
+          <tbody>${rankRows}</tbody>
+        </table>
+      </div>
+    `;
+    rankBox.querySelectorAll("[data-jump-team]").forEach(tr => {
+      tr.onclick = () => {
+        const el = document.getElementById(tr.dataset.jumpTeam);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    });
+    list.appendChild(rankBox);
+  }
+
+  const shown = TEAM_GUIDES.filter(t => {
+    if (teamFilter === "all") return true;
+    if (teamFilter === "sr4") return t.tier === "sr4";
+    return t.mainElem === teamFilter || (t.extraElems || []).includes(teamFilter);
+  });
+
+  shown.forEach(t => {
+    if (t.variants && t.variants.length) {
+      list.appendChild(renderVariantTeamCard(t));
+      return;
+    }
+    const card = document.createElement("div");
+    card.className = "tm-card";
+    card.id = "tm-card-" + t.id;
+
+    // Resolve active 3 nodes for this team
+    const activeNodes = t.nodes.map((baseNd, idx) => {
+      const selKey = t.id + "_" + idx;
+      const altIdx = (selKey in teamNodeSel) ? teamNodeSel[selKey] : -1;
+      const alts = baseNd.alts || [];
+      return (altIdx >= 0 && alts[altIdx]) ? { nd: alts[altIdx], baseNd, idx, altIdx, isAlt: true } : { nd: baseNd, baseNd, idx, altIdx: -1, isAlt: false };
+    });
+    const anyAlt = activeNodes.some(x => x.isAlt);
+
+    // Build top Roster Switcher Bar (ABOVE Pros/Cons & Cards so everything below stays 100% consistent!)
+    const replaceable = activeNodes.filter(x => (x.baseNd.alts || []).length > 0);
+    let rosterBarHtml = "";
+    if (replaceable.length > 0) {
+      const lineupStr = activeNodes.map(x => x.isAlt ? `<b>${x.nd.name}（替換）</b>` : x.nd.name).join(" ＋ ");
+      const rowsHtml = replaceable.map(x => {
+        const selKey = t.id + "_" + x.idx;
+        const alts = x.baseNd.alts || [];
+        const defPill = `
+          <button class="tm-alt-pill${x.altIdx === -1 ? " active" : ""}" data-alt-key="${selKey}" data-alt-idx="-1">
+            ${x.baseNd.img ? `<img src="${x.baseNd.img}" alt="${x.baseNd.name}" referrerpolicy="no-referrer" />` : ""}
+            <span>${x.baseNd.name}</span>
+            <span class="tm-alt-tag">推薦</span>
+          </button>`;
+        const altPills = alts.map((a, ai) => `
+          <button class="tm-alt-pill${x.altIdx === ai ? " active" : ""}" data-alt-key="${selKey}" data-alt-idx="${ai}">
+            ${a.img ? `<img src="${a.img}" alt="${a.name}" referrerpolicy="no-referrer" />` : ""}
+            <span>${a.name}</span>
+            ${a.tag ? `<span class="tm-alt-tag">${a.tag}</span>` : ""}
+          </button>`).join("");
+        return `
+          <div class="tm-roster-row">
+            <span class="tm-roster-slot">第 ${x.idx + 1} 位替換：</span>
+            ${defPill}${altPills}
+            <button class="tm-cmp-btn" data-cmp-team="${t.id}" data-cmp-node="${x.idx}">⚖️ 並排比較 (${alts.length + 1}人)</button>
+          </div>`;
+      }).join("");
+      rosterBarHtml = `
+        <div class="tm-roster-bar">
+          <div class="tm-roster-top">
+            <span class="tm-roster-cur">🎛️ 目前陣容配置：${lineupStr}</span>
+            ${anyAlt ? `<button class="tm-reset-btn" data-reset-team="${t.id}">↺ 恢復推薦陣容</button>` : `<span style="font-size:12.5px;color:#94a3b8;">切換隊員後，下方優缺點、角色卡片與配裝表將同步聯動更新</span>`}
+          </div>
+          <div class="tm-roster-rows">${rowsHtml}</div>
+        </div>`;
+    }
+
+    // Dynamic Pros & Cons matching the currently selected 3 characters!
+    let dynPros = t.pros || "";
+    let dynCons = t.cons || "";
+    if (anyAlt) {
+      const changed = activeNodes.filter(x => x.isAlt);
+      const prosParts = changed.map(x => {
+        const c = x.nd.cmp || {};
+        return `<b>改用【${x.nd.name}】替換 ${x.baseNd.name}</b>：${c.verdict || ""}（傷害：${c.dmg || "—"}；印記：${c.marks || "—"}；地圖難度 3「躍之星湧」 生存：${c.surv || "—"}）。`;
+      });
+      const consParts = changed.map(x => {
+        const c = x.nd.cmp || {};
+        const defC = x.baseNd.cmp || {};
+        return `<b>相較原推薦【${x.baseNd.name}】的取捨</b>：原配置為「${defC.dmg || x.baseNd.role} / ${defC.surv || ""}」，換上 ${x.nd.name} 後請留意（${c.cost || ""}；套裝改穿「${x.nd.setName} 4件」、奇波「${x.nd.kiboName}」）。`;
+      });
+      dynPros = prosParts.join("<br>");
+      dynCons = consParts.join("<br>") + (t.cons ? `<div style="margin-top:5px;opacity:0.88;">• 基礎隊伍注意：${t.cons}</div>` : "");
+    }
+
+    // Clean 3-character flow cards (switcher moved cleanly to roster bar above!)
+    const flowHtml = activeNodes.map((x, idx) => {
+      const nd = x.nd;
+      const isStarborne = nd.name === "星臨者";
+      const ava = nd.img
+        ? `<div class="tm-ava-wrap r${nd.rarity}"><img class="tm-ava${isStarborne ? "" : " zoom"}" src="${nd.img}" alt="${nd.name}" loading="lazy" referrerpolicy="no-referrer" /></div>`
+        : `<div class="tm-ava-placeholder" title="主角 星臨者">✦</div>`;
+      const elemsHtml = (nd.elems || []).map(el => ELEM_ICONS[el] ? `<img src="${ELEM_ICONS[el]}" alt="${el}" title="${el}" />` : "").join("");
+      const roleIcon = nd.roleType === "dps" ? "👑 " : (nd.roleType === "sub" ? "⚔️ " : "✨ ");
+      const skLis = (nd.skillBuffs || []).map(line => `<li>${fmtTeamLine(line)}</li>`).join("");
+
+      const nodeHtml = `
+        <div class="tm-node ${nd.roleType}">
+          <div class="tm-node-top">
+            ${ava}
+            <div class="tm-node-info">
+              <div class="tm-node-name">
+                <span>${nd.name}</span>
+                <span class="tm-node-elems">${elemsHtml}</span>
+                ${x.isAlt ? `<span class="tm-alt-tag" style="margin-left:auto;">已替換</span>` : ""}
+              </div>
+              <span class="tm-role-tag ${nd.roleType}">${roleIcon}${nd.role}</span>
+            </div>
+          </div>
+          <div class="tm-src-box">
+            <div class="tm-src-lbl"><span>👤 角色技能（誰提供／消耗）</span></div>
+            <ul>${skLis}</ul>
+          </div>
+          <div class="tm-src-box">
+            <div class="tm-src-lbl"><span>🛡️ 套裝：${nd.setName} 4件</span></div>
+            <div>${fmtTeamLine(nd.setBuff)}</div>
+          </div>
+          <div class="tm-src-box">
+            <div class="tm-src-lbl">
+              <span>🐾 搭配奇波</span>
+              <span class="tm-link" data-open-kibo="${nd.kiboName}">${nd.kiboName} ↗</span>
+            </div>
+            <div>${fmtTeamLine(nd.kiboBuff)}</div>
+          </div>
+        </div>
+      `;
+      return idx < activeNodes.length - 1 ? nodeHtml + `<div class="tm-arrow" title="右側隊友提供印記與增益給左側主C">⬅</div>` : nodeHtml;
+    }).join("");
+
+    // Dynamic Build Table synced with activeNodes!
+    const buildRows = activeNodes.map((x, idx) => {
+      const baseB = (t.builds || [])[idx] || {};
+      const nd = x.nd;
+      const nm = x.isAlt ? `${nd.name} <span class="tm-alt-tag">替換</span>` : (baseB.name || nd.name);
+      const setNm = x.isAlt ? nd.setName : (baseB.set || nd.setName);
+      const setAlt = x.isAlt ? "" : (baseB.setAlt || "");
+      const wep = x.isAlt ? (nd.weapon || "深庭箴言") : (baseB.weapon || "");
+      const wepAlt = x.isAlt ? (nd.weaponAlt || "") : (baseB.weaponAlt || "");
+      const soul = x.isAlt ? (nd.soul || "星之意志 / 今日風平浪靜") : (baseB.soul || "");
+      const kibo = x.isAlt ? nd.kiboName : (baseB.kibo || nd.kiboName);
+      const kb = nd.kiboBuff || "";
+      const kiboAlt = x.isAlt ? (nd.kiboAlt || "") : (baseB.kiboAlt || "");
+      const reason = x.isAlt ? ((nd.cmp && nd.cmp.verdict) || nd.setBuff || "") : (baseB.reason || "");
+      return `
+      <tr>
+        <td style="font-weight:700;color:#ffffff;white-space:nowrap;">${nm}</td>
+        <td><b>${setNm}</b>${setAlt ? `<div style="font-size:13px;color:#e2e8f0;">${setAlt}</div>` : ""}</td>
+        <td><span class="tm-click" data-open-eq="${wep}">${wep}</span>${wepAlt ? `<div style="font-size:13px;color:#e2e8f0;">過渡：${wepAlt}</div>` : ""}</td>
+        <td style="color:#f8fafc;">${soul}</td>
+        <td style="min-width:165px;"><span class="tm-click" data-open-kibo="${kibo}">${kibo}</span>${kb ? `<div style="font-size:12.5px;color:#cbd5e1;margin-top:3px;line-height:1.45;">${fmtTeamLine(kb)}</div>` : ""}${kiboAlt ? `<div style="font-size:13px;color:#e2e8f0;margin-top:3px;">平替：${kiboAlt}</div>` : ""}</td>
+        <td style="color:#f1f5f9;">${reason}</td>
+      </tr>
+    `;
+    }).join("");
+
+    const stepRows = (t.steps || []).map((st, i) => `
+      <tr>
+        <td style="font-weight:800;color:#38bdf8;white-space:nowrap;">Step ${i + 1}</td>
+        <td style="font-weight:700;color:#f8fafc;white-space:nowrap;">${st.actor}</td>
+        <td>${st.action}</td>
+        <td style="color:#fde047;font-weight:700;white-space:nowrap;">${st.marks}</td>
+        <td>${fmtTeamLine(st.buffs)}</td>
+        <td style="color:#7dd3fc;font-weight:600;">${st.dmg}</td>
+      </tr>
+    `).join("");
+
+    const cInfo = t.mainElem && ELEM_RULES && ELEM_RULES[t.mainElem];
+    const counterHtml = (cInfo && cInfo.strong && cInfo.strong.length)
+      ? `<span class="tm-counter-tag">剋制 ${cInfo.strong.map(el => (ELEM_ICONS[el] ? `<img src="${ELEM_ICONS[el]}" alt="${el}" />` : "") + el).join(" / ")} (+25%)</span>`
+      : "";
+    const mainElemIcon = t.mainElem && ELEM_ICONS[t.mainElem]
+      ? `<img src="${ELEM_ICONS[t.mainElem]}" alt="${t.mainElem}" style="width:24px;height:24px;border-radius:50%;margin:0;" />`
+      : "";
+    const rankPill = "";
+
+    card.innerHTML = `
+      <div class="tm-head">
+        <div class="tm-title-wrap">
+          ${mainElemIcon}
+          <span class="tm-title">${t.title}</span>
+          ${rankPill}
+          <span class="tm-badge ${t.tier}">${t.badge}</span>
+          ${counterHtml}
+        </div>
+      </div>
+      <div class="tm-summary">${t.summary}</div>
+      ${rosterBarHtml}
+      ${(dynPros || dynCons) ? `
+        <div class="tm-pc-grid">
+          <div class="tm-pc-box pros"><div class="tm-pc-lbl">✅ 目前陣容優點（含地圖難度 3「躍之星湧」 評估）</div><div>${dynPros}</div></div>
+          <div class="tm-pc-box cons"><div class="tm-pc-lbl">⚠️ 目前陣容缺點與注意事項</div><div>${dynCons}</div></div>
+        </div>
+      ` : ""}
+      <div class="tm-flow">${flowHtml}</div>
+      <table class="tm-build-tbl">
+        <thead>
+          <tr><th>角色</th><th>畢業套裝</th><th>推薦武器</th><th>靈子</th><th>奇波（含團隊／搭檔增益）</th><th>推薦理由</th></tr>
+        </thead>
+        <tbody>${buildRows}</tbody>
+      </table>
+      <details class="eq-entry-details">
+        <summary><span>📊 推薦陣容實戰循環流程與技能倍率表（共 ${(t.steps || []).length} 步）</span><span class="eq-det-arrow"></span></summary>
+        <div class="eq-lv-table" style="overflow-x:auto;">
+          <table class="tm-step-tbl">
+            <thead>
+              <tr><th>順序</th><th>角色</th><th>施放動作</th><th>印記產出／消耗</th><th>觸發增傷與機制</th><th>技能倍率</th></tr>
+            </thead>
+            <tbody>${stepRows}</tbody>
+          </table>
+        </div>
+      </details>
+    `;
+
+    card.querySelectorAll("[data-alt-key]").forEach(btn => {
+      btn.onclick = () => {
+        teamNodeSel[btn.dataset.altKey] = parseInt(btn.dataset.altIdx, 10);
+        render();
+      };
+    });
+    card.querySelectorAll("[data-reset-team]").forEach(btn => {
+      btn.onclick = () => {
+        const prefix = btn.dataset.resetTeam + "_";
+        Object.keys(teamNodeSel).forEach(k => { if (k.startsWith(prefix)) delete teamNodeSel[k]; });
+        render();
+      };
+    });
+    card.querySelectorAll("[data-cmp-team]").forEach(btn => {
+      btn.onclick = () => {
+        const tid = btn.dataset.cmpTeam;
+        const nidx = parseInt(btn.dataset.cmpNode, 10);
+        const target = TEAM_GUIDES.find(x => x.id === tid);
+        if (target) openAltCompareModal(target, nidx);
+      };
+    });
+    card.querySelectorAll("[data-open-eq]").forEach(el => {
+      el.onclick = () => {
+        const hit = findEquipByName(el.dataset.openEq);
+        if (hit) openEquipModal(hit.it, hit.setObj);
+      };
+    });
+    card.querySelectorAll("[data-open-kibo]").forEach(el => {
+      el.onclick = () => {
+        const nm = el.dataset.openKibo;
+        const k = KIBO_BY_NAME[nm];
+        if (k) openKiboModal(k);
+        else if (KIBO_SKILLS[nm]) openKiboModal({ name: nm, num: "", elem: [], stage: "" });
+      };
+    });
+
+    list.appendChild(card);
+  });
+}
+
 function renderElemPage(list) {
   const wrap = document.createElement("div");
   wrap.className = "elem-page";
@@ -1087,6 +1905,11 @@ function render() {
   const list = document.getElementById("list");
   list.innerHTML = "";
   let totalKibos = 0, ownedKibos = 0;
+
+  if (section === "teams") {
+    renderTeamsPage(list);
+    return;
+  }
 
   if (section === "equip") {
     renderEquipPage(list);
@@ -1370,6 +2193,9 @@ with open(os.path.join(out_dir, "data", "kibo_skills.json"), "r", encoding="utf-
 with open(os.path.join(out_dir, "data", "equipment.json"), "r", encoding="utf-8") as f:
     equipment_data = json.load(f)
 
+with open(os.path.join(out_dir, "data", "team_guides.json"), "r", encoding="utf-8") as f:
+    team_guides_data = json.load(f)
+
 html_final = (
     html_template
     .replace("__DATA__", json.dumps(chains, ensure_ascii=False))
@@ -1378,6 +2204,7 @@ html_final = (
     .replace("__HOME_GUIDE__", json.dumps(home_guide, ensure_ascii=False))
     .replace("__KIBO_SKILLS__", json.dumps(kibo_skills, ensure_ascii=False))
     .replace("__EQUIPMENT__", json.dumps(equipment_data, ensure_ascii=False))
+    .replace("__TEAM_GUIDES__", json.dumps(team_guides_data, ensure_ascii=False))
 )
 with open(out_html, "w", encoding="utf-8") as f:
     f.write(html_final)
