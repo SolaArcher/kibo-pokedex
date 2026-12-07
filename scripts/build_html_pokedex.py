@@ -523,7 +523,6 @@ html_template = """<!DOCTYPE html>
 <body>
 <div class="wrap">
   <h1>《藍色星原：旅謠》圖鑑與養成攻略</h1>
-  <div class="sub">資料來源：BWIKI 奇波成長 + CD喜德 公測全圖鑑整理。</div>
 
   <div class="main-tabs">
     <button class="main-tab active" data-section="pokedex">📖 奇波圖鑑</button>
