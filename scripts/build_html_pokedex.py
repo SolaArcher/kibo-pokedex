@@ -146,7 +146,7 @@ html_template = """<!DOCTYPE html>
   .chain-list { display: flex; flex-direction: column; gap: 12px; }
   .chain-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
   .chain-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-  .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; font-weight: bold; }
+  .badge { font-size: 14px; padding: 3px 10px; border-radius: 999px; font-weight: bold; }
   .b-bond { background: #9d174d; color: #fce7f3; }
   .b-starter { background: #1d4ed8; color: #dbeafe; }
   .b-hatch { background: #4c1d95; color: #e9d5ff; }
@@ -568,9 +568,9 @@ html_template = """<!DOCTYPE html>
       <button class="btn" data-filter="hatch">🥚 只能孵蛋</button>
       <button class="btn" data-filter="bond">💖 好感度6取得</button>
       <button class="btn" data-filter="story">📖 主線贈送</button>
-      <button class="btn" data-filter="item">🛒 需買道具進化</button>
     </div>
     <div class="stats" id="stats"></div>
+    <div id="pokedexElemFilters" style="display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:2px;align-items:center;"></div>
   </div>
 
   <div class="chain-list" id="list"></div>
@@ -1980,6 +1980,7 @@ function render() {
 
   if (filter === "bond") {
     EXTRA.bond.forEach(b => {
+      if (pokedexElem && !(b.elem || []).includes(pokedexElem)) return;
       const hay = (b.char + " " + b.num + " " + b.name + " " + b.elem.join(" ")).toLowerCase();
       if (q && !hay.includes(q)) return;
       const key = b.num + "_" + b.name;
@@ -2040,6 +2041,7 @@ function render() {
     }
 
     otherEggs.forEach(eg => {
+      if (pokedexElem && !(eg.elem || []).includes(pokedexElem)) return;
       const hay = (eg.num + " " + eg.name + " " + eg.elem.join(" ") + " " + eg.note).toLowerCase();
       if (q && !hay.includes(q)) return;
       const card = document.createElement("div");
@@ -2062,6 +2064,7 @@ function render() {
 
   if (filter === "story" && EXTRA.story) {
     EXTRA.story.forEach(st => {
+      if (pokedexElem && !(st.elem || []).includes(pokedexElem)) return;
       const hay = (st.num + " " + st.name + " " + st.elem.join(" ") + " " + st.note).toLowerCase();
       if (q && !hay.includes(q)) return;
       const key = st.num + "_" + st.name;
@@ -2090,9 +2093,9 @@ function render() {
     kibos.forEach(k => { totalKibos++; if (owned.has(k.num + "_" + k.name)) ownedKibos++; });
 
     if (filter === "hatch" && !meta.tags.includes("hatch")) return;
-    if (filter === "item" && !meta.tags.includes("item")) return;
     if (filter === "story" && !meta.tags.includes("story")) return;
     if (filter === "unowned" && kibos.every(k => owned.has(k.num + "_" + k.name))) return;
+    if (pokedexElem && !kibos.some(k => (k.elem || []).includes(pokedexElem))) return;
 
     if (q) {
       const hay = kibos.map(k => k.num + " " + k.name + " " + k.elem.join(" ")).join(" ").toLowerCase();
@@ -2107,7 +2110,7 @@ function render() {
       head.className = "chain-head";
       if (meta.tags.includes("starter")) head.innerHTML += '<span class="badge b-starter">⭐ 御三家（初始三選一／孵蛋）</span>';
       if (meta.tags.includes("hatch")) head.innerHTML += '<span class="badge b-hatch">🥚 只能孵蛋（恆光之蛋可自選）</span>';
-      if (meta.tags.includes("item")) head.innerHTML += '<span class="badge b-item">🛒 需先買道具進化</span>';
+      if (meta.tags.includes("item")) head.innerHTML += '<span class="badge b-item">🛒 需先購買進化道具才能進化</span>';
       if (meta.tags.includes("story")) head.innerHTML += '<span class="badge b-story">📖 主線贈送</span>';
       if (meta.tags.includes("legend")) head.innerHTML += '<span class="badge b-legend">👑 傳說（每週二選一・只能抓1隻）</span>';
       if (meta.tags.includes("weekly")) head.innerHTML += '<span class="badge b-weekly">✨ 每週稀有（每週限抓各2隻・週一／週四刷新）</span>';
@@ -2162,14 +2165,36 @@ document.getElementById("rareToggle").onclick = () => {
   document.getElementById("rareToggle").textContent = collapsed ? "展開速查 ▼" : "收合速查 ▲";
 };
 
-document.querySelectorAll(".btn").forEach(b => {
+let pokedexElem = "";
+const POKEDEX_ELEMS = ["火", "水", "冰", "雷", "木", "風", "地", "光", "暗", "無"];
+function initPokedexElemFilters() {
+  const wrap = document.getElementById("pokedexElemFilters");
+  if (!wrap) return;
+  wrap.innerHTML = `<span style="font-size:13px;color:#94a3b8;font-weight:700;margin-right:2px;">屬性篩選：</span>` +
+    `<button class="btn elem-fbtn${pokedexElem === "" ? " active" : ""}" data-pelem="" style="padding:5px 11px;font-size:13px;">全屬性</button>` +
+    POKEDEX_ELEMS.map(el => `
+      <button class="btn elem-fbtn${pokedexElem === el ? " active" : ""}" data-pelem="${el}" style="padding:4px 10px 4px 6px;font-size:13px;display:inline-flex;align-items:center;gap:5px;">
+        ${ELEM_ICONS[el] ? `<img src="${ELEM_ICONS[el]}" alt="${el}" style="width:17px;height:17px;border-radius:50%;margin:0;" />` : ""}${el}
+      </button>`).join("");
+  wrap.querySelectorAll("[data-pelem]").forEach(b => {
+    b.onclick = () => {
+      const el = b.dataset.pelem;
+      pokedexElem = (pokedexElem === el && el !== "") ? "" : el;
+      initPokedexElemFilters();
+      render();
+    };
+  });
+}
+
+document.querySelectorAll("#pokedexFilters .btn").forEach(b => {
   b.onclick = () => {
-    document.querySelectorAll(".btn").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll("#pokedexFilters .btn").forEach(x => x.classList.remove("active"));
     b.classList.add("active");
     filter = b.dataset.filter;
     render();
   };
 });
+initPokedexElemFilters();
 document.getElementById("search").oninput = render;
 render();
 </script>
