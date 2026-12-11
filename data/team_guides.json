@@ -10,7 +10,7 @@
     "nodes": [
       {
         "name": "塗山小玉",
-        "img": "https://trovebbs.com/wiki-assets/hero/101010.webp",
+        "img": "assets/hero/101010.webp",
         "rarity": 5,
         "elems": [
           "風",
@@ -30,7 +30,7 @@
       },
       {
         "name": "楓糖",
-        "img": "https://trovebbs.com/wiki-assets/hero/199008.webp",
+        "img": "assets/hero/199008.webp",
         "rarity": 4,
         "elems": [
           "光",
@@ -50,7 +50,7 @@
       },
       {
         "name": "米砂",
-        "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+        "img": "assets/hero/107002.webp",
         "rarity": 5,
         "elems": [
           "木",
@@ -71,7 +71,7 @@
           {
             "tag": "四星平替·減傷",
             "name": "莉莉",
-            "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+            "img": "assets/hero/102001.webp",
             "rarity": 4,
             "elems": [
               "風"
@@ -220,7 +220,7 @@
         "nodes": [
           {
             "name": "塗山小玉",
-            "img": "https://trovebbs.com/wiki-assets/hero/101010.webp",
+            "img": "assets/hero/101010.webp",
             "rarity": 5,
             "elems": [
               "風",
@@ -242,7 +242,7 @@
           },
           {
             "name": "楓糖",
-            "img": "https://trovebbs.com/wiki-assets/hero/199008.webp",
+            "img": "assets/hero/199008.webp",
             "rarity": 4,
             "elems": [
               "光",
@@ -264,7 +264,7 @@
           },
           {
             "name": "米砂",
-            "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+            "img": "assets/hero/107002.webp",
             "rarity": 5,
             "elems": [
               "木",
@@ -368,7 +368,7 @@
             "nodes": [
               {
                 "name": "塗山小玉",
-                "img": "https://trovebbs.com/wiki-assets/hero/101010.webp",
+                "img": "assets/hero/101010.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -391,7 +391,7 @@
               },
               {
                 "name": "楓糖",
-                "img": "https://trovebbs.com/wiki-assets/hero/199008.webp",
+                "img": "assets/hero/199008.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -414,7 +414,7 @@
               },
               {
                 "name": "米砂",
-                "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+                "img": "assets/hero/107002.webp",
                 "rarity": 5,
                 "elems": [
                   "木",
@@ -490,7 +490,7 @@
             "nodes": [
               {
                 "name": "塗山小玉",
-                "img": "https://trovebbs.com/wiki-assets/hero/101010.webp",
+                "img": "assets/hero/101010.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -513,7 +513,7 @@
               },
               {
                 "name": "楓糖",
-                "img": "https://trovebbs.com/wiki-assets/hero/199008.webp",
+                "img": "assets/hero/199008.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -536,7 +536,7 @@
               },
               {
                 "name": "米砂",
-                "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+                "img": "assets/hero/107002.webp",
                 "rarity": 5,
                 "elems": [
                   "木",
@@ -612,7 +612,7 @@
             "nodes": [
               {
                 "name": "塗山小玉",
-                "img": "https://trovebbs.com/wiki-assets/hero/101010.webp",
+                "img": "assets/hero/101010.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -635,7 +635,7 @@
               },
               {
                 "name": "楓糖",
-                "img": "https://trovebbs.com/wiki-assets/hero/199008.webp",
+                "img": "assets/hero/199008.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -658,7 +658,7 @@
               },
               {
                 "name": "米砂",
-                "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+                "img": "assets/hero/107002.webp",
                 "rarity": 5,
                 "elems": [
                   "木",
@@ -740,7 +740,7 @@
         "nodes": [
           {
             "name": "塗山小玉",
-            "img": "https://trovebbs.com/wiki-assets/hero/101010.webp",
+            "img": "assets/hero/101010.webp",
             "rarity": 5,
             "elems": [
               "風",
@@ -762,7 +762,7 @@
           },
           {
             "name": "楓糖",
-            "img": "https://trovebbs.com/wiki-assets/hero/199008.webp",
+            "img": "assets/hero/199008.webp",
             "rarity": 4,
             "elems": [
               "光",
@@ -784,7 +784,7 @@
           },
           {
             "name": "莉莉",
-            "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+            "img": "assets/hero/102001.webp",
             "rarity": 4,
             "elems": [
               "風"
@@ -886,7 +886,7 @@
             "nodes": [
               {
                 "name": "塗山小玉",
-                "img": "https://trovebbs.com/wiki-assets/hero/101010.webp",
+                "img": "assets/hero/101010.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -909,7 +909,7 @@
               },
               {
                 "name": "楓糖",
-                "img": "https://trovebbs.com/wiki-assets/hero/199008.webp",
+                "img": "assets/hero/199008.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -932,7 +932,7 @@
               },
               {
                 "name": "莉莉",
-                "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+                "img": "assets/hero/102001.webp",
                 "rarity": 4,
                 "elems": [
                   "風"
@@ -1006,7 +1006,7 @@
             "nodes": [
               {
                 "name": "塗山小玉",
-                "img": "https://trovebbs.com/wiki-assets/hero/101010.webp",
+                "img": "assets/hero/101010.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -1029,7 +1029,7 @@
               },
               {
                 "name": "楓糖",
-                "img": "https://trovebbs.com/wiki-assets/hero/199008.webp",
+                "img": "assets/hero/199008.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -1052,7 +1052,7 @@
               },
               {
                 "name": "莉莉",
-                "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+                "img": "assets/hero/102001.webp",
                 "rarity": 4,
                 "elems": [
                   "風"
@@ -1126,7 +1126,7 @@
             "nodes": [
               {
                 "name": "塗山小玉",
-                "img": "https://trovebbs.com/wiki-assets/hero/101010.webp",
+                "img": "assets/hero/101010.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -1149,7 +1149,7 @@
               },
               {
                 "name": "楓糖",
-                "img": "https://trovebbs.com/wiki-assets/hero/199008.webp",
+                "img": "assets/hero/199008.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -1172,7 +1172,7 @@
               },
               {
                 "name": "莉莉",
-                "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+                "img": "assets/hero/102001.webp",
                 "rarity": 4,
                 "elems": [
                   "風"
@@ -1252,7 +1252,7 @@
         "nodes": [
           {
             "name": "塗山小玉",
-            "img": "https://trovebbs.com/wiki-assets/hero/101010.webp",
+            "img": "assets/hero/101010.webp",
             "rarity": 5,
             "elems": [
               "風",
@@ -1274,7 +1274,7 @@
           },
           {
             "name": "楓糖",
-            "img": "https://trovebbs.com/wiki-assets/hero/199008.webp",
+            "img": "assets/hero/199008.webp",
             "rarity": 4,
             "elems": [
               "光",
@@ -1395,7 +1395,7 @@
             "nodes": [
               {
                 "name": "塗山小玉",
-                "img": "https://trovebbs.com/wiki-assets/hero/101010.webp",
+                "img": "assets/hero/101010.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -1418,7 +1418,7 @@
               },
               {
                 "name": "楓糖",
-                "img": "https://trovebbs.com/wiki-assets/hero/199008.webp",
+                "img": "assets/hero/199008.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -1512,7 +1512,7 @@
             "nodes": [
               {
                 "name": "塗山小玉",
-                "img": "https://trovebbs.com/wiki-assets/hero/101010.webp",
+                "img": "assets/hero/101010.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -1535,7 +1535,7 @@
               },
               {
                 "name": "楓糖",
-                "img": "https://trovebbs.com/wiki-assets/hero/199008.webp",
+                "img": "assets/hero/199008.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -1629,7 +1629,7 @@
             "nodes": [
               {
                 "name": "塗山小玉",
-                "img": "https://trovebbs.com/wiki-assets/hero/101010.webp",
+                "img": "assets/hero/101010.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -1652,7 +1652,7 @@
               },
               {
                 "name": "楓糖",
-                "img": "https://trovebbs.com/wiki-assets/hero/199008.webp",
+                "img": "assets/hero/199008.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -1774,7 +1774,7 @@
     "nodes": [
       {
         "name": "姬瑟貝露",
-        "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+        "img": "assets/hero/112001.webp",
         "rarity": 5,
         "elems": [
           "雷",
@@ -1794,7 +1794,7 @@
       },
       {
         "name": "蘭香子",
-        "img": "https://trovebbs.com/wiki-assets/hero/101014.webp",
+        "img": "assets/hero/101014.webp",
         "rarity": 5,
         "elems": [
           "冰",
@@ -1852,7 +1852,7 @@
       },
       {
         "name": "璐璐卡",
-        "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+        "img": "assets/hero/108002.webp",
         "rarity": 5,
         "elems": [
           "水",
@@ -1874,7 +1874,7 @@
           {
             "tag": "四星治療·重擊拐",
             "name": "艾妮絲",
-            "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+            "img": "assets/hero/112002.webp",
             "rarity": 4,
             "elems": [
               "光",
@@ -1988,7 +1988,7 @@
         "nodes": [
           {
             "name": "姬瑟貝露",
-            "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+            "img": "assets/hero/112001.webp",
             "rarity": 5,
             "elems": [
               "雷",
@@ -2008,7 +2008,7 @@
           },
           {
             "name": "蘭香子",
-            "img": "https://trovebbs.com/wiki-assets/hero/101014.webp",
+            "img": "assets/hero/101014.webp",
             "rarity": 5,
             "elems": [
               "冰",
@@ -2029,7 +2029,7 @@
           },
           {
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -2125,7 +2125,7 @@
             "nodes": [
               {
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -2146,7 +2146,7 @@
               },
               {
                 "name": "蘭香子",
-                "img": "https://trovebbs.com/wiki-assets/hero/101014.webp",
+                "img": "assets/hero/101014.webp",
                 "rarity": 5,
                 "elems": [
                   "冰",
@@ -2168,7 +2168,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -2235,7 +2235,7 @@
             "nodes": [
               {
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -2256,7 +2256,7 @@
               },
               {
                 "name": "蘭香子",
-                "img": "https://trovebbs.com/wiki-assets/hero/101014.webp",
+                "img": "assets/hero/101014.webp",
                 "rarity": 5,
                 "elems": [
                   "冰",
@@ -2278,7 +2278,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -2345,7 +2345,7 @@
             "nodes": [
               {
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -2366,7 +2366,7 @@
               },
               {
                 "name": "蘭香子",
-                "img": "https://trovebbs.com/wiki-assets/hero/101014.webp",
+                "img": "assets/hero/101014.webp",
                 "rarity": 5,
                 "elems": [
                   "冰",
@@ -2388,7 +2388,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -2461,7 +2461,7 @@
         "nodes": [
           {
             "name": "姬瑟貝露",
-            "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+            "img": "assets/hero/112001.webp",
             "rarity": 5,
             "elems": [
               "雷",
@@ -2502,7 +2502,7 @@
           },
           {
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -2596,7 +2596,7 @@
             "nodes": [
               {
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -2639,7 +2639,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -2704,7 +2704,7 @@
             "nodes": [
               {
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -2747,7 +2747,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -2812,7 +2812,7 @@
             "nodes": [
               {
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -2855,7 +2855,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -2926,7 +2926,7 @@
         "nodes": [
           {
             "name": "姬瑟貝露",
-            "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+            "img": "assets/hero/112001.webp",
             "rarity": 5,
             "elems": [
               "雷",
@@ -2946,7 +2946,7 @@
           },
           {
             "name": "蘭香子",
-            "img": "https://trovebbs.com/wiki-assets/hero/101014.webp",
+            "img": "assets/hero/101014.webp",
             "rarity": 5,
             "elems": [
               "冰",
@@ -2968,7 +2968,7 @@
           {
             "tag": "四星治療·重擊拐",
             "name": "艾妮絲",
-            "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+            "img": "assets/hero/112002.webp",
             "rarity": 4,
             "elems": [
               "光",
@@ -3063,7 +3063,7 @@
             "nodes": [
               {
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -3084,7 +3084,7 @@
               },
               {
                 "name": "蘭香子",
-                "img": "https://trovebbs.com/wiki-assets/hero/101014.webp",
+                "img": "assets/hero/101014.webp",
                 "rarity": 5,
                 "elems": [
                   "冰",
@@ -3107,7 +3107,7 @@
               {
                 "tag": "四星治療·重擊拐",
                 "name": "艾妮絲",
-                "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+                "img": "assets/hero/112002.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -3173,7 +3173,7 @@
             "nodes": [
               {
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -3194,7 +3194,7 @@
               },
               {
                 "name": "蘭香子",
-                "img": "https://trovebbs.com/wiki-assets/hero/101014.webp",
+                "img": "assets/hero/101014.webp",
                 "rarity": 5,
                 "elems": [
                   "冰",
@@ -3217,7 +3217,7 @@
               {
                 "tag": "四星治療·重擊拐",
                 "name": "艾妮絲",
-                "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+                "img": "assets/hero/112002.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -3283,7 +3283,7 @@
             "nodes": [
               {
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -3304,7 +3304,7 @@
               },
               {
                 "name": "蘭香子",
-                "img": "https://trovebbs.com/wiki-assets/hero/101014.webp",
+                "img": "assets/hero/101014.webp",
                 "rarity": 5,
                 "elems": [
                   "冰",
@@ -3327,7 +3327,7 @@
               {
                 "tag": "四星治療·重擊拐",
                 "name": "艾妮絲",
-                "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+                "img": "assets/hero/112002.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -3405,7 +3405,7 @@
     "nodes": [
       {
         "name": "末音",
-        "img": "https://trovebbs.com/wiki-assets/hero/109001.webp",
+        "img": "assets/hero/109001.webp",
         "rarity": 5,
         "elems": [
           "雷",
@@ -3443,7 +3443,7 @@
           {
             "tag": "五星治療·地圖難度 3「躍之星湧」穩血",
             "name": "米砂",
-            "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+            "img": "assets/hero/107002.webp",
             "rarity": 5,
             "elems": [
               "木",
@@ -3474,7 +3474,7 @@
           {
             "tag": "四星平替·減傷",
             "name": "莉莉",
-            "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+            "img": "assets/hero/102001.webp",
             "rarity": 4,
             "elems": [
               "風"
@@ -3512,7 +3512,7 @@
       },
       {
         "name": "米蒂",
-        "img": "https://trovebbs.com/wiki-assets/hero/108003.webp",
+        "img": "assets/hero/108003.webp",
         "rarity": 4,
         "elems": [
           "雷"
@@ -3612,7 +3612,7 @@
         "nodes": [
           {
             "name": "末音",
-            "img": "https://trovebbs.com/wiki-assets/hero/109001.webp",
+            "img": "assets/hero/109001.webp",
             "rarity": 5,
             "elems": [
               "雷",
@@ -3634,7 +3634,7 @@
           },
           {
             "name": "米蒂",
-            "img": "https://trovebbs.com/wiki-assets/hero/108003.webp",
+            "img": "assets/hero/108003.webp",
             "rarity": 4,
             "elems": [
               "雷"
@@ -3755,7 +3755,7 @@
             "nodes": [
               {
                 "name": "末音",
-                "img": "https://trovebbs.com/wiki-assets/hero/109001.webp",
+                "img": "assets/hero/109001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -3778,7 +3778,7 @@
               },
               {
                 "name": "米蒂",
-                "img": "https://trovebbs.com/wiki-assets/hero/108003.webp",
+                "img": "assets/hero/108003.webp",
                 "rarity": 4,
                 "elems": [
                   "雷"
@@ -3871,7 +3871,7 @@
             "nodes": [
               {
                 "name": "末音",
-                "img": "https://trovebbs.com/wiki-assets/hero/109001.webp",
+                "img": "assets/hero/109001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -3894,7 +3894,7 @@
               },
               {
                 "name": "米蒂",
-                "img": "https://trovebbs.com/wiki-assets/hero/108003.webp",
+                "img": "assets/hero/108003.webp",
                 "rarity": 4,
                 "elems": [
                   "雷"
@@ -3987,7 +3987,7 @@
             "nodes": [
               {
                 "name": "末音",
-                "img": "https://trovebbs.com/wiki-assets/hero/109001.webp",
+                "img": "assets/hero/109001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -4010,7 +4010,7 @@
               },
               {
                 "name": "米蒂",
-                "img": "https://trovebbs.com/wiki-assets/hero/108003.webp",
+                "img": "assets/hero/108003.webp",
                 "rarity": 4,
                 "elems": [
                   "雷"
@@ -4109,7 +4109,7 @@
         "nodes": [
           {
             "name": "末音",
-            "img": "https://trovebbs.com/wiki-assets/hero/109001.webp",
+            "img": "assets/hero/109001.webp",
             "rarity": 5,
             "elems": [
               "雷",
@@ -4131,7 +4131,7 @@
           },
           {
             "name": "米蒂",
-            "img": "https://trovebbs.com/wiki-assets/hero/108003.webp",
+            "img": "assets/hero/108003.webp",
             "rarity": 4,
             "elems": [
               "雷"
@@ -4151,7 +4151,7 @@
           },
           {
             "name": "莉莉",
-            "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+            "img": "assets/hero/102001.webp",
             "rarity": 4,
             "elems": [
               "風"
@@ -4252,7 +4252,7 @@
             "nodes": [
               {
                 "name": "末音",
-                "img": "https://trovebbs.com/wiki-assets/hero/109001.webp",
+                "img": "assets/hero/109001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -4275,7 +4275,7 @@
               },
               {
                 "name": "米蒂",
-                "img": "https://trovebbs.com/wiki-assets/hero/108003.webp",
+                "img": "assets/hero/108003.webp",
                 "rarity": 4,
                 "elems": [
                   "雷"
@@ -4296,7 +4296,7 @@
               },
               {
                 "name": "莉莉",
-                "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+                "img": "assets/hero/102001.webp",
                 "rarity": 4,
                 "elems": [
                   "風"
@@ -4368,7 +4368,7 @@
             "nodes": [
               {
                 "name": "末音",
-                "img": "https://trovebbs.com/wiki-assets/hero/109001.webp",
+                "img": "assets/hero/109001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -4391,7 +4391,7 @@
               },
               {
                 "name": "米蒂",
-                "img": "https://trovebbs.com/wiki-assets/hero/108003.webp",
+                "img": "assets/hero/108003.webp",
                 "rarity": 4,
                 "elems": [
                   "雷"
@@ -4412,7 +4412,7 @@
               },
               {
                 "name": "莉莉",
-                "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+                "img": "assets/hero/102001.webp",
                 "rarity": 4,
                 "elems": [
                   "風"
@@ -4484,7 +4484,7 @@
             "nodes": [
               {
                 "name": "末音",
-                "img": "https://trovebbs.com/wiki-assets/hero/109001.webp",
+                "img": "assets/hero/109001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -4507,7 +4507,7 @@
               },
               {
                 "name": "米蒂",
-                "img": "https://trovebbs.com/wiki-assets/hero/108003.webp",
+                "img": "assets/hero/108003.webp",
                 "rarity": 4,
                 "elems": [
                   "雷"
@@ -4528,7 +4528,7 @@
               },
               {
                 "name": "莉莉",
-                "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+                "img": "assets/hero/102001.webp",
                 "rarity": 4,
                 "elems": [
                   "風"
@@ -4606,7 +4606,7 @@
         "nodes": [
           {
             "name": "末音",
-            "img": "https://trovebbs.com/wiki-assets/hero/109001.webp",
+            "img": "assets/hero/109001.webp",
             "rarity": 5,
             "elems": [
               "雷",
@@ -4628,7 +4628,7 @@
           },
           {
             "name": "米蒂",
-            "img": "https://trovebbs.com/wiki-assets/hero/108003.webp",
+            "img": "assets/hero/108003.webp",
             "rarity": 4,
             "elems": [
               "雷"
@@ -4648,7 +4648,7 @@
           },
           {
             "name": "米砂",
-            "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+            "img": "assets/hero/107002.webp",
             "rarity": 5,
             "elems": [
               "木",
@@ -4751,7 +4751,7 @@
             "nodes": [
               {
                 "name": "末音",
-                "img": "https://trovebbs.com/wiki-assets/hero/109001.webp",
+                "img": "assets/hero/109001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -4774,7 +4774,7 @@
               },
               {
                 "name": "米蒂",
-                "img": "https://trovebbs.com/wiki-assets/hero/108003.webp",
+                "img": "assets/hero/108003.webp",
                 "rarity": 4,
                 "elems": [
                   "雷"
@@ -4795,7 +4795,7 @@
               },
               {
                 "name": "米砂",
-                "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+                "img": "assets/hero/107002.webp",
                 "rarity": 5,
                 "elems": [
                   "木",
@@ -4869,7 +4869,7 @@
             "nodes": [
               {
                 "name": "末音",
-                "img": "https://trovebbs.com/wiki-assets/hero/109001.webp",
+                "img": "assets/hero/109001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -4892,7 +4892,7 @@
               },
               {
                 "name": "米蒂",
-                "img": "https://trovebbs.com/wiki-assets/hero/108003.webp",
+                "img": "assets/hero/108003.webp",
                 "rarity": 4,
                 "elems": [
                   "雷"
@@ -4913,7 +4913,7 @@
               },
               {
                 "name": "米砂",
-                "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+                "img": "assets/hero/107002.webp",
                 "rarity": 5,
                 "elems": [
                   "木",
@@ -4987,7 +4987,7 @@
             "nodes": [
               {
                 "name": "末音",
-                "img": "https://trovebbs.com/wiki-assets/hero/109001.webp",
+                "img": "assets/hero/109001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -5010,7 +5010,7 @@
               },
               {
                 "name": "米蒂",
-                "img": "https://trovebbs.com/wiki-assets/hero/108003.webp",
+                "img": "assets/hero/108003.webp",
                 "rarity": 4,
                 "elems": [
                   "雷"
@@ -5031,7 +5031,7 @@
               },
               {
                 "name": "米砂",
-                "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+                "img": "assets/hero/107002.webp",
                 "rarity": 5,
                 "elems": [
                   "木",
@@ -5123,7 +5123,7 @@
     "nodes": [
       {
         "name": "夏兒",
-        "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+        "img": "assets/hero/109002.webp",
         "rarity": 5,
         "elems": [
           "水",
@@ -5143,7 +5143,7 @@
       },
       {
         "name": "阿比",
-        "img": "https://trovebbs.com/wiki-assets/hero/107003.webp",
+        "img": "assets/hero/107003.webp",
         "rarity": 5,
         "elems": [
           "水",
@@ -5164,7 +5164,7 @@
           {
             "tag": "五星平替",
             "name": "法蘭塔",
-            "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+            "img": "assets/hero/111001.webp",
             "rarity": 5,
             "elems": [
               "風",
@@ -5195,7 +5195,7 @@
           {
             "tag": "五星平替",
             "name": "姬瑟貝露",
-            "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+            "img": "assets/hero/112001.webp",
             "rarity": 5,
             "elems": [
               "雷",
@@ -5226,7 +5226,7 @@
           {
             "tag": "四星平替",
             "name": "諾諾",
-            "img": "https://trovebbs.com/wiki-assets/hero/199003.webp",
+            "img": "assets/hero/199003.webp",
             "rarity": 4,
             "elems": [
               "地"
@@ -5264,7 +5264,7 @@
       },
       {
         "name": "璐璐卡",
-        "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+        "img": "assets/hero/108002.webp",
         "rarity": 5,
         "elems": [
           "水",
@@ -5285,7 +5285,7 @@
           {
             "tag": "四星治療·重擊拐",
             "name": "艾妮絲",
-            "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+            "img": "assets/hero/112002.webp",
             "rarity": 4,
             "elems": [
               "光",
@@ -5411,7 +5411,7 @@
         "nodes": [
           {
             "name": "夏兒",
-            "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+            "img": "assets/hero/109002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -5433,7 +5433,7 @@
           },
           {
             "name": "阿比",
-            "img": "https://trovebbs.com/wiki-assets/hero/107003.webp",
+            "img": "assets/hero/107003.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -5453,7 +5453,7 @@
           },
           {
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -5551,7 +5551,7 @@
             "nodes": [
               {
                 "name": "夏兒",
-                "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+                "img": "assets/hero/109002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -5572,7 +5572,7 @@
               },
               {
                 "name": "阿比",
-                "img": "https://trovebbs.com/wiki-assets/hero/107003.webp",
+                "img": "assets/hero/107003.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -5593,7 +5593,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -5660,7 +5660,7 @@
             "nodes": [
               {
                 "name": "夏兒",
-                "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+                "img": "assets/hero/109002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -5681,7 +5681,7 @@
               },
               {
                 "name": "阿比",
-                "img": "https://trovebbs.com/wiki-assets/hero/107003.webp",
+                "img": "assets/hero/107003.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -5702,7 +5702,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -5769,7 +5769,7 @@
             "nodes": [
               {
                 "name": "夏兒",
-                "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+                "img": "assets/hero/109002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -5790,7 +5790,7 @@
               },
               {
                 "name": "阿比",
-                "img": "https://trovebbs.com/wiki-assets/hero/107003.webp",
+                "img": "assets/hero/107003.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -5811,7 +5811,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -5884,7 +5884,7 @@
         "nodes": [
           {
             "name": "夏兒",
-            "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+            "img": "assets/hero/109002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -5907,7 +5907,7 @@
           {
             "tag": "五星平替",
             "name": "法蘭塔",
-            "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+            "img": "assets/hero/111001.webp",
             "rarity": 5,
             "elems": [
               "風",
@@ -5930,7 +5930,7 @@
           },
           {
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -6025,7 +6025,7 @@
             "nodes": [
               {
                 "name": "夏兒",
-                "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+                "img": "assets/hero/109002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -6047,7 +6047,7 @@
               {
                 "tag": "五星平替",
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -6071,7 +6071,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -6135,7 +6135,7 @@
             "nodes": [
               {
                 "name": "夏兒",
-                "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+                "img": "assets/hero/109002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -6157,7 +6157,7 @@
               {
                 "tag": "五星平替",
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -6181,7 +6181,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -6245,7 +6245,7 @@
             "nodes": [
               {
                 "name": "夏兒",
-                "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+                "img": "assets/hero/109002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -6267,7 +6267,7 @@
               {
                 "tag": "五星平替",
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -6291,7 +6291,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -6361,7 +6361,7 @@
         "nodes": [
           {
             "name": "夏兒",
-            "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+            "img": "assets/hero/109002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -6384,7 +6384,7 @@
           {
             "tag": "五星平替",
             "name": "姬瑟貝露",
-            "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+            "img": "assets/hero/112001.webp",
             "rarity": 5,
             "elems": [
               "雷",
@@ -6407,7 +6407,7 @@
           },
           {
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -6502,7 +6502,7 @@
             "nodes": [
               {
                 "name": "夏兒",
-                "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+                "img": "assets/hero/109002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -6524,7 +6524,7 @@
               {
                 "tag": "五星平替",
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -6548,7 +6548,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -6612,7 +6612,7 @@
             "nodes": [
               {
                 "name": "夏兒",
-                "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+                "img": "assets/hero/109002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -6634,7 +6634,7 @@
               {
                 "tag": "五星平替",
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -6658,7 +6658,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -6722,7 +6722,7 @@
             "nodes": [
               {
                 "name": "夏兒",
-                "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+                "img": "assets/hero/109002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -6744,7 +6744,7 @@
               {
                 "tag": "五星平替",
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -6768,7 +6768,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -6838,7 +6838,7 @@
         "nodes": [
           {
             "name": "夏兒",
-            "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+            "img": "assets/hero/109002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -6861,7 +6861,7 @@
           {
             "tag": "四星平替",
             "name": "諾諾",
-            "img": "https://trovebbs.com/wiki-assets/hero/199003.webp",
+            "img": "assets/hero/199003.webp",
             "rarity": 4,
             "elems": [
               "地"
@@ -6883,7 +6883,7 @@
           },
           {
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -6978,7 +6978,7 @@
             "nodes": [
               {
                 "name": "夏兒",
-                "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+                "img": "assets/hero/109002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -7000,7 +7000,7 @@
               {
                 "tag": "四星平替",
                 "name": "諾諾",
-                "img": "https://trovebbs.com/wiki-assets/hero/199003.webp",
+                "img": "assets/hero/199003.webp",
                 "rarity": 4,
                 "elems": [
                   "地"
@@ -7023,7 +7023,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -7087,7 +7087,7 @@
             "nodes": [
               {
                 "name": "夏兒",
-                "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+                "img": "assets/hero/109002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -7109,7 +7109,7 @@
               {
                 "tag": "四星平替",
                 "name": "諾諾",
-                "img": "https://trovebbs.com/wiki-assets/hero/199003.webp",
+                "img": "assets/hero/199003.webp",
                 "rarity": 4,
                 "elems": [
                   "地"
@@ -7132,7 +7132,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -7196,7 +7196,7 @@
             "nodes": [
               {
                 "name": "夏兒",
-                "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+                "img": "assets/hero/109002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -7218,7 +7218,7 @@
               {
                 "tag": "四星平替",
                 "name": "諾諾",
-                "img": "https://trovebbs.com/wiki-assets/hero/199003.webp",
+                "img": "assets/hero/199003.webp",
                 "rarity": 4,
                 "elems": [
                   "地"
@@ -7241,7 +7241,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -7311,7 +7311,7 @@
         "nodes": [
           {
             "name": "夏兒",
-            "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+            "img": "assets/hero/109002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -7333,7 +7333,7 @@
           },
           {
             "name": "阿比",
-            "img": "https://trovebbs.com/wiki-assets/hero/107003.webp",
+            "img": "assets/hero/107003.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -7354,7 +7354,7 @@
           {
             "tag": "四星治療·重擊拐",
             "name": "艾妮絲",
-            "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+            "img": "assets/hero/112002.webp",
             "rarity": 4,
             "elems": [
               "光",
@@ -7451,7 +7451,7 @@
             "nodes": [
               {
                 "name": "夏兒",
-                "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+                "img": "assets/hero/109002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -7472,7 +7472,7 @@
               },
               {
                 "name": "阿比",
-                "img": "https://trovebbs.com/wiki-assets/hero/107003.webp",
+                "img": "assets/hero/107003.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -7494,7 +7494,7 @@
               {
                 "tag": "四星治療·重擊拐",
                 "name": "艾妮絲",
-                "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+                "img": "assets/hero/112002.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -7560,7 +7560,7 @@
             "nodes": [
               {
                 "name": "夏兒",
-                "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+                "img": "assets/hero/109002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -7581,7 +7581,7 @@
               },
               {
                 "name": "阿比",
-                "img": "https://trovebbs.com/wiki-assets/hero/107003.webp",
+                "img": "assets/hero/107003.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -7603,7 +7603,7 @@
               {
                 "tag": "四星治療·重擊拐",
                 "name": "艾妮絲",
-                "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+                "img": "assets/hero/112002.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -7669,7 +7669,7 @@
             "nodes": [
               {
                 "name": "夏兒",
-                "img": "https://trovebbs.com/wiki-assets/hero/109002.webp",
+                "img": "assets/hero/109002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -7690,7 +7690,7 @@
               },
               {
                 "name": "阿比",
-                "img": "https://trovebbs.com/wiki-assets/hero/107003.webp",
+                "img": "assets/hero/107003.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -7712,7 +7712,7 @@
               {
                 "tag": "四星治療·重擊拐",
                 "name": "艾妮絲",
-                "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+                "img": "assets/hero/112002.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -7790,7 +7790,7 @@
     "nodes": [
       {
         "name": "紅寶石",
-        "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+        "img": "assets/hero/103002.webp",
         "rarity": 5,
         "elems": [
           "火",
@@ -7810,7 +7810,7 @@
       },
       {
         "name": "芃芃",
-        "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+        "img": "assets/hero/101007.webp",
         "rarity": 4,
         "elems": [
           "火",
@@ -7838,7 +7838,7 @@
           {
             "tag": "五星破韌·10秒無限彈",
             "name": "姬瑟貝露",
-            "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+            "img": "assets/hero/112001.webp",
             "rarity": 5,
             "elems": [
               "雷",
@@ -7869,7 +7869,7 @@
           {
             "tag": "五星破韌易傷",
             "name": "阿比",
-            "img": "https://trovebbs.com/wiki-assets/hero/107003.webp",
+            "img": "assets/hero/107003.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -7900,7 +7900,7 @@
           {
             "tag": "四星聚怪·超限平替",
             "name": "寒悠悠",
-            "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+            "img": "assets/hero/101003.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -7933,7 +7933,7 @@
       },
       {
         "name": "璐璐卡",
-        "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+        "img": "assets/hero/108002.webp",
         "rarity": 5,
         "elems": [
           "水",
@@ -7961,7 +7961,7 @@
           {
             "tag": "四星治療",
             "name": "艾妮絲",
-            "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+            "img": "assets/hero/112002.webp",
             "rarity": 4,
             "elems": [
               "光",
@@ -7992,7 +7992,7 @@
           {
             "tag": "四星護盾·防打斷",
             "name": "卡塔露",
-            "img": "https://trovebbs.com/wiki-assets/hero/108005.webp",
+            "img": "assets/hero/108005.webp",
             "rarity": 4,
             "elems": [
               "地",
@@ -8139,7 +8139,7 @@
         "nodes": [
           {
             "name": "紅寶石",
-            "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+            "img": "assets/hero/103002.webp",
             "rarity": 5,
             "elems": [
               "火",
@@ -8159,7 +8159,7 @@
           },
           {
             "name": "芃芃",
-            "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+            "img": "assets/hero/101007.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -8179,7 +8179,7 @@
           },
           {
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -8274,7 +8274,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -8295,7 +8295,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -8316,7 +8316,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -8383,7 +8383,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -8404,7 +8404,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -8425,7 +8425,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -8492,7 +8492,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -8513,7 +8513,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -8534,7 +8534,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -8607,7 +8607,7 @@
         "nodes": [
           {
             "name": "紅寶石",
-            "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+            "img": "assets/hero/103002.webp",
             "rarity": 5,
             "elems": [
               "火",
@@ -8628,7 +8628,7 @@
           {
             "tag": "五星破韌·10秒無限彈",
             "name": "姬瑟貝露",
-            "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+            "img": "assets/hero/112001.webp",
             "rarity": 5,
             "elems": [
               "雷",
@@ -8651,7 +8651,7 @@
           },
           {
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -8742,7 +8742,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -8764,7 +8764,7 @@
               {
                 "tag": "五星破韌·10秒無限彈",
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -8788,7 +8788,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -8851,7 +8851,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -8873,7 +8873,7 @@
               {
                 "tag": "五星破韌·10秒無限彈",
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -8897,7 +8897,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -8960,7 +8960,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -8982,7 +8982,7 @@
               {
                 "tag": "五星破韌·10秒無限彈",
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -9006,7 +9006,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -9075,7 +9075,7 @@
         "nodes": [
           {
             "name": "紅寶石",
-            "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+            "img": "assets/hero/103002.webp",
             "rarity": 5,
             "elems": [
               "火",
@@ -9096,7 +9096,7 @@
           {
             "tag": "五星破韌易傷",
             "name": "阿比",
-            "img": "https://trovebbs.com/wiki-assets/hero/107003.webp",
+            "img": "assets/hero/107003.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -9119,7 +9119,7 @@
           },
           {
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -9211,7 +9211,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -9233,7 +9233,7 @@
               {
                 "tag": "五星破韌易傷",
                 "name": "阿比",
-                "img": "https://trovebbs.com/wiki-assets/hero/107003.webp",
+                "img": "assets/hero/107003.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -9257,7 +9257,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -9321,7 +9321,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -9343,7 +9343,7 @@
               {
                 "tag": "五星破韌易傷",
                 "name": "阿比",
-                "img": "https://trovebbs.com/wiki-assets/hero/107003.webp",
+                "img": "assets/hero/107003.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -9367,7 +9367,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -9431,7 +9431,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -9453,7 +9453,7 @@
               {
                 "tag": "五星破韌易傷",
                 "name": "阿比",
-                "img": "https://trovebbs.com/wiki-assets/hero/107003.webp",
+                "img": "assets/hero/107003.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -9477,7 +9477,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -9547,7 +9547,7 @@
         "nodes": [
           {
             "name": "紅寶石",
-            "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+            "img": "assets/hero/103002.webp",
             "rarity": 5,
             "elems": [
               "火",
@@ -9568,7 +9568,7 @@
           {
             "tag": "四星聚怪·超限平替",
             "name": "寒悠悠",
-            "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+            "img": "assets/hero/101003.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -9592,7 +9592,7 @@
           },
           {
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -9684,7 +9684,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -9706,7 +9706,7 @@
               {
                 "tag": "四星聚怪·超限平替",
                 "name": "寒悠悠",
-                "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+                "img": "assets/hero/101003.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -9731,7 +9731,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -9795,7 +9795,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -9817,7 +9817,7 @@
               {
                 "tag": "四星聚怪·超限平替",
                 "name": "寒悠悠",
-                "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+                "img": "assets/hero/101003.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -9842,7 +9842,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -9906,7 +9906,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -9928,7 +9928,7 @@
               {
                 "tag": "四星聚怪·超限平替",
                 "name": "寒悠悠",
-                "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+                "img": "assets/hero/101003.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -9953,7 +9953,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -10023,7 +10023,7 @@
         "nodes": [
           {
             "name": "紅寶石",
-            "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+            "img": "assets/hero/103002.webp",
             "rarity": 5,
             "elems": [
               "火",
@@ -10043,7 +10043,7 @@
           },
           {
             "name": "芃芃",
-            "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+            "img": "assets/hero/101007.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -10064,7 +10064,7 @@
           {
             "tag": "四星治療",
             "name": "艾妮絲",
-            "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+            "img": "assets/hero/112002.webp",
             "rarity": 4,
             "elems": [
               "光",
@@ -10158,7 +10158,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -10179,7 +10179,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -10201,7 +10201,7 @@
               {
                 "tag": "四星治療",
                 "name": "艾妮絲",
-                "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+                "img": "assets/hero/112002.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -10267,7 +10267,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -10288,7 +10288,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -10310,7 +10310,7 @@
               {
                 "tag": "四星治療",
                 "name": "艾妮絲",
-                "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+                "img": "assets/hero/112002.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -10376,7 +10376,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -10397,7 +10397,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -10419,7 +10419,7 @@
               {
                 "tag": "四星治療",
                 "name": "艾妮絲",
-                "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+                "img": "assets/hero/112002.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -10491,7 +10491,7 @@
         "nodes": [
           {
             "name": "紅寶石",
-            "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+            "img": "assets/hero/103002.webp",
             "rarity": 5,
             "elems": [
               "火",
@@ -10511,7 +10511,7 @@
           },
           {
             "name": "芃芃",
-            "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+            "img": "assets/hero/101007.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -10532,7 +10532,7 @@
           {
             "tag": "四星護盾·防打斷",
             "name": "卡塔露",
-            "img": "https://trovebbs.com/wiki-assets/hero/108005.webp",
+            "img": "assets/hero/108005.webp",
             "rarity": 4,
             "elems": [
               "地",
@@ -10628,7 +10628,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -10649,7 +10649,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -10671,7 +10671,7 @@
               {
                 "tag": "四星護盾·防打斷",
                 "name": "卡塔露",
-                "img": "https://trovebbs.com/wiki-assets/hero/108005.webp",
+                "img": "assets/hero/108005.webp",
                 "rarity": 4,
                 "elems": [
                   "地",
@@ -10739,7 +10739,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -10760,7 +10760,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -10782,7 +10782,7 @@
               {
                 "tag": "四星護盾·防打斷",
                 "name": "卡塔露",
-                "img": "https://trovebbs.com/wiki-assets/hero/108005.webp",
+                "img": "assets/hero/108005.webp",
                 "rarity": 4,
                 "elems": [
                   "地",
@@ -10850,7 +10850,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -10871,7 +10871,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -10893,7 +10893,7 @@
               {
                 "tag": "四星護盾·防打斷",
                 "name": "卡塔露",
-                "img": "https://trovebbs.com/wiki-assets/hero/108005.webp",
+                "img": "assets/hero/108005.webp",
                 "rarity": 4,
                 "elems": [
                   "地",
@@ -10967,7 +10967,7 @@
         "nodes": [
           {
             "name": "紅寶石",
-            "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+            "img": "assets/hero/103002.webp",
             "rarity": 5,
             "elems": [
               "火",
@@ -10987,7 +10987,7 @@
           },
           {
             "name": "芃芃",
-            "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+            "img": "assets/hero/101007.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -11100,7 +11100,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -11121,7 +11121,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -11207,7 +11207,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -11228,7 +11228,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -11314,7 +11314,7 @@
             "nodes": [
               {
                 "name": "紅寶石",
-                "img": "https://trovebbs.com/wiki-assets/hero/103002.webp",
+                "img": "assets/hero/103002.webp",
                 "rarity": 5,
                 "elems": [
                   "火",
@@ -11335,7 +11335,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -11440,7 +11440,7 @@
     "nodes": [
       {
         "name": "法蘭塔",
-        "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+        "img": "assets/hero/111001.webp",
         "rarity": 5,
         "elems": [
           "風",
@@ -11460,7 +11460,7 @@
       },
       {
         "name": "米砂",
-        "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+        "img": "assets/hero/107002.webp",
         "rarity": 5,
         "elems": [
           "木",
@@ -11481,7 +11481,7 @@
           {
             "tag": "五星脫手副C·冰凍",
             "name": "蘭香子",
-            "img": "https://trovebbs.com/wiki-assets/hero/101014.webp",
+            "img": "assets/hero/101014.webp",
             "rarity": 5,
             "elems": [
               "冰",
@@ -11512,7 +11512,7 @@
           {
             "tag": "四星平替·風傷減傷",
             "name": "莉莉",
-            "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+            "img": "assets/hero/102001.webp",
             "rarity": 4,
             "elems": [
               "風"
@@ -11578,7 +11578,7 @@
       },
       {
         "name": "璐璐卡",
-        "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+        "img": "assets/hero/108002.webp",
         "rarity": 5,
         "elems": [
           "水",
@@ -11599,7 +11599,7 @@
           {
             "tag": "四星治療·重擊拐",
             "name": "艾妮絲",
-            "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+            "img": "assets/hero/112002.webp",
             "rarity": 4,
             "elems": [
               "光",
@@ -11718,7 +11718,7 @@
         "nodes": [
           {
             "name": "法蘭塔",
-            "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+            "img": "assets/hero/111001.webp",
             "rarity": 5,
             "elems": [
               "風",
@@ -11738,7 +11738,7 @@
           },
           {
             "name": "米砂",
-            "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+            "img": "assets/hero/107002.webp",
             "rarity": 5,
             "elems": [
               "木",
@@ -11758,7 +11758,7 @@
           },
           {
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -11852,7 +11852,7 @@
             "nodes": [
               {
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -11873,7 +11873,7 @@
               },
               {
                 "name": "米砂",
-                "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+                "img": "assets/hero/107002.webp",
                 "rarity": 5,
                 "elems": [
                   "木",
@@ -11894,7 +11894,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -11959,7 +11959,7 @@
             "nodes": [
               {
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -11980,7 +11980,7 @@
               },
               {
                 "name": "米砂",
-                "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+                "img": "assets/hero/107002.webp",
                 "rarity": 5,
                 "elems": [
                   "木",
@@ -12001,7 +12001,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -12066,7 +12066,7 @@
             "nodes": [
               {
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -12087,7 +12087,7 @@
               },
               {
                 "name": "米砂",
-                "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+                "img": "assets/hero/107002.webp",
                 "rarity": 5,
                 "elems": [
                   "木",
@@ -12108,7 +12108,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -12179,7 +12179,7 @@
         "nodes": [
           {
             "name": "法蘭塔",
-            "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+            "img": "assets/hero/111001.webp",
             "rarity": 5,
             "elems": [
               "風",
@@ -12200,7 +12200,7 @@
           {
             "tag": "五星脫手副C·冰凍",
             "name": "蘭香子",
-            "img": "https://trovebbs.com/wiki-assets/hero/101014.webp",
+            "img": "assets/hero/101014.webp",
             "rarity": 5,
             "elems": [
               "冰",
@@ -12223,7 +12223,7 @@
           },
           {
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -12315,7 +12315,7 @@
             "nodes": [
               {
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -12337,7 +12337,7 @@
               {
                 "tag": "五星脫手副C·冰凍",
                 "name": "蘭香子",
-                "img": "https://trovebbs.com/wiki-assets/hero/101014.webp",
+                "img": "assets/hero/101014.webp",
                 "rarity": 5,
                 "elems": [
                   "冰",
@@ -12361,7 +12361,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -12424,7 +12424,7 @@
             "nodes": [
               {
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -12446,7 +12446,7 @@
               {
                 "tag": "五星脫手副C·冰凍",
                 "name": "蘭香子",
-                "img": "https://trovebbs.com/wiki-assets/hero/101014.webp",
+                "img": "assets/hero/101014.webp",
                 "rarity": 5,
                 "elems": [
                   "冰",
@@ -12470,7 +12470,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -12533,7 +12533,7 @@
             "nodes": [
               {
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -12555,7 +12555,7 @@
               {
                 "tag": "五星脫手副C·冰凍",
                 "name": "蘭香子",
-                "img": "https://trovebbs.com/wiki-assets/hero/101014.webp",
+                "img": "assets/hero/101014.webp",
                 "rarity": 5,
                 "elems": [
                   "冰",
@@ -12579,7 +12579,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -12648,7 +12648,7 @@
         "nodes": [
           {
             "name": "法蘭塔",
-            "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+            "img": "assets/hero/111001.webp",
             "rarity": 5,
             "elems": [
               "風",
@@ -12669,7 +12669,7 @@
           {
             "tag": "四星平替·風傷減傷",
             "name": "莉莉",
-            "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+            "img": "assets/hero/102001.webp",
             "rarity": 4,
             "elems": [
               "風"
@@ -12691,7 +12691,7 @@
           },
           {
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -12784,7 +12784,7 @@
             "nodes": [
               {
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -12806,7 +12806,7 @@
               {
                 "tag": "四星平替·風傷減傷",
                 "name": "莉莉",
-                "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+                "img": "assets/hero/102001.webp",
                 "rarity": 4,
                 "elems": [
                   "風"
@@ -12829,7 +12829,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -12893,7 +12893,7 @@
             "nodes": [
               {
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -12915,7 +12915,7 @@
               {
                 "tag": "四星平替·風傷減傷",
                 "name": "莉莉",
-                "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+                "img": "assets/hero/102001.webp",
                 "rarity": 4,
                 "elems": [
                   "風"
@@ -12938,7 +12938,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -13002,7 +13002,7 @@
             "nodes": [
               {
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -13024,7 +13024,7 @@
               {
                 "tag": "四星平替·風傷減傷",
                 "name": "莉莉",
-                "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+                "img": "assets/hero/102001.webp",
                 "rarity": 4,
                 "elems": [
                   "風"
@@ -13047,7 +13047,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -13117,7 +13117,7 @@
         "nodes": [
           {
             "name": "法蘭塔",
-            "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+            "img": "assets/hero/111001.webp",
             "rarity": 5,
             "elems": [
               "風",
@@ -13158,7 +13158,7 @@
           },
           {
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -13249,7 +13249,7 @@
             "nodes": [
               {
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -13292,7 +13292,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -13354,7 +13354,7 @@
             "nodes": [
               {
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -13397,7 +13397,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -13459,7 +13459,7 @@
             "nodes": [
               {
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -13502,7 +13502,7 @@
               },
               {
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -13570,7 +13570,7 @@
         "nodes": [
           {
             "name": "法蘭塔",
-            "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+            "img": "assets/hero/111001.webp",
             "rarity": 5,
             "elems": [
               "風",
@@ -13590,7 +13590,7 @@
           },
           {
             "name": "米砂",
-            "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+            "img": "assets/hero/107002.webp",
             "rarity": 5,
             "elems": [
               "木",
@@ -13611,7 +13611,7 @@
           {
             "tag": "四星治療·重擊拐",
             "name": "艾妮絲",
-            "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+            "img": "assets/hero/112002.webp",
             "rarity": 4,
             "elems": [
               "光",
@@ -13706,7 +13706,7 @@
             "nodes": [
               {
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -13727,7 +13727,7 @@
               },
               {
                 "name": "米砂",
-                "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+                "img": "assets/hero/107002.webp",
                 "rarity": 5,
                 "elems": [
                   "木",
@@ -13749,7 +13749,7 @@
               {
                 "tag": "四星治療·重擊拐",
                 "name": "艾妮絲",
-                "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+                "img": "assets/hero/112002.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -13815,7 +13815,7 @@
             "nodes": [
               {
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -13836,7 +13836,7 @@
               },
               {
                 "name": "米砂",
-                "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+                "img": "assets/hero/107002.webp",
                 "rarity": 5,
                 "elems": [
                   "木",
@@ -13858,7 +13858,7 @@
               {
                 "tag": "四星治療·重擊拐",
                 "name": "艾妮絲",
-                "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+                "img": "assets/hero/112002.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -13924,7 +13924,7 @@
             "nodes": [
               {
                 "name": "法蘭塔",
-                "img": "https://trovebbs.com/wiki-assets/hero/111001.webp",
+                "img": "assets/hero/111001.webp",
                 "rarity": 5,
                 "elems": [
                   "風",
@@ -13945,7 +13945,7 @@
               },
               {
                 "name": "米砂",
-                "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+                "img": "assets/hero/107002.webp",
                 "rarity": 5,
                 "elems": [
                   "木",
@@ -13967,7 +13967,7 @@
               {
                 "tag": "四星治療·重擊拐",
                 "name": "艾妮絲",
-                "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+                "img": "assets/hero/112002.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -14045,7 +14045,7 @@
     "nodes": [
       {
         "name": "佩佩",
-        "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+        "img": "assets/hero/101008.webp",
         "rarity": 5,
         "elems": [
           "地",
@@ -14065,7 +14065,7 @@
       },
       {
         "name": "芃芃",
-        "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+        "img": "assets/hero/101007.webp",
         "rarity": 4,
         "elems": [
           "火",
@@ -14086,7 +14086,7 @@
       },
       {
         "name": "艾妮絲",
-        "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+        "img": "assets/hero/112002.webp",
         "rarity": 4,
         "elems": [
           "光",
@@ -14114,7 +14114,7 @@
           {
             "tag": "五星上限·暴擊奶",
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -14145,7 +14145,7 @@
           {
             "tag": "四星護盾·防打斷",
             "name": "卡塔露",
-            "img": "https://trovebbs.com/wiki-assets/hero/108005.webp",
+            "img": "assets/hero/108005.webp",
             "rarity": 4,
             "elems": [
               "地",
@@ -14176,7 +14176,7 @@
           {
             "tag": "四星平替",
             "name": "諾諾",
-            "img": "https://trovebbs.com/wiki-assets/hero/199003.webp",
+            "img": "assets/hero/199003.webp",
             "rarity": 4,
             "elems": [
               "地"
@@ -14206,7 +14206,7 @@
           {
             "tag": "五星平替",
             "name": "姬瑟貝露",
-            "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+            "img": "assets/hero/112001.webp",
             "rarity": 5,
             "elems": [
               "雷",
@@ -14352,7 +14352,7 @@
         "nodes": [
           {
             "name": "佩佩",
-            "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+            "img": "assets/hero/101008.webp",
             "rarity": 5,
             "elems": [
               "地",
@@ -14372,7 +14372,7 @@
           },
           {
             "name": "芃芃",
-            "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+            "img": "assets/hero/101007.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -14393,7 +14393,7 @@
           },
           {
             "name": "艾妮絲",
-            "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+            "img": "assets/hero/112002.webp",
             "rarity": 4,
             "elems": [
               "光",
@@ -14485,7 +14485,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -14506,7 +14506,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -14528,7 +14528,7 @@
               },
               {
                 "name": "艾妮絲",
-                "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+                "img": "assets/hero/112002.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -14592,7 +14592,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -14613,7 +14613,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -14635,7 +14635,7 @@
               },
               {
                 "name": "艾妮絲",
-                "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+                "img": "assets/hero/112002.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -14699,7 +14699,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -14720,7 +14720,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -14742,7 +14742,7 @@
               },
               {
                 "name": "艾妮絲",
-                "img": "https://trovebbs.com/wiki-assets/hero/112002.webp",
+                "img": "assets/hero/112002.webp",
                 "rarity": 4,
                 "elems": [
                   "光",
@@ -14812,7 +14812,7 @@
         "nodes": [
           {
             "name": "佩佩",
-            "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+            "img": "assets/hero/101008.webp",
             "rarity": 5,
             "elems": [
               "地",
@@ -14832,7 +14832,7 @@
           },
           {
             "name": "芃芃",
-            "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+            "img": "assets/hero/101007.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -14854,7 +14854,7 @@
           {
             "tag": "五星上限·暴擊奶",
             "name": "璐璐卡",
-            "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+            "img": "assets/hero/108002.webp",
             "rarity": 5,
             "elems": [
               "水",
@@ -14948,7 +14948,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -14969,7 +14969,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -14992,7 +14992,7 @@
               {
                 "tag": "五星上限·暴擊奶",
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -15058,7 +15058,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -15079,7 +15079,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -15102,7 +15102,7 @@
               {
                 "tag": "五星上限·暴擊奶",
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -15168,7 +15168,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -15189,7 +15189,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -15212,7 +15212,7 @@
               {
                 "tag": "五星上限·暴擊奶",
                 "name": "璐璐卡",
-                "img": "https://trovebbs.com/wiki-assets/hero/108002.webp",
+                "img": "assets/hero/108002.webp",
                 "rarity": 5,
                 "elems": [
                   "水",
@@ -15284,7 +15284,7 @@
         "nodes": [
           {
             "name": "佩佩",
-            "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+            "img": "assets/hero/101008.webp",
             "rarity": 5,
             "elems": [
               "地",
@@ -15304,7 +15304,7 @@
           },
           {
             "name": "芃芃",
-            "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+            "img": "assets/hero/101007.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -15326,7 +15326,7 @@
           {
             "tag": "四星護盾·防打斷",
             "name": "卡塔露",
-            "img": "https://trovebbs.com/wiki-assets/hero/108005.webp",
+            "img": "assets/hero/108005.webp",
             "rarity": 4,
             "elems": [
               "地",
@@ -15421,7 +15421,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -15442,7 +15442,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -15465,7 +15465,7 @@
               {
                 "tag": "四星護盾·防打斷",
                 "name": "卡塔露",
-                "img": "https://trovebbs.com/wiki-assets/hero/108005.webp",
+                "img": "assets/hero/108005.webp",
                 "rarity": 4,
                 "elems": [
                   "地",
@@ -15532,7 +15532,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -15553,7 +15553,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -15576,7 +15576,7 @@
               {
                 "tag": "四星護盾·防打斷",
                 "name": "卡塔露",
-                "img": "https://trovebbs.com/wiki-assets/hero/108005.webp",
+                "img": "assets/hero/108005.webp",
                 "rarity": 4,
                 "elems": [
                   "地",
@@ -15643,7 +15643,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -15664,7 +15664,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -15687,7 +15687,7 @@
               {
                 "tag": "四星護盾·防打斷",
                 "name": "卡塔露",
-                "img": "https://trovebbs.com/wiki-assets/hero/108005.webp",
+                "img": "assets/hero/108005.webp",
                 "rarity": 4,
                 "elems": [
                   "地",
@@ -15760,7 +15760,7 @@
         "nodes": [
           {
             "name": "佩佩",
-            "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+            "img": "assets/hero/101008.webp",
             "rarity": 5,
             "elems": [
               "地",
@@ -15780,7 +15780,7 @@
           },
           {
             "name": "芃芃",
-            "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+            "img": "assets/hero/101007.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -15802,7 +15802,7 @@
           {
             "tag": "四星平替",
             "name": "諾諾",
-            "img": "https://trovebbs.com/wiki-assets/hero/199003.webp",
+            "img": "assets/hero/199003.webp",
             "rarity": 4,
             "elems": [
               "地"
@@ -15895,7 +15895,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -15916,7 +15916,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -15939,7 +15939,7 @@
               {
                 "tag": "四星平替",
                 "name": "諾諾",
-                "img": "https://trovebbs.com/wiki-assets/hero/199003.webp",
+                "img": "assets/hero/199003.webp",
                 "rarity": 4,
                 "elems": [
                   "地"
@@ -16004,7 +16004,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -16025,7 +16025,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -16048,7 +16048,7 @@
               {
                 "tag": "四星平替",
                 "name": "諾諾",
-                "img": "https://trovebbs.com/wiki-assets/hero/199003.webp",
+                "img": "assets/hero/199003.webp",
                 "rarity": 4,
                 "elems": [
                   "地"
@@ -16113,7 +16113,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -16134,7 +16134,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -16157,7 +16157,7 @@
               {
                 "tag": "四星平替",
                 "name": "諾諾",
-                "img": "https://trovebbs.com/wiki-assets/hero/199003.webp",
+                "img": "assets/hero/199003.webp",
                 "rarity": 4,
                 "elems": [
                   "地"
@@ -16228,7 +16228,7 @@
         "nodes": [
           {
             "name": "佩佩",
-            "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+            "img": "assets/hero/101008.webp",
             "rarity": 5,
             "elems": [
               "地",
@@ -16248,7 +16248,7 @@
           },
           {
             "name": "芃芃",
-            "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+            "img": "assets/hero/101007.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -16270,7 +16270,7 @@
           {
             "tag": "五星平替",
             "name": "姬瑟貝露",
-            "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+            "img": "assets/hero/112001.webp",
             "rarity": 5,
             "elems": [
               "雷",
@@ -16364,7 +16364,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -16385,7 +16385,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -16408,7 +16408,7 @@
               {
                 "tag": "五星平替",
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -16474,7 +16474,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -16495,7 +16495,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -16518,7 +16518,7 @@
               {
                 "tag": "五星平替",
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -16584,7 +16584,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -16605,7 +16605,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -16628,7 +16628,7 @@
               {
                 "tag": "五星平替",
                 "name": "姬瑟貝露",
-                "img": "https://trovebbs.com/wiki-assets/hero/112001.webp",
+                "img": "assets/hero/112001.webp",
                 "rarity": 5,
                 "elems": [
                   "雷",
@@ -16700,7 +16700,7 @@
         "nodes": [
           {
             "name": "佩佩",
-            "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+            "img": "assets/hero/101008.webp",
             "rarity": 5,
             "elems": [
               "地",
@@ -16720,7 +16720,7 @@
           },
           {
             "name": "芃芃",
-            "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+            "img": "assets/hero/101007.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -16832,7 +16832,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -16853,7 +16853,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -16938,7 +16938,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -16959,7 +16959,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -17044,7 +17044,7 @@
             "nodes": [
               {
                 "name": "佩佩",
-                "img": "https://trovebbs.com/wiki-assets/hero/101008.webp",
+                "img": "assets/hero/101008.webp",
                 "rarity": 5,
                 "elems": [
                   "地",
@@ -17065,7 +17065,7 @@
               },
               {
                 "name": "芃芃",
-                "img": "https://trovebbs.com/wiki-assets/hero/101007.webp",
+                "img": "assets/hero/101007.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -17162,7 +17162,7 @@
     "nodes": [
       {
         "name": "忒拉拉",
-        "img": "https://trovebbs.com/wiki-assets/hero/108001.webp",
+        "img": "assets/hero/108001.webp",
         "rarity": 4,
         "elems": [
           "火",
@@ -17182,7 +17182,7 @@
       },
       {
         "name": "寒悠悠",
-        "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+        "img": "assets/hero/101003.webp",
         "rarity": 4,
         "elems": [
           "火",
@@ -17220,7 +17220,7 @@
           {
             "tag": "五星治療·地圖難度 3「躍之星湧」穩血",
             "name": "米砂",
-            "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+            "img": "assets/hero/107002.webp",
             "rarity": 5,
             "elems": [
               "木",
@@ -17251,7 +17251,7 @@
           {
             "tag": "四星平替·減傷",
             "name": "莉莉",
-            "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+            "img": "assets/hero/102001.webp",
             "rarity": 4,
             "elems": [
               "風"
@@ -17374,7 +17374,7 @@
         "nodes": [
           {
             "name": "忒拉拉",
-            "img": "https://trovebbs.com/wiki-assets/hero/108001.webp",
+            "img": "assets/hero/108001.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -17394,7 +17394,7 @@
           },
           {
             "name": "寒悠悠",
-            "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+            "img": "assets/hero/101003.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -17503,7 +17503,7 @@
             "nodes": [
               {
                 "name": "忒拉拉",
-                "img": "https://trovebbs.com/wiki-assets/hero/108001.webp",
+                "img": "assets/hero/108001.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -17524,7 +17524,7 @@
               },
               {
                 "name": "寒悠悠",
-                "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+                "img": "assets/hero/101003.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -17606,7 +17606,7 @@
             "nodes": [
               {
                 "name": "忒拉拉",
-                "img": "https://trovebbs.com/wiki-assets/hero/108001.webp",
+                "img": "assets/hero/108001.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -17627,7 +17627,7 @@
               },
               {
                 "name": "寒悠悠",
-                "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+                "img": "assets/hero/101003.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -17709,7 +17709,7 @@
             "nodes": [
               {
                 "name": "忒拉拉",
-                "img": "https://trovebbs.com/wiki-assets/hero/108001.webp",
+                "img": "assets/hero/108001.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -17730,7 +17730,7 @@
               },
               {
                 "name": "寒悠悠",
-                "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+                "img": "assets/hero/101003.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -17818,7 +17818,7 @@
         "nodes": [
           {
             "name": "忒拉拉",
-            "img": "https://trovebbs.com/wiki-assets/hero/108001.webp",
+            "img": "assets/hero/108001.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -17838,7 +17838,7 @@
           },
           {
             "name": "寒悠悠",
-            "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+            "img": "assets/hero/101003.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -17859,7 +17859,7 @@
           {
             "tag": "五星治療·地圖難度 3「躍之星湧」穩血",
             "name": "米砂",
-            "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+            "img": "assets/hero/107002.webp",
             "rarity": 5,
             "elems": [
               "木",
@@ -17954,7 +17954,7 @@
             "nodes": [
               {
                 "name": "忒拉拉",
-                "img": "https://trovebbs.com/wiki-assets/hero/108001.webp",
+                "img": "assets/hero/108001.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -17975,7 +17975,7 @@
               },
               {
                 "name": "寒悠悠",
-                "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+                "img": "assets/hero/101003.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -17997,7 +17997,7 @@
               {
                 "tag": "五星治療·地圖難度 3「躍之星湧」穩血",
                 "name": "米砂",
-                "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+                "img": "assets/hero/107002.webp",
                 "rarity": 5,
                 "elems": [
                   "木",
@@ -18064,7 +18064,7 @@
             "nodes": [
               {
                 "name": "忒拉拉",
-                "img": "https://trovebbs.com/wiki-assets/hero/108001.webp",
+                "img": "assets/hero/108001.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -18085,7 +18085,7 @@
               },
               {
                 "name": "寒悠悠",
-                "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+                "img": "assets/hero/101003.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -18107,7 +18107,7 @@
               {
                 "tag": "五星治療·地圖難度 3「躍之星湧」穩血",
                 "name": "米砂",
-                "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+                "img": "assets/hero/107002.webp",
                 "rarity": 5,
                 "elems": [
                   "木",
@@ -18174,7 +18174,7 @@
             "nodes": [
               {
                 "name": "忒拉拉",
-                "img": "https://trovebbs.com/wiki-assets/hero/108001.webp",
+                "img": "assets/hero/108001.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -18195,7 +18195,7 @@
               },
               {
                 "name": "寒悠悠",
-                "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+                "img": "assets/hero/101003.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -18217,7 +18217,7 @@
               {
                 "tag": "五星治療·地圖難度 3「躍之星湧」穩血",
                 "name": "米砂",
-                "img": "https://trovebbs.com/wiki-assets/hero/107002.webp",
+                "img": "assets/hero/107002.webp",
                 "rarity": 5,
                 "elems": [
                   "木",
@@ -18290,7 +18290,7 @@
         "nodes": [
           {
             "name": "忒拉拉",
-            "img": "https://trovebbs.com/wiki-assets/hero/108001.webp",
+            "img": "assets/hero/108001.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -18310,7 +18310,7 @@
           },
           {
             "name": "寒悠悠",
-            "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+            "img": "assets/hero/101003.webp",
             "rarity": 4,
             "elems": [
               "火",
@@ -18331,7 +18331,7 @@
           {
             "tag": "四星平替·減傷",
             "name": "莉莉",
-            "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+            "img": "assets/hero/102001.webp",
             "rarity": 4,
             "elems": [
               "風"
@@ -18425,7 +18425,7 @@
             "nodes": [
               {
                 "name": "忒拉拉",
-                "img": "https://trovebbs.com/wiki-assets/hero/108001.webp",
+                "img": "assets/hero/108001.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -18446,7 +18446,7 @@
               },
               {
                 "name": "寒悠悠",
-                "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+                "img": "assets/hero/101003.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -18468,7 +18468,7 @@
               {
                 "tag": "四星平替·減傷",
                 "name": "莉莉",
-                "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+                "img": "assets/hero/102001.webp",
                 "rarity": 4,
                 "elems": [
                   "風"
@@ -18534,7 +18534,7 @@
             "nodes": [
               {
                 "name": "忒拉拉",
-                "img": "https://trovebbs.com/wiki-assets/hero/108001.webp",
+                "img": "assets/hero/108001.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -18555,7 +18555,7 @@
               },
               {
                 "name": "寒悠悠",
-                "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+                "img": "assets/hero/101003.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -18577,7 +18577,7 @@
               {
                 "tag": "四星平替·減傷",
                 "name": "莉莉",
-                "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+                "img": "assets/hero/102001.webp",
                 "rarity": 4,
                 "elems": [
                   "風"
@@ -18643,7 +18643,7 @@
             "nodes": [
               {
                 "name": "忒拉拉",
-                "img": "https://trovebbs.com/wiki-assets/hero/108001.webp",
+                "img": "assets/hero/108001.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -18664,7 +18664,7 @@
               },
               {
                 "name": "寒悠悠",
-                "img": "https://trovebbs.com/wiki-assets/hero/101003.webp",
+                "img": "assets/hero/101003.webp",
                 "rarity": 4,
                 "elems": [
                   "火",
@@ -18686,7 +18686,7 @@
               {
                 "tag": "四星平替·減傷",
                 "name": "莉莉",
-                "img": "https://trovebbs.com/wiki-assets/hero/102001.webp",
+                "img": "assets/hero/102001.webp",
                 "rarity": 4,
                 "elems": [
                   "風"
