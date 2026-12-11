@@ -117,7 +117,7 @@ html_template = """<!DOCTYPE html>
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
-  .wrap { max-width: 1280px; margin: 0 auto; }
+  .wrap { width: 96%; max-width: 1920px; margin: 0 auto; }
   h1 { margin: 0 0 6px; font-size: 26px; background: linear-gradient(90deg, #38bdf8, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
   .main-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
@@ -651,7 +651,7 @@ html_template = """<!DOCTYPE html>
   .tm-step-tbl { width: 100%; border-collapse: collapse; font-size: 14.2px; color: #f8fafc; }
   .tm-step-tbl th, .tm-step-tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(148,163,184,0.15); text-align: left; vertical-align: top; }
   .tm-step-tbl th { background: rgba(15,23,42,0.88); color: #e2e8f0; font-size: 13.5px; white-space: nowrap; }
-  .home-banner { width: 100%; max-width: 1280px; margin: 0 auto 18px; background: var(--card); border: 1px solid rgba(56,189,248,0.45); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; }
+  .home-banner { width: 100%; max-width: none; margin: 0 auto 18px; background: var(--card); border: 1px solid rgba(56,189,248,0.45); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; }
   .home-banner-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .home-banner-head h2 { margin: 0; font-size: 18px; color: #f8fafc; }
   .home-banner-img { width: 100%; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(71,85,105,0.8); display: block; cursor: zoom-in; }
