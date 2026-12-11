@@ -545,6 +545,10 @@
   .tm-step-tbl { width: 100%; border-collapse: collapse; font-size: 14.2px; color: #f8fafc; }
   .tm-step-tbl th, .tm-step-tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(148,163,184,0.15); text-align: left; vertical-align: top; }
   .tm-step-tbl th { background: rgba(15,23,42,0.88); color: #e2e8f0; font-size: 13.5px; white-space: nowrap; }
+  .home-banner { width: 100%; max-width: 1280px; margin: 0 auto 18px; background: var(--card); border: 1px solid rgba(56,189,248,0.45); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; }
+  .home-banner-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .home-banner-head h2 { margin: 0; font-size: 18px; color: #f8fafc; }
+  .home-banner-img { width: 100%; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(71,85,105,0.8); display: block; cursor: zoom-in; }
 </style>
 </head>
 <body>
@@ -2012,15 +2016,15 @@ function render() {
     hero.className = "home-banner";
     hero.innerHTML = `
       <div class="home-banner-head">
-        <h2>🏡 50 等家園畢業視覺化配置圖（高清無損 2400×2120）</h2>
-        <a class="btn" href="assets/home/home_placement_hd.png" target="_blank" rel="noopener">🔍 開啟 2400×2120 原圖放大</a>
+        <h2>🏡 50 等家園畢業視覺化配置圖</h2>
+        <a class="btn" href="assets/home/home_placement_hd.png" target="_blank" rel="noopener">🔍 開啟原圖放大</a>
       </div>
-      <a href="assets/home/home_placement_hd.png" target="_blank" rel="noopener">
-        <img class="home-banner-img" src="assets/home/home_placement_hd.png" alt="50等家園畢業視覺化配置圖（高清無損）" />
+      <a href="assets/home/home_placement_hd.png" target="_blank" rel="noopener" style="display:block;width:100%;">
+        <img class="home-banner-img" src="assets/home/home_placement_hd.png" alt="50等家園畢業視覺化配置圖" />
       </a>
     `;
     list.appendChild(hero);
-    document.getElementById("stats").textContent = "50 等家園畢業視覺化配置圖（總計 20 隻｜高清無損 2400×2120，點擊圖片可開原圖放大）";
+    document.getElementById("stats").textContent = "50 等家園畢業視覺化配置圖（總計 20 隻，點擊圖片可開原圖放大）";
     return;
     const HI = n => `assets/home/icon/tex_icon_hometalentitem_${n}.png`;
     const KI = id => `assets/home/kibo/tex_icon_pet_${id}.png`;
