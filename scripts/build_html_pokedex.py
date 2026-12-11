@@ -159,20 +159,124 @@ html_template = """<!DOCTYPE html>
   .b-home { background: linear-gradient(135deg, rgba(14,116,144,0.45), rgba(37,99,235,0.35)); border: 1.5px solid #38bdf8; color: #f0f9ff; font-size: 14.5px; padding: 5px 14px; box-shadow: 0 0 10px rgba(56,189,248,0.22); letter-spacing: 0.3px; }
   .b-home .cnt-num { font-size: 18px; color: #fde047; font-weight: 900; margin: 0 2px; }
   .b-normal { background: #334155; color: #cbd5e1; }
-  .home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; }
-  @media (max-width: 540px) { .home-grid { grid-template-columns: 1fr; } }
+  /* 家園放置表：一個工種一行（工種｜放置｜所需技能｜推薦奇波） */
+  .hp { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px 8px; }
+  .hp-title { margin: 0 0 10px; font-size: 22px; color: #f8fafc; }
+  .hp-rules { margin: 0 0 14px; padding-left: 20px; font-size: 15px; line-height: 1.8; color: #f1f5f9; }
+  .hp-rules b { color: #fde047; }
+  .hp { padding-bottom: 20px; }
+  .hp-list { display: flex; flex-direction: column; gap: 14px; }
+  .hp-card { display: flex; gap: 20px; align-items: center; border: 2px solid var(--jc); border-radius: 14px; padding: 14px 18px; background: linear-gradient(90deg, rgba(15,23,42,0.85), rgba(15,23,42,0.55)); box-shadow: inset 4px 0 0 var(--jc); }
+  .hp-kibos { display: flex; gap: 12px; flex-shrink: 0; width: 324px; }
+  .hp-kb { width: 100px; text-align: center; }
+  .hp-kb img, .hp-kb .ph { width: 96px; height: 96px; display: block; margin: 0 auto; border-radius: 12px; border: 2px solid var(--jc); background: #0f172a; }
+  .hp-kb .ph { display: flex; align-items: center; justify-content: center; font-size: 36px; color: var(--jc); border-style: dashed; }
+  .hp-kb b { display: block; margin-top: 6px; font-size: 15.5px; color: #f8fafc; }
+  .hp-kb span { display: block; font-size: 13px; color: #e2e8f0; }
+  .hp-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .hp-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .hp-head img { width: 36px; height: 36px; }
+  .hp-name { font-size: 21px; color: #f8fafc; }
+  .hp-cnt { background: var(--jc); color: #0f172a; font-weight: 900; font-size: 16px; border-radius: 8px; padding: 0 10px; line-height: 30px; }
+  .hp-cnt b { font-size: 21px; }
+  .hp-extra { font-size: 14px; color: #f1f5f9; }
+  .hp-off { font-size: 13.5px; font-weight: bold; color: #1c1917; background: #fb923c; border-radius: 999px; padding: 2px 10px; }
+  .hp-skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 1100px) { .hp-skills { grid-template-columns: 1fr; } }
+  .hp-sk { display: flex; gap: 12px; align-items: center; border: 2px solid var(--lc); border-radius: 10px; padding: 9px 12px; background: rgba(15,23,42,0.75); }
+  .hp-sk .sk-badge { width: 44px; height: 50px; }
+  .hp-sk .sk-badge img { width: 24px; height: 24px; position: relative; }
+  .hp-sk .sk-badge b { right: 7px; bottom: 8px; font-size: 10.5px; }
+  .hp-sk-body { min-width: 0; }
+  .hp-sk-body small { display: block; font-size: 12.5px; font-weight: bold; color: var(--lc); }
+  .hp-sk-name { font-size: 16.5px; font-weight: bold; color: #f8fafc; }
+  .hp-sk-desc { font-size: 14px; line-height: 1.55; color: #f1f5f9; }
+  .hp-sk-vals { font-size: 13px; color: #e2e8f0; margin-top: 2px; }
+  .hp-sk-vals i { font-style: normal; font-weight: bold; }
+  @media (max-width: 760px) {
+    .hp-card { flex-direction: column; align-items: stretch; padding: 12px; }
+    .hp-kibos { width: auto; flex-wrap: wrap; justify-content: center; order: 2; }
+  }
   .home-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
   .home-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(51,65,85,0.75); flex-wrap: wrap; }
   .home-icon { width: 38px; height: 38px; object-fit: contain; display: block; }
   .home-title { font-size: 19px; font-weight: bold; color: #f8fafc; letter-spacing: 0.5px; }
   .home-head .b-home { margin-left: auto; }
   .home-pick { font-size: 14px; line-height: 1.65; color: #e2e8f0; background: rgba(15,23,42,0.55); border-left: 3px solid #38bdf8; border-radius: 0 8px 8px 0; padding: 9px 13px; }
-  .home-sec-title { font-size: 12px; font-weight: bold; color: #94a3b8; letter-spacing: 0.6px; margin-bottom: 8px; }
+  .home-sec-title { font-size: 14.5px; font-weight: bold; color: #f1f5f9; letter-spacing: 0.4px; margin-bottom: 9px; }
   .home-skills { display: flex; flex-direction: column; gap: 10px; }
-  .skill-card { background: rgba(15,23,42,0.45); border: 1px solid rgba(51,65,85,0.85); border-radius: 10px; padding: 10px 12px; }
-  .skill-card .sk-label { font-size: 13px; font-weight: bold; color: #fde68a; margin-bottom: 7px; }
-  .skill-card img { width: 100%; max-width: 420px; height: auto; border-radius: 8px; display: block; }
+  .skill-card { background: rgba(15,23,42,0.52); border: 1px solid rgba(51,65,85,0.85); border-radius: 10px; padding: 10px 13px; display: flex; align-items: center; gap: 12px; }
+  .skill-card img { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; border-radius: 8px; background: rgba(30,41,59,0.8); padding: 4px; border: 1px solid rgba(148,163,184,0.25); }
+  .skill-card .sk-body { min-width: 0; flex: 1; }
+  .skill-card .sk-label { font-size: 15.5px; font-weight: bold; color: #fde68a; margin-bottom: 3px; }
+  .skill-card .sk-desc { font-size: 14.5px; line-height: 1.6; color: #f1f5f9; }
+  /* 家園技能等級色：Lv1 藍、Lv2 紫、Lv3 金（對照遊戲截圖） */
+  .skill-card.lv1 { --lc: #60a5fa; --lbg: rgba(30,58,138,0.40); }
+  .skill-card.lv2 { --lc: #c084fc; --lbg: rgba(88,28,135,0.40); }
+  .skill-card.lv3 { --lc: #facc15; --lbg: rgba(113,63,18,0.42); }
+  .skill-card[class*="lv"] { border: 1.5px solid var(--lc); background: linear-gradient(135deg, var(--lbg), rgba(15,23,42,0.6)); }
+  .skill-card .sk-label { color: var(--lc, #fde68a); }
+  .sk-badge { position: relative; width: 52px; height: 58px; flex-shrink: 0; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--lc); display: flex; align-items: center; justify-content: center; }
+  .sk-badge::before { content: ""; position: absolute; inset: 3px; clip-path: inherit; background: #1e293b; }
+  .skill-card .sk-badge img { position: relative; width: 30px; height: 30px; padding: 0; border: 0; background: none; border-radius: 0; }
+  .sk-badge b { position: absolute; right: 9px; bottom: 9px; font: 900 12px/1 "Times New Roman", serif; color: var(--lc); }
+  .sk-tag { display: inline-block; font-size: 12.5px; font-weight: bold; padding: 1px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; background: var(--lc); color: #0f172a; }
+  .sk-tag.alt { background: #e2e8f0; }
+  .sk-lvs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .sk-lvs span { font-size: 13.5px; font-weight: bold; padding: 1px 8px; border-radius: 6px; border: 1.5px solid; background: rgba(15,23,42,0.7); }
+  .sk-lvs span.on { color: #0f172a !important; }
+  .off-duty { background: rgba(124,45,18,0.45); border: 1.5px solid #fb923c; border-radius: 8px; padding: 7px 12px; font-size: 14.5px; color: #ffedd5; }
+  .off-duty b { color: #fdba74; }
+  .b-off { background: #ea580c; color: #fff; font-size: 13.5px; font-weight: bold; padding: 4px 10px; }
+  .hk-row { display: flex; align-items: center; gap: 14px; border: 1.5px solid #38bdf8; border-radius: 10px; padding: 8px 13px; background: rgba(12,74,110,0.28); cursor: pointer; transition: .15s; }
+  .hk-row:hover { background: rgba(12,74,110,0.5); }
+  .hk-row img { width: 64px; height: 64px; flex-shrink: 0; border-radius: 10px; }
+  .hk-main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+  .hk-name { font-size: 16px; font-weight: bold; color: #f8fafc; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hk-num { font-size: 13.5px; font-weight: normal; color: #e2e8f0; }
+  .hk-name .elems { display: inline-flex; gap: 4px; }
+  .hk-has { font-size: 14px; color: #f1f5f9; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .hk-has span { background: rgba(56,189,248,0.18); border: 1px solid #38bdf8; border-radius: 6px; padding: 0 7px; color: #e0f2fe; }
+  .hk-more { font-size: 14px; color: #7dd3fc; font-weight: bold; white-space: nowrap; }
+  .hk-empty { font-size: 14.5px; color: #fdba74; border: 1.5px dashed #fb923c; border-radius: 10px; padding: 10px 13px; }
+  .home-grid-title { font-size: 20px; font-weight: bold; color: #f8fafc; margin: 4px 0 12px; }
+  .home-rules { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; background: rgba(15,23,42,0.6); border: 1.5px solid #38bdf8; border-radius: 10px; padding: 10px 14px; font-size: 15px; font-weight: normal; color: #f1f5f9; line-height: 1.6; }
+  .home-rules b { color: #fde047; }
+  .home-grid-title small { display: block; font-size: 14.5px; font-weight: normal; color: #e2e8f0; margin-top: 4px; }
   .home-kibo-wrap { padding-top: 10px; border-top: 1px dashed rgba(51,65,85,0.85); }
+  .home-kibo-wrap .kibo .num { color: #e2e8f0; font-size: 12.5px; }
+  /* 家園畢業總覽（網頁原生文字，任何 DPI 都清晰） */
+  .hov { background: var(--card); border: 1px solid rgba(56,189,248,0.5); border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 18px; color: #f8fafc; font-size: 15px; line-height: 1.65; }
+  .hov h2 { margin: 0; font-size: 22px; color: #f8fafc; }
+  .hov h3 { margin: 0 0 10px; font-size: 18px; }
+  .hov-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .hov-sub { margin: 4px 0 0; font-size: 15px; color: #e2e8f0; }
+  .hov-dl { font-size: 14px; white-space: nowrap; text-decoration: none; }
+  .hov-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+  .hov-step { display: flex; align-items: center; gap: 10px; border: 1.5px solid; border-radius: 10px; padding: 9px 12px; background: rgba(15,23,42,0.55); }
+  .hov-step img { width: 36px; height: 36px; flex-shrink: 0; }
+  .hov-step b { display: block; font-size: 16px; }
+  .hov-step span { font-size: 14px; color: #f1f5f9; }
+  .hov-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; align-items: start; }
+  .hov-box { border: 1.5px solid; border-radius: 12px; padding: 14px 16px; background: rgba(15,23,42,0.45); }
+  .hov-note { margin: 0 0 12px; font-size: 14.5px; color: #f1f5f9; }
+  .hov-bars { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .hov-bar { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 10px; font-size: 15px; font-weight: bold; }
+  .hov-bar .track { position: relative; height: 28px; }
+  .hov-bar .fill { height: 100%; border-radius: 7px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 14.5px; font-weight: bold; color: #fff; white-space: nowrap; }
+  .hov-ranch-kibos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 12px; }
+  .hov-rk { text-align: center; border: 1.5px solid #f59e0b; border-radius: 10px; padding: 8px 4px; background: rgba(15,23,42,0.6); }
+  .hov-rk img { width: 72px; height: 72px; display: block; margin: 0 auto 4px; border-radius: 8px; }
+  .hov-rk b { display: block; font-size: 14.5px; }
+  .hov-rk span { font-size: 13px; color: #fde68a; }
+  .hov ul { margin: 0; padding-left: 20px; }
+  .hov li { margin: 3px 0; font-size: 14.5px; }
+  .hov li strong { color: #fde047; }
+  .hov-sub2 { font-size: 15.5px; font-weight: bold; margin: 0 0 6px; }
+  .hov-tiers { display: flex; flex-direction: column; gap: 7px; }
+  .hov-tier { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: center; border: 1.5px solid; border-radius: 9px; padding: 7px 10px; background: rgba(15,23,42,0.6); font-size: 14.5px; }
+  .hov-tier b { text-align: center; border-radius: 6px; padding: 3px 0; font-size: 14.5px; }
+  @media (max-width: 540px) { .hov { padding: 14px 12px; } .hov h2 { font-size: 19px; } .hov-ranch-kibos { grid-template-columns: repeat(2, 1fr); } }
   .elem-page { display: flex; flex-direction: column; gap: 18px; }
   .elem-top-grid { display: grid; grid-template-columns: minmax(320px, 1.15fr) minmax(280px, 0.85fr); gap: 16px; }
   @media (max-width: 820px) { .elem-top-grid { grid-template-columns: 1fr; } }
@@ -2010,60 +2114,165 @@ function render() {
   }
 
   if (section === "home") {
-    const grid = document.createElement("div");
-    grid.className = "home-grid";
-    let shown = 0;
-    HOME_GUIDE.forEach(h => {
-      const hay = (h.cat + " " + h.count + " " + h.pick + " " + h.skills.map(s => s.name + " " + s.desc).join(" ") + " " + h.kibos.join(" ")).toLowerCase();
-      if (q && !hay.includes(q)) return;
-      shown++;
-      const card = document.createElement("div");
-      card.className = "home-card";
-      const skillsHtml = h.skills.map(s => `
-        <div class="skill-card">
-          <div class="sk-label">✨ ${s.name}</div>
-          <img src="${s.img}" alt="${s.name}" />
-        </div>
-      `).join("");
-
-      let kibosHtml = "";
-      if (h.kibos && h.kibos.length > 0) {
-        const kCards = h.kibos.map(name => {
-          const k = KIBO_BY_NAME[name];
-          if (!k) return "";
-          const key = k.num + "_" + k.name;
-          return `
-            <div class="kibo" data-kibo-name="${k.name}">
-              <img src="${k.img}" alt="${k.name}" loading="lazy" referrerpolicy="no-referrer" />
-              <div class="num">${k.num} · ${k.stage}</div>
-              <div class="name">${k.name}</div>
-              <div class="elems">${k.elem.map(renderElem).join("")}</div>
-            </div>
-          `;
-        }).join("");
-        kibosHtml = `<div class="home-kibo-wrap"><div class="home-sec-title">⭐ 推薦奇波</div><div class="chain-flow">${kCards}</div></div>`;
-      }
-
-      card.innerHTML = `
-        <div class="home-head">
-          <img class="home-icon" src="${h.icon}" alt="${h.cat}" />
-          <span class="home-title">${h.cat}</span>
-          <span class="badge b-home">${h.count.replace(/(\d+)/g, '<span class="cnt-num">$1</span>')}</span>
-        </div>
-        <div class="home-pick">${h.pick}</div>
+    const hero = document.createElement("section");
+    hero.className = "home-banner";
+    hero.innerHTML = `
+      <div class="home-banner-head">
+        <h2>🏡 50 等家園畢業視覺化配置圖（高清無損 2400×2120）</h2>
+        <a class="btn" href="assets/home/home_placement_hd.png" target="_blank" rel="noopener">🔍 開啟 2400×2120 原圖放大</a>
+      </div>
+      <a href="assets/home/home_placement_hd.png" target="_blank" rel="noopener">
+        <img class="home-banner-img" src="assets/home/home_placement_hd.png" alt="50等家園畢業視覺化配置圖（高清無損）" />
+      </a>
+    `;
+    list.appendChild(hero);
+    document.getElementById("stats").textContent = "50 等家園畢業視覺化配置圖（總計 20 隻｜高清無損 2400×2120，點擊圖片可開原圖放大）";
+    return;
+    const HI = n => `assets/home/icon/tex_icon_hometalentitem_${n}.png`;
+    const KI = id => `assets/home/kibo/tex_icon_pet_${id}.png`;
+    const steps = [
+      ["#4ade80", "type_plant", "① 種田＋牧場", "金麥／新月薯／紅茄｜牧場只放成年體"],
+      ["#facc15", "pengrenguo", "② 加工料理", "小份波波餅餵全場｜燉菜／千層／音樂盒"],
+      ["#f87171", "gongzuotai", "③ 等漲價出售", "依漲幅排序｜專挑 +35% 出貨"],
+      ["#c084fc", "hatch", "④ 商店每週必換", "S：水滴／幻彩／圖譜｜A：好感禮／星語果"],
+    ];
+    const ranch = [["500209", "森境鹿", "靈獸之角／軟絨"], ["500134", "加杜", "靈角／軟絨／醇奶"], ["500039", "炎灼角羊", "高價角絨素材"], ["500056", "風翼獅鷲", "產蛋＋高價素材"]];
+    const tiers = [
+      ["#ef4444", "#fff", "S 必買", "原初水滴、幻彩星結卡（必出特殊）、織造圖譜、追憶絲緒"],
+      ["#f97316", "#fff", "A 換滿", "角色好感禮物（好感 6 送專屬奇波）、星語果、潛能訓練補給"],
+      ["#3b82f6", "#fff", "B 依需", "角色／武器養成材料（50 等全買約 500 萬，55 等再 +200 萬）"],
+      ["#e2e8f0", "#0f172a", "C 餘裕", "奇波蛋（性價比低，有餘裕再買）；珍貴記憶可做滿抽"],
+      ["#facc15", "#1c1917", "避坑", "家園圖騰每種買 1 個擺著就好！升到 10 級才 +2% 屬傷，極耗幣"],
+    ];
+    const banner = document.createElement("section");
+    banner.className = "hov";
+    banner.innerHTML = `
+      <div class="hov-head">
         <div>
-          <div class="home-sec-title">🎯 所需技能</div>
-          <div class="home-skills">${skillsHtml}</div>
+          <h2>🏡 牧場・種田・商店（50 等家園畢業）</h2>
+          <p class="hov-sub">牧場防雷鐵則＋種田料理＋每週 1,000 萬家園幣生產線</p>
         </div>
-        ${kibosHtml}
-      `;
-      card.querySelectorAll(".kibo[data-kibo-name]").forEach(el => {
-        el.onclick = () => { const k = KIBO_BY_NAME[el.dataset.kiboName]; if (k) openKiboModal(k); };
-      });
-      grid.appendChild(card);
-    });
-    list.appendChild(grid);
-    document.getElementById("stats").textContent = `家園放置推薦：共 ${shown} / ${HOME_GUIDE.length} 種工作類別（總計建議放置 20 隻）`;
+        <a class="btn hov-dl" href="assets/home/home_placement_hd.png" target="_blank" rel="noopener">🖼 整張放置圖（PNG 2400×1620）</a>
+      </div>
+      <div class="hov-flow">
+        ${steps.map(([c, ic, t, d]) => `<div class="hov-step" style="border-color:${c}"><img src="${HI(ic)}" alt="" /><div><b style="color:${c}">${t}</b><span>${d}</span></div></div>`).join("")}
+      </div>
+      <div class="hov-cols">
+        <div class="hov-box" style="border-color:#f97316">
+          <h3 style="color:#fdba74">二、牧場鐵則：別放幼年體！</h3>
+          <p class="hov-sub2">每日單隻產量（放錯直接少掉 1/3）</p>
+          <div class="hov-bars">
+            <div class="hov-bar"><span style="color:#fca5a5">幼年體</span><div class="track"><div class="fill" style="width:66.7%;background:#b91c1c">80 個／天（−33%）</div></div></div>
+            <div class="hov-bar"><span style="color:#86efac">成年體</span><div class="track"><div class="fill" style="width:100%;background:#15803d">120 個／天（推薦）</div></div></div>
+          </div>
+          <p class="hov-note">同產出奇波可互換，一律優先放「成長階段最高」的個體。</p>
+          <p class="hov-sub2" style="color:#fde68a">空位首推賺錢主力（強化素材各放 3 隻，剩下的空位放這 4 隻）</p>
+          <div class="hov-ranch-kibos">
+            ${ranch.map(([id, nm, d]) => `<div class="hov-rk"><img src="${KI(id)}" alt="${nm}" /><b>${nm}</b><span>${d}</span></div>`).join("")}
+          </div>
+          <p class="hov-sub2" style="color:#86efac">必記操作與防雷技巧</p>
+          <ul>
+            <li>每日看板優先挑<strong>弗利斯城邦</strong>，早點解鎖靈角擺飾、軟絨圍巾</li>
+            <li>建築減法：製革鋪、紡織鋪各留 1 座最高階；煉金台直接拆掉</li>
+            <li>清單排序：礦場／林果園／祭壇收起再重放，手動加工台就會排到最上面</li>
+            <li>領蛋跳動畫：人在家園外，從大地圖點「家園中樞」領取</li>
+            <li>防罷工：<strong>千萬不要在家園裡下線</strong>，下線前先傳回大地圖</li>
+            <li>刷異色：等磨粉時騎坐騎傳送全圖（100 m 偵測，切角色可刷新）</li>
+          </ul>
+        </div>
+        <div class="hov-box" style="border-color:#facc15">
+          <h3 style="color:#fde047">三、種田優先級＋料理「一吃三賣」</h3>
+          <p class="hov-sub2">每日買滿全種（5 主力＋高麗菜）</p>
+          <ul>
+            <li><strong>T0</strong> 金麥（買滿 250）：1 星做波波餅養全場</li>
+            <li><strong>T1</strong> 新月薯（馬鈴薯）＋派派種子</li>
+            <li><strong>T2</strong> 紅茄（100）＋狼椒（100）</li>
+            <li><strong>T3</strong> 玉米（150）＋高麗菜（每日約 30 顆）</li>
+            <li>雲綿、月麻不必種；栗栗花小鋪的果樹種子要買</li>
+            <li>白天丟 1 星進小屋，睡前丟高星過夜；每週找呱呱買便宜白糖和鹽</li>
+          </ul>
+          <p class="hov-sub2" style="margin-top:12px">料理＆加工品（勾選優先高品質，等 +35% 再賣）</p>
+          <ul>
+            <li>餵食唯一：<strong>小份波波餅</strong>（只用金麥）</li>
+            <li>賣錢 ①：<strong>暖洋洋燉菜</strong>（性價比最高）</li>
+            <li>賣錢 ②：<strong>金麥腿扒千層</strong>（與燉菜合佔 6 成收入）</li>
+            <li>賣錢 ③：<strong>珍珠薯泥</strong>（消耗醇厚的奶）</li>
+            <li>餘料消化：跑得快、新月燉肉、金麥麵包</li>
+            <li>加工首選：【金】旋轉小馬音樂盒</li>
+            <li>避坑：璐璐卡愛心藥膳（飽食度反而變低）</li>
+          </ul>
+        </div>
+      </div>
+        <div class="hov-box" style="border-color:#a855f7">
+          <h3 style="color:#d8b4fe">四、每週家園商店兌換優先級（上限 1,000 萬）</h3>
+          <div class="hov-tiers">
+            ${tiers.map(([c, fg, t, d]) => `<div class="hov-tier" style="border-color:${c}"><b style="background:${c};color:${fg}">${t}</b><span>${d}</span></div>`).join("")}
+          </div>
+        </div>
+    `;
+    const LV_COLOR = { 1: "#60a5fa", 2: "#c084fc", 3: "#facc15" };
+    const LV_NAME = { 1: "藍", 2: "紫", 3: "金" };
+    const ROMAN = { 1: "I", 2: "II", 3: "III" };
+    const sec = document.createElement("section");
+    sec.className = "hp";
+    const JOB_COLOR = { "燃火": "#fb7185", "伐木": "#a3e635", "耕種": "#4ade80", "採礦": "#facc15", "鍛造": "#fb923c", "手工": "#c084fc", "元素": "#2dd4bf", "澆水": "#38bdf8", "照料": "#f472b6" };
+    let shown = 0;
+    const rows = HOME_GUIDE.map(h => {
+      const hay = (h.cat + " " + h.count + " " + h.pick + " " + h.skills.map(s => s.name + " " + s.desc).join(" ") + " " + h.kibos.join(" ")).toLowerCase();
+      if (q && !hay.includes(q)) return "";
+      shown++;
+      const jc = JOB_COLOR[h.cat] || "#38bdf8";
+      const n = (h.count.match(/\d+/) || [""])[0];
+      const extra = (h.count.match(/（(.*)）/) || ["", ""])[1];
+      const skills = h.skills.map(s => {
+        const lv = s.lv || 3;
+        const alt = s.name.includes("備選");
+        const name = s.name.replace(/（(優先|備選)）/, "");
+        const vals = (s.lvVals || []).map((v, i) => `<i style="color:${LV_COLOR[i + 1]}">${v}</i>`).join(" / ");
+        return `
+          <div class="hp-sk" style="--lc:${LV_COLOR[lv]}">
+            <div class="sk-badge"><img src="assets/home/icon/tex_icon_hometalentitem_hire_type_${s.tp || 1}_big.png" alt="" /><b>${ROMAN[lv]}</b></div>
+            <div class="hp-sk-body">
+              <small>${LV_NAME[lv]}色技能 Lv${lv}${alt ? "・備選" : ""}</small>
+              <div class="hp-sk-name">${name}</div>
+              <div class="hp-sk-desc">${s.desc || ""}</div>
+              ${vals ? `<div class="hp-sk-vals">Lv1～3：${vals}</div>` : ""}
+            </div>
+          </div>`;
+      }).join("");
+      const kibos = (h.kiboInfo || []).map(ki => {
+        const k = KIBO_BY_NAME[ki.name];
+        if (!k) return "";
+        return `<div class="hp-kb"><img src="assets/home/kibo/tex_icon_pet_${ki.id}.png" alt="${k.name}" loading="lazy" /><b>${k.name}</b><span>${k.stage}</span></div>`;
+      }).join("") || '<div class="hp-kb hp-todo"><div class="ph">？</div><b>推薦待補</b></div>';
+      return `
+        <div class="hp-card" style="--jc:${jc}">
+          <div class="hp-kibos">${kibos}</div>
+          <div class="hp-main">
+            <div class="hp-head">
+              <img src="${h.icon}" alt="" />
+              <b class="hp-name">${h.cat}</b>
+              <span class="hp-cnt">×<b>${n}</b></span>
+              ${extra ? `<span class="hp-extra">${extra}</span>` : ""}
+              ${h.offDuty ? '<span class="hp-off">平時不上場</span>' : ""}
+            </div>
+            <div class="hp-skills">${skills}</div>
+          </div>
+        </div>`;
+    }).join("");
+    sec.innerHTML = `
+      <h2 class="hp-title">🐾 一、家園放置（共 20 隻）</h2>
+      <ul class="hp-rules">
+        <li>全部設定<b>「精確派駐」</b>。</li>
+        <li>工種評分 <b>≥ 50</b> 就能上場，<b>評分越高越好</b>；工作評分不受等級、進化影響。</li>
+        <li>技能顏色＝技能等級：<b style="color:#60a5fa">藍 Lv1</b>、<b style="color:#c084fc">紫 Lv2</b>、<b style="color:#facc15">金 Lv3</b>。同一技能優先放金色的個體。</li>
+        <li>標<b style="color:#fb923c">平時不上場</b>的工種：加工時先不派駐，做完、領取前再派駐（省飽食度）。</li>
+      </ul>
+      <div class="hp-list">${rows}</div>`;
+    list.appendChild(sec);
+    banner.style.marginTop = "22px";
+    list.appendChild(banner);
+    document.getElementById("stats").textContent = `家園放置推薦：共 ${shown} / ${HOME_GUIDE.length} 種工作類別（總計建議放置 20 隻，其中燃火／手工／鍛造 4 隻平時不上場）`;
     return;
   }
 
