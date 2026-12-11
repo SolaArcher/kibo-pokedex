@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新芽山谷 地圖圖鑑</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root { --bg:#141a22; --panel:#1c2430; --line:#2c3746; --text:#e6edf5; --dim:#8b9aae; --acc:#7fc8ff; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--text); font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif; }
+  #app { display:flex; height:100%; }
+  #side { width:300px; min-width:300px; background:var(--panel); border-right:1px solid var(--line); display:flex; flex-direction:column; }
+  #side header { padding:14px 14px 8px; }
+  #side h1 { font-size:18px; margin:0 0 2px; }
+  #side .sub { color:var(--dim); font-size:12px; }
+  #searchbox { padding:0 14px 10px; position:relative; }
+  #q { width:100%; padding:8px 30px 8px 10px; border-radius:6px; border:1px solid var(--line); background:#0f141b; color:var(--text); font-size:14px; }
+  #clear { position:absolute; right:20px; top:6px; background:none; border:0; color:var(--dim); font-size:18px; cursor:pointer; display:none; }
+  #sugg { position:absolute; left:14px; right:14px; top:40px; background:#0f141b; border:1px solid var(--line); border-radius:6px; max-height:300px; overflow:auto; z-index:1000; display:none; }
+  #sugg div { padding:6px 10px; cursor:pointer; font-size:13px; display:flex; justify-content:space-between; }
+  #sugg div:hover, #sugg div.on { background:#22303f; }
+  #sugg small { color:var(--dim); }
+  #status { margin:0 14px 8px; padding:6px 10px; background:#22303f; border-radius:6px; font-size:13px; display:none; }
+  #layers { flex:1; overflow:auto; padding:0 8px 12px; }
+  .grp { margin:6px 0; }
+  .grp-h { display:flex; justify-content:space-between; align-items:center; padding:6px; font-weight:bold; font-size:13px; color:var(--acc); }
+  .grp-h button { background:none; border:1px solid var(--line); color:var(--dim); border-radius:4px; font-size:11px; padding:1px 6px; cursor:pointer; margin-left:4px; }
+  label.row { display:flex; align-items:center; gap:8px; padding:4px 6px; border-radius:4px; cursor:pointer; font-size:13px; }
+  label.row:hover { background:#232d3a; }
+  label.row img, label.row .dot { width:20px; height:20px; object-fit:contain; flex:none; }
+  label.row .dot { border-radius:50%; width:12px; height:12px; margin:4px; border:1px solid #0008; }
+  label.row .n { margin-left:auto; color:var(--dim); font-size:12px; }
+  #opts { border-top:1px solid var(--line); padding:8px 14px; font-size:12px; color:var(--dim); }
+  #opts label { display:flex; gap:6px; align-items:center; margin:3px 0; cursor:pointer; }
+  #map { flex:1; background:#0b0f14; }
+  .leaflet-container { background:#0b0f14; font-family:inherit; }
+  .mk { background:none; border:0; }
+  .mk img { display:block; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.68)); transition:transform .12s; }
+  .rlabel { width:max-content; color:#ffffff; font-family:'Noto Serif TC','PMingLiU','MingLiU','Songti TC',serif; font-weight:700; white-space:nowrap; pointer-events:none; transform:translate(-50%,-50%);
+    text-shadow:0 0 2px #1b2a2a,0 0 3px #1b2a2a,1px 1px 2px #102020,-1px -1px 2px #102020,0 0 8px rgba(0,0,0,.55); }
+  .rlabel.big { font-size:34px; font-weight:800; letter-spacing:4px; color:#fff4d2; }
+  .rlabel.small { font-size:26px; letter-spacing:1px; color:#f8fafc; }
+  .hide-small .rlabel.small { display:none; }
+  .leaflet-popup-content-wrapper { background:var(--panel); color:var(--text); border-radius:8px; }
+  .leaflet-popup-tip { background:var(--panel); }
+  .pop b { font-size:14px; }
+  .pop .meta { color:var(--dim); font-size:12px; margin:4px 0; }
+  .pop button { margin-top:4px; background:#22303f; color:var(--text); border:1px solid var(--line); border-radius:4px; padding:3px 8px; cursor:pointer; }
+  .mk { background:none; border:0; }
+  .mk img { display:block; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.68)); transition:transform .12s; }
+  .mk:hover img { transform:scale(1.08); }
+  .mk.glyph img { filter:drop-shadow(0 0 3px rgba(0,0,0,0.95)) drop-shadow(0 1px 2px rgba(0,0,0,0.9)); }
+  .mk .lbl { position:absolute; transform:translateX(-50%); white-space:nowrap; font-size:13.5px; font-weight:800; padding:1px 7px; border-radius:999px; background:rgba(12,16,22,0.72); text-shadow:0 1px 2px #000; pointer-events:none; }
+  .mk .lbl.boss { color:#ff9688; border:1px solid rgba(255,120,100,0.5); }
+  .mk .lbl.elite { color:#ffe59e; border:1px solid rgba(255,210,110,0.48); }
+  .mk-kibo { width:100%; height:100%; border-radius:50%; background:radial-gradient(circle at 50% 45%, #334155, #1e293b); border:2px solid #facc15; box-shadow:0 2px 6px rgba(0,0,0,0.8); overflow:hidden; display:flex; align-items:center; justify-content:center; transition:transform .12s; }
+  .mk-kibo img { width:96%; height:96%; object-fit:contain; filter:none !important; }
+  .mk:hover .mk-kibo { transform:scale(1.18); border-color:#7dd3fc; }
+  .mk-g { width:100%; height:100%; border-radius:50%; background:rgba(15,23,42,0.88); border:1.8px solid var(--gc, #ffd36b); box-shadow:0 1px 4px rgba(0,0,0,0.78); display:flex; align-items:center; justify-content:center; font-size:12.5px; line-height:1; transition:transform .12s; }
+  .mk:hover .mk-g { transform:scale(1.22); }
+  .row-g { width:20px; height:20px; border-radius:50%; background:rgba(15,23,42,0.9); border:1.5px solid var(--gc, #ffd36b); display:inline-flex; align-items:center; justify-content:center; font-size:11.5px; flex:none; }
+  .done-icon img { filter:grayscale(1) brightness(.6); opacity:.55; }
+  #coord { position:absolute; right:10px; bottom:22px; z-index:500; background:#000a; padding:3px 8px; border-radius:4px; font-size:12px; color:#cfd8e3; }
+  .note { color:var(--dim); font-size:11px; line-height:1.5; padding:6px 14px 10px; }
+  .mk.framed .pt { position:absolute; border-radius:50%; overflow:hidden; background:#1c161e; }
+  .mk.framed .pt img { width:100%; height:100%; display:block; }
+  .mk.framed .fr { position:absolute; left:0; top:0; }
+  .mk .lbl { position:absolute; transform:translateX(-50%); white-space:nowrap; font-size:17px; font-weight:bold; letter-spacing:.5px; pointer-events:none; background:none !important; padding:0 !important; border:0 !important;
+    text-shadow:0 0 2px #000,0 0 3px #000,1px 1px 2px #000,-1px -1px 2px #000; }
+  .mk .lbl.boss { color:#ff6f61; }
+  .mk .lbl.elite { color:#ffe39a; }
+  .mk.bubble .bb, .mk.bubble .bi { position:absolute; left:0; top:0; }
+  .mk.bubble .bb { filter:drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+  .mk.gi img { border-radius:50%; background:radial-gradient(circle,#2a3a3a 55%,#16201f 100%); box-shadow:0 0 0 1.5px #e9dcae,0 1px 3px rgba(0,0,0,.7); padding:2px; box-sizing:border-box; }
+  .mk[class*=" t-"]::after { content:''; position:absolute; left:-1px; bottom:-1px; width:11px; height:11px; border-radius:50%; border:1.5px solid #fff; box-shadow:0 1px 2px #000; }
+  .mk.t-wood::after { background:#b9773a; } .mk.t-iron::after { background:#aab6c2; }
+  .mk.t-gold::after { background:#f2c94c; } .mk.t-lock::after { background:#9b6cff; }
+  .mk .cnt { position:absolute; right:-8px; bottom:-6px; font:bold 11px/1 sans-serif; color:#fff; background:#c0392b; border-radius:8px; padding:2px 4px; box-shadow:0 0 0 1px #fff8; pointer-events:none; }
+  .pop table.odds { border-collapse:collapse; font-size:11px; margin-top:4px; }
+  .pop table.odds th, .pop table.odds td { border:1px solid #3a4656; padding:2px 4px; text-align:center; white-space:nowrap; }
+  .pop table.odds th { color:#9fb3c8; font-weight:normal; }
+  .back { display:inline-block; margin-bottom:6px; font-size:13px; color:#7dd3fc; text-decoration:none; }
+  .back:hover { color:#fff; }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <header>
+      <a class="back" href="../">← 回攻略站</a>
+      <h1>新芽山谷 地圖圖鑑</h1>
+      <div class="sub">藍色星原：旅謠｜資料來源：遊戲設定表</div>
+    </header>
+    <div id="searchbox">
+      <input id="q" placeholder="搜尋奇波、採集物、地點…" autocomplete="off">
+      <button id="clear" title="清除搜尋">×</button>
+      <div id="sugg"></div>
+    </div>
+    <div id="status"></div>
+    <div id="layers"></div>
+    <div id="opts">
+      <label><input type="checkbox" id="hideDone"> 隱藏已標記完成的點</label>
+      <label><input type="checkbox" id="showSmall" checked> 顯示小地名</label>
+      <label><button id="resetDone" style="background:none;border:1px solid var(--line);color:var(--dim);border-radius:4px;cursor:pointer">清除所有完成標記</button></label>
+    </div>
+    <div class="note">寶箱、烏咪等點擊後可「標記完成」，紀錄存在本機瀏覽器。<br>「未知氣息」是隨機出現的，設定表裡沒有固定位置，所以不標。</div>
+  </aside>
+  <div id="map"><div id="coord"></div></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js?v=11"></script>
+<script>
+const A = window.ATLAS, N = A.size, K = N / 2100;
+const map = L.map('map', { crs: L.CRS.Simple, minZoom: 1, maxZoom: 5, zoomSnap: 1, wheelPxPerZoomLevel: 90, attributionControl: false, preferCanvas: true });
+const P = (x, y) => map.unproject([x, y], 5);
+const bounds = L.latLngBounds(P(0, N), P(N, 0));
+// ---- 高 DPI：螢幕像素比 > 1 時改抓下一層切片（128 CSS px 顯示 256 實體像素），z5 已是遊戲原始解析度上限
+const DPR = () => +(new URLSearchParams(location.search).get('dpr')) || window.devicePixelRatio || 1;
+let baseLayer = null;
+function makeBase() {
+  if (baseLayer) baseLayer.remove();
+  const hi = DPR() > 1.05;
+  baseLayer = L.tileLayer('tiles/{z}/{x}/{y}.webp?v=2', hi
+    ? { tileSize: 128, zoomOffset: 1, maxNativeZoom: 4, maxZoom: 5, bounds, noWrap: true }
+    : { tileSize: 256, maxNativeZoom: 5, maxZoom: 5, bounds, noWrap: true }).addTo(map);
+  baseLayer.bringToBack();
+}
+makeBase();
+// 視窗拖到不同縮放比例的螢幕時重新選切片與圖示
+(function watchDpr() {
+  const mq = matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+  mq.addEventListener('change', () => { makeBase(); markers.forEach(m => m.setIcon && !m._isKiboImg && !m._isGIcon && refreshMarker(m)); watchDpr(); }, { once: true });
+})();
+map.setMaxBounds(bounds.pad(0.2));
+map.fitBounds(bounds);
+
+const toWorld = (x, y) => [((x - 4096) / K + 11).toFixed(1), (-(y - 4096) / K - 44).toFixed(1)];
+map.on('mousemove', e => { const p = map.project(e.latlng, 5); const w = toWorld(p.x, p.y); document.getElementById('coord').textContent = `X ${w[0]}　Z ${w[1]}`; });
+
+// ---- 完成標記
+const DKEY = 'atlas100_done';
+let done = new Set(JSON.parse(localStorage.getItem(DKEY) || '[]'));
+const saveDone = () => localStorage.setItem(DKEY, JSON.stringify([...done]));
+const pid = p => p[0] + '@' + Math.round(p[2]) + ',' + Math.round(p[3]);
+
+// ---- 顏色與圖示：採集物每類一色一圖、奇波使用官方頭像
+const GCOL = { g80:'#b9a58c', g81:'#7dd3fc', g82:'#fb923c', g83:'#4ade80', g84:'#eab308', g85:'#d97706', g86:'#f472b6', g87:'#d8e6a0' };
+const GICON = { g80:'🪨', g81:'💎', g82:'🍄', g83:'🌿', g84:'🥬', g85:'🪵', g86:'🌸', g87:'🌾', kibo:'🐾' };
+const KIC = {}; A.kibo.forEach(k => { if (k.icon) KIC[k.n] = k.icon; });   // 遊戲原檔奇波頭像（336px 無損）
+const hue = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return `hsl(${h},75%,62%)`; };
+const catById = {}; A.cats.forEach(c => { catById[c.id] = c; if (!c.icon) c.color = GCOL[c.id] || '#ffd36b'; });
+catById.kibo.color = '#ffd36b';
+
+// ---- 建立圖層
+const layers = {}, markers = [];
+A.cats.forEach(c => layers[c.id] = L.layerGroup());
+// 尺寸照實機地圖截圖比例（在 zoom 4 時的螢幕像素）
+// 尺寸依 1920×1080 原生實機截圖量測：首領框可見寬 108px、強敵框 78px、寶箱 46、投餵點 55、白色小圖示 20
+// 首領／強敵的 W 是整張框圖寬（框圖四周有透明邊，可見寬 = W×134/168、W×99/168）
+const SIZE = { boss:[136,126], elite:[132,123], tp:[60,60], tp2:[56,56], mine:[56,56], quarry:[56,56], wood:[56,56], facility:[56,56], shop:[48,48], chest:[54,54], wildegg:[40,40], g80:[30,30], g81:[30,30], g82:[30,30], g83:[30,30], g84:[30,30], g85:[30,30], g86:[30,30], g87:[30,30], umi:[26,26], puzzle:[26,26], challenge:[26,26], oculus:[30,30], view:[22,22] };
+const GLYPH = new Set(['umi','puzzle','challenge','oculus','view']);   // 白色小圖示，加陰影
+const MAJOR = new Set(['boss','elite','tp','tp2']);                     // 地圖縮到最小也顯示
+const zf = () => Math.min(1.1, Math.max(0.6, Math.pow(2, (map.getZoom() - 4) * 0.25)));   // 遊戲內圖示是固定螢幕大小，只做輕微縮放
+function mkIcon(p, isDone) {
+  const c = catById[p[0]], src = (typeof p[5] === 'string' && p[5]) || c.icon;
+  const [w0, h0] = SIZE[p[0]] || [26, 26], f = zf(), w = Math.round(w0 * f), h = Math.round(h0 * f);
+  const cls = 'mk' + (isDone ? ' done-icon' : '') + (GLYPH.has(p[0]) ? ' glyph' : '');
+  if (p[0] === 'boss' || p[0] === 'elite') {
+    // 頭像原檔（336px）與框原檔（168px）由瀏覽器直接疊，不做任何預先縮放
+    // 框的中空中心在 (78,82)/(168,156)；實機頭像剛好填滿中空（直徑約框圖寬的 0.385），邊緣被框壓住
+    const [pt, fr] = src.split('|'), cx = Math.round(w * 78 / 168), cy = Math.round(h * 82 / 156), D = Math.round(w * 0.385) & ~1;
+    const lblTop = Math.round(h * (p[0] === 'boss' ? 126 : 126) / 156) - 2;
+    return L.divIcon({ className: cls + ' framed', iconSize: [w, h], iconAnchor: [cx, cy],
+      html: `<div class="pt" style="left:${cx - D / 2}px;top:${cy - D / 2}px;width:${D}px;height:${D}px"><img src="${pt}"></div>` +
+            `<img class="fr" src="${fr}" style="width:${w}px;height:${h}px">` +
+            `<span class="lbl ${p[0]}" style="top:${lblTop}px;left:${cx}px">${p[1]}</span>` });
+  }
+  const cnt = (p[6] || 1) > 1 ? `<b class="cnt">×${p[6]}</b>` : '';
+  if (src.startsWith('bubble:')) {
+    // 野外建築：白色泡泡底（bg01）＋小建築圖（collection0X），錨點在泡泡尖端
+    return L.divIcon({ className: cls + ' bubble', iconSize: [w, h], iconAnchor: [Math.round(w / 2), Math.round(h * 0.94)],
+      html: `<img class="bb" src="icons/tex_icon_mapnode_bg01.png" style="width:${w}px;height:${h}px"><img class="bi" src="${src.slice(7)}" style="width:${w}px;height:${h}px">${cnt}` });
+  }
+  const tier = p[0] === 'chest' ? (p[1].includes('金') ? ' t-gold' : p[1].includes('鐵') ? ' t-iron' : p[1].includes('木') ? ' t-wood' : ' t-lock') : '';
+  const gi = p[0][0] === 'g' && /^g\d/.test(p[0]) ? ' gi' : '';
+  return L.divIcon({ className: cls + tier + gi, iconSize: [w, h], iconAnchor: [Math.round(w / 2), Math.round(h / 2)],
+    html: `<img src="${src}" style="width:${w}px;height:${h}px">${cnt}` });
+}
+function popupHtml(p) {
+  const c = catById[p[0]], w = toWorld(p[2], p[3]), id = pid(p);
+  const lv = (p[0] === 'boss' || p[0] === 'elite') ? '<br>等級隨世界等級變動' : '';
+  const n = (p[6] || 1) > 1 ? `<br>這裡有 ${p[6]} 個` : '';
+  let egg = '';
+  if (p[0] === 'wildegg' && p[1].includes('隨機') && A.eggOdds && A.eggOdds.length) {
+    const ks = Object.keys(A.eggOdds[0].odds);
+    egg = `<div class="meta">每次刷新依地圖難度抽一顆：</div><table class="odds"><tr><th>地圖難度</th>${ks.map(k => `<th>${({'普通的恩贊奇波蛋':'普通恩贊','奇特的恩贊奇波蛋':'奇特恩贊','普通奇波蛋（屬性）':'普通屬性蛋','閃耀的奇波蛋（屬性）':'閃耀屬性蛋'})[k] || k}</th>`).join('')}</tr>` +
+      A.eggOdds.map(o => `<tr><td>${o.lv}「${o.name}」</td>${ks.map(k => `<td>${o.odds[k] ?? 0}%</td>`).join('')}</tr>`).join('') + '</table>';
+  }
+  return `<div class="pop"><b>${p[1] || c.name}</b><div class="meta">${c.name}${lv}${n}<br>座標 X ${w[0]}　Z ${w[1]}　高度 ${p[4]}</div>${egg}` +
+    `<button onclick="toggleDone('${id}')">${done.has(id) ? '取消完成' : '標記完成'}</button></div>`;
+}
+A.pts.forEach(p => {
+  const c = catById[p[0]], ll = P(p[2], p[3]);
+  const ic = (typeof p[5] === 'string' && p[5]) || c.icon;
+  let m;
+  if (ic) {
+    m = L.marker(ll, { icon: mkIcon(p, done.has(pid(p))), riseOnHover: true, zIndexOffset: MAJOR.has(p[0]) ? 1000 : 0 });
+  } else if (p[0] === 'kibo' && KIC[p[1]]) {
+    const kSz = 42;
+    m = L.marker(ll, {
+      icon: L.divIcon({
+        className: 'mk' + (done.has(pid(p)) ? ' done-icon' : ''),
+        iconSize: [kSz, kSz], iconAnchor: [Math.round(kSz / 2), Math.round(kSz / 2)],
+        html: `<div class="mk-kibo"><img src="${KIC[p[1]]}" alt="${p[1]}" loading="lazy"></div>`
+      }),
+      riseOnHover: true, zIndexOffset: 200
+    });
+    m._isKiboImg = true;
+  } else if (GICON[p[0]]) {
+    const gSz = p[0] === 'kibo' ? 24 : 22;
+    const gc = p[0] === 'kibo' ? hue(p[1]) : (c.color || '#ffd36b');
+    m = L.marker(ll, {
+      icon: L.divIcon({
+        className: 'mk' + (done.has(pid(p)) ? ' done-icon' : ''),
+        iconSize: [gSz, gSz], iconAnchor: [Math.round(gSz / 2), Math.round(gSz / 2)],
+        html: `<div class="mk-g" style="--gc:${gc}">${GICON[p[0]]}</div>`
+      }),
+      riseOnHover: true
+    });
+    m._isGIcon = true;
+  } else {
+    const col = p[0] === 'kibo' ? hue(p[1]) : c.color;
+    m = L.circleMarker(ll, { radius: p[0] === 'kibo' ? 6 : 4, color: '#0f172a', weight: 1.5, fillColor: col, fillOpacity: done.has(pid(p)) ? .25 : .95 });
+  }
+  if (!(p[0] === 'boss' || p[0] === 'elite')) m.bindTooltip(p[1] || c.name, { direction: 'top', offset: [0, -8] });
+  m.bindPopup(() => popupHtml(p), { maxWidth: 420 });
+  m._p = p; m._base = ic ? null : (p[0] === 'kibo' ? 5 : 3.5);
+  layers[p[0]].addLayer(m); markers.push(m);
+});
+
+window.toggleDone = id => {
+  done.has(id) ? done.delete(id) : done.add(id); saveDone();
+  markers.forEach(m => { if (pid(m._p) === id) refreshMarker(m); });
+  map.closePopup(); applyFilter();
+};
+function refreshMarker(m) {
+  const d = done.has(pid(m._p));
+  if (m._isKiboImg || m._isGIcon) {
+    const el = m.getElement && m.getElement();
+    if (el) el.classList.toggle('done-icon', d);
+  } else if (m.setIcon) m.setIcon(mkIcon(m._p, d));
+  else m.setStyle({ fillOpacity: d ? .25 : .95 });
+}
+let lastF = zf();
+map.on('zoomend', () => { const f = zf(); if (Math.abs(f - lastF) > .01) { lastF = f; markers.forEach(m => m.setIcon && !m._isKiboImg && !m._isGIcon && refreshMarker(m)); } applyFilter(); });
+
+// ---- 區域名稱
+const regionLayer = L.layerGroup().addTo(map);
+map.createPane('labels'); map.getPane('labels').style.zIndex = 650; map.getPane('labels').style.pointerEvents = 'none';
+A.regions.forEach(r => L.marker(P(r.x, r.y), { interactive: false, pane: 'labels', icon: L.divIcon({ className: '', html: `<div class="rlabel ${r.big ? 'big' : 'small'}">${r.n}</div>`, iconSize: [0, 0] }) }).addTo(regionLayer));
+const updSmall = () => document.getElementById('map').classList.toggle('hide-small', map.getZoom() < 3 || !document.getElementById('showSmall').checked);
+map.on('zoomend', updSmall); document.getElementById('showSmall').onchange = updSmall; updSmall();
+// 地名避開首領／強敵／傳送點圖示：重疊時往上或往下挪（取移動距離較短的一邊）
+function dodgeLabels() {
+  const els = [...document.querySelectorAll('.rlabel')];
+  els.forEach(e => e.style.marginTop = '0px');
+  const obs = markers.filter(m => MAJOR.has(m._p[0]) && map.hasLayer(m) && m._icon).map(m => m._icon.getBoundingClientRect()).filter(r => r.width);
+  els.forEach(e => {
+    let off = 0;
+    for (let k = 0; k < 4; k++) {
+      const r = e.getBoundingClientRect(); if (!r.width) break;
+      const hit = obs.find(o => r.left < o.right && r.right > o.left && r.top + off < o.bottom && r.bottom + off > o.top);
+      if (!hit) break;
+      const up = hit.top - (r.bottom + off) - 2, dn = hit.bottom - (r.top + off) + 2;
+      off += Math.abs(up) <= Math.abs(dn) ? up : dn;
+    }
+    if (off) e.style.marginTop = Math.round(off) + 'px';
+  });
+}
+map.on('zoomend moveend', () => requestAnimationFrame(dodgeLabels));
+document.getElementById('showSmall').addEventListener('change', () => requestAnimationFrame(dodgeLabels));
+setTimeout(dodgeLabels, 300);
+
+// ---- 勾選清單
+const state = {}; A.cats.forEach(c => state[c.id] = c.on);
+const SKEY = 'atlas100_layers';
+try { Object.assign(state, JSON.parse(localStorage.getItem(SKEY) || '{}')); } catch (e) {}
+const cnt = {}; A.pts.forEach(p => cnt[p[0]] = (cnt[p[0]] || 0) + 1);
+const groups = []; A.cats.forEach(c => { if (!groups.includes(c.group)) groups.push(c.group); });
+const box = document.getElementById('layers');
+groups.forEach(g => {
+  const div = document.createElement('div'); div.className = 'grp';
+  div.innerHTML = `<div class="grp-h"><span>${g}</span><span><button data-a="1">全開</button><button data-a="0">全關</button></span></div>`;
+  A.cats.filter(c => c.group === g && cnt[c.id]).forEach(c => {
+    const l = document.createElement('label'); l.className = 'row';
+    const sw = c.icon ? `<img src="${c.icon}">` : (GICON[c.id] ? `<span class="row-g" style="--gc:${c.color || '#ffd36b'}">${GICON[c.id]}</span>` : `<span class="dot" style="background:${c.color}"></span>`);
+    l.innerHTML = `<input type="checkbox" data-c="${c.id}" ${state[c.id] ? 'checked' : ''}>${sw}<span>${c.name}</span><span class="n">${cnt[c.id]}</span>`;
+    div.appendChild(l);
+  });
+  div.querySelectorAll('.grp-h button').forEach(b => b.onclick = () => {
+    div.querySelectorAll('input[data-c]').forEach(i => { i.checked = b.dataset.a === '1'; state[i.dataset.c] = i.checked; });
+    applyFilter();
+  });
+  box.appendChild(div);
+});
+box.addEventListener('change', e => { const c = e.target.dataset.c; if (c) { state[c] = e.target.checked; applyFilter(); } });
+document.getElementById('hideDone').onchange = applyFilter;
+document.getElementById('resetDone').onclick = () => { if (!done.size) return; done = new Set(); saveDone(); markers.forEach(refreshMarker); applyFilter(); };
+
+// ---- 搜尋
+let query = null;   // {name}
+const names = {};
+A.pts.forEach(p => { const n = p[1] || catById[p[0]].name; const k = n + '|' + p[0]; names[k] = names[k] || { n, cat: p[0], c: 0 }; names[k].c++; });
+const nameList = Object.values(names).sort((a, b) => (a.cat === 'kibo' ? 0 : 1) - (b.cat === 'kibo' ? 0 : 1) || b.c - a.c);
+const q = document.getElementById('q'), sugg = document.getElementById('sugg'), clearBtn = document.getElementById('clear'), status = document.getElementById('status');
+let sel = -1, cur = [];
+function showSugg() {
+  const v = q.value.trim(); clearBtn.style.display = v ? 'block' : 'none';
+  if (!v) { sugg.style.display = 'none'; return; }
+  cur = nameList.filter(x => x.n.includes(v)).slice(0, 40);
+  sugg.innerHTML = cur.map((x, i) => `<div data-i="${i}" class="${i === sel ? 'on' : ''}"><span>${x.n}</span><small>${catById[x.cat].name}・${x.c}</small></div>`).join('') || '<div><small>找不到</small></div>';
+  sugg.style.display = 'block';
+}
+q.addEventListener('input', () => { sel = -1; showSugg(); });
+q.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, cur.length - 1); showSugg(); e.preventDefault(); }
+  else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); showSugg(); e.preventDefault(); }
+  else if (e.key === 'Enter') { const x = cur[sel >= 0 ? sel : 0]; if (x) pick(x); }
+  else if (e.key === 'Escape') clearSearch();
+});
+sugg.addEventListener('mousedown', e => { const d = e.target.closest('[data-i]'); if (d) pick(cur[+d.dataset.i]); });
+q.addEventListener('blur', () => setTimeout(() => sugg.style.display = 'none', 150));
+clearBtn.onclick = clearSearch;
+function pick(x) {
+  query = x; q.value = x.n; sugg.style.display = 'none'; clearBtn.style.display = 'block';
+  applyFilter();
+  const ms = markers.filter(m => match(m._p));
+  status.style.display = 'block';
+  status.innerHTML = `顯示「<b>${x.n}</b>」共 ${ms.length} 個點，同類其他點已隱藏`;
+  if (ms.length) map.flyToBounds(L.latLngBounds(ms.map(m => m.getLatLng())).pad(0.3), { maxZoom: 4, duration: .6 });
+  history.replaceState(null, '', '#' + encodeURIComponent(x.n));
+}
+function clearSearch() { query = null; q.value = ''; status.style.display = 'none'; clearBtn.style.display = 'none'; sugg.style.display = 'none'; history.replaceState(null, '', location.pathname); applyFilter(); }
+const match = p => query && (p[1] || catById[p[0]].name) === query.n && p[0] === query.cat;
+
+// 搜尋時：被搜尋的那一類只留符合的點（即使原本沒勾也會顯示），其他類照勾選狀態
+function applyFilter() {
+  localStorage.setItem(SKEY, JSON.stringify(state));
+  const hideDone = document.getElementById('hideDone').checked;
+  A.cats.forEach(c => { const on = (state[c.id] && (MAJOR.has(c.id) || map.getZoom() >= 2)) || (query && query.cat === c.id); if (on) layers[c.id].addTo(map); else layers[c.id].remove(); });
+  markers.forEach(m => {
+    const p = m._p, lg = layers[p[0]];
+    let show = true;
+    if (query && p[0] === query.cat) show = match(p);
+    if (hideDone && done.has(pid(p))) show = false;
+    if (show && !lg.hasLayer(m)) lg.addLayer(m);
+    if (!show && lg.hasLayer(m)) lg.removeLayer(m);
+    if (m._base && m.setRadius) m.setRadius(query && match(p) ? m._base + 3 : m._base);
+  });
+}
+applyFilter();
+if (location.hash.length > 1) { const n = decodeURIComponent(location.hash.slice(1)); const x = nameList.find(y => y.n === n); if (x) pick(x); }
+</script>
+</body>
+</html>

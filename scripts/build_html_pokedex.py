@@ -124,6 +124,8 @@ html_template = """<!DOCTYPE html>
   .main-tab { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: #cbd5e1; cursor: pointer; font-size: 15px; font-weight: bold; transition: .15s; }
   .main-tab:hover { border-color: var(--accent); color: #fff; }
   .main-tab.active { background: linear-gradient(90deg, #0284c7, #2563eb); border-color: #38bdf8; color: #fff; box-shadow: 0 2px 10px rgba(2,132,199,0.35); }
+  .main-tab-link { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: #cbd5e1; font-size: 15px; font-weight: bold; text-decoration: none; transition: .15s; }
+  .main-tab-link:hover { border-color: var(--accent); color: #fff; }
   .rare-wrap { margin-bottom: 18px; }
   .rare-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
   .rare-bar-title { font-size: 13px; font-weight: bold; color: #94a3b8; }
@@ -557,6 +559,7 @@ html_template = """<!DOCTYPE html>
     <button class="main-tab" data-section="elem">⚡ 屬性相剋</button>
     <button class="main-tab" data-section="equip">⚔️ 裝備圖鑑</button>
     <button class="main-tab" data-section="teams">👥 角色配隊</button>
+    <a class="main-tab-link" href="map/">🗺️ 互動地圖</a>
   </div>
 
   <div class="rare-wrap" id="rareWrap">
@@ -567,7 +570,7 @@ html_template = """<!DOCTYPE html>
     <div class="rare-grid" id="rareGrid">
     <div class="rare-box">
       <h3>💖 角色好感度贈送（野外抓不到）</h3>
-      <p>芃芃、米蒂、法蘭塔、米砂、紅寶石、蘭香子、艾妮絲、諾諾、夏兒、末音、莉莉、楓糖（共 12 位角色好感達標解鎖專屬奇波）</p>
+      <p>芃芃、米蒂、法蘭塔、卡塔露、米砂、紅寶石、蘭香子、艾妮絲、諾諾、夏兒、末音、莉莉、楓糖（共 13 位角色牽絆 6 級領取專屬奇波）</p>
     </div>
     <div class="rare-box">
       <h3>🥚 只能孵蛋（恆光之蛋可自選）</h3>
