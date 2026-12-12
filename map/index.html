@@ -54,6 +54,7 @@
   .mk .lbl { position:absolute; transform:translateX(-50%); white-space:nowrap; font-size:13.5px; font-weight:800; padding:1px 7px; border-radius:999px; background:rgba(12,16,22,0.72); text-shadow:0 1px 2px #000; pointer-events:none; }
   .mk .lbl.boss { color:#ff9688; border:1px solid rgba(255,120,100,0.5); }
   .mk .lbl.elite { color:#ffe59e; border:1px solid rgba(255,210,110,0.48); }
+  .mk .lbl.phantom { color:#9fdcff; border:1px solid rgba(120,200,255,0.5); }
   .mk-kibo { width:100%; height:100%; border-radius:50%; background:radial-gradient(circle at 50% 45%, #334155, #1e293b); border:2px solid #facc15; box-shadow:0 2px 6px rgba(0,0,0,0.8); overflow:hidden; display:flex; align-items:center; justify-content:center; transition:transform .12s; }
   .mk-kibo img { width:96%; height:96%; object-fit:contain; filter:none !important; }
   .mk:hover .mk-kibo { transform:scale(1.18); border-color:#7dd3fc; }
@@ -70,18 +71,23 @@
     text-shadow:0 0 2px #000,0 0 3px #000,1px 1px 2px #000,-1px -1px 2px #000; }
   .mk .lbl.boss { color:#ff6f61; }
   .mk .lbl.elite { color:#ffe39a; }
+  .mk .lbl.phantom { color:#8fd3ff; }
   .mk.bubble .bb, .mk.bubble .bi { position:absolute; left:0; top:0; }
   .mk.bubble .bb { filter:drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
   .mk.gi img { border-radius:50%; background:radial-gradient(circle,#2a3a3a 55%,#16201f 100%); box-shadow:0 0 0 1.5px #e9dcae,0 1px 3px rgba(0,0,0,.7); padding:2px; box-sizing:border-box; }
   .mk[class*=" t-"]::after { content:''; position:absolute; left:-1px; bottom:-1px; width:11px; height:11px; border-radius:50%; border:1.5px solid #fff; box-shadow:0 1px 2px #000; }
   .mk.t-wood::after { background:#b9773a; } .mk.t-iron::after { background:#aab6c2; }
-  .mk.t-gold::after { background:#f2c94c; } .mk.t-lock::after { background:#9b6cff; }
+  .mk.t-gold::after { background:#f2c94c; } .mk.t-silver::after { background:#e3ecf5; } .mk.t-lock::after { background:#9b6cff; }
   .mk .cnt { position:absolute; right:-8px; bottom:-6px; font:bold 11px/1 sans-serif; color:#fff; background:#c0392b; border-radius:8px; padding:2px 4px; box-shadow:0 0 0 1px #fff8; pointer-events:none; }
   .pop table.odds { border-collapse:collapse; font-size:11px; margin-top:4px; }
   .pop table.odds th, .pop table.odds td { border:1px solid #3a4656; padding:2px 4px; text-align:center; white-space:nowrap; }
   .pop table.odds th { color:#9fb3c8; font-weight:normal; }
   .back { display:inline-block; margin-bottom:6px; font-size:13px; color:#7dd3fc; text-decoration:none; }
   .back:hover { color:#fff; }
+  .map-sw { display:flex; gap:6px; margin:6px 0 8px; }
+  .map-sw a { flex:1; text-align:center; padding:6px 8px; border-radius:7px; font-size:13px; font-weight:700; text-decoration:none; color:#cbd5e1; background:#0f141b; border:1px solid var(--line); transition:all .15s; }
+  .map-sw a:hover { border-color:var(--acc); color:#fff; }
+  .map-sw a.on { background:#0284c7; border-color:#38bdf8; color:#fff; }
 </style>
 </head>
 <body>
@@ -89,7 +95,11 @@
   <aside id="side">
     <header>
       <a class="back" href="../">← 回攻略站</a>
-      <h1>新芽山谷 地圖圖鑑</h1>
+      <div class="map-sw">
+        <a href="?m=100" id="sw100">🌿 新芽山谷</a>
+        <a href="?m=101" id="sw101">🏰 弗利斯城邦</a>
+      </div>
+      <h1 id="mapTitle">新芽山谷 地圖圖鑑</h1>
       <div class="sub">藍色星原：旅謠｜資料來源：遊戲設定表</div>
     </header>
     <div id="searchbox">
@@ -109,9 +119,16 @@
   <div id="map"><div id="coord"></div></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=11"></script>
+<script src="data.js?v=12"></script>
+<script src="data_101.js?v=4"></script>
 <script>
-const A = window.ATLAS, N = A.size, K = N / 2100;
+const MAP_ID = new URLSearchParams(location.search).get('m') === '101' && window.ATLAS_101 ? '101' : '100';
+const A = MAP_ID === '101' ? window.ATLAS_101 : window.ATLAS;
+const N = A.size, SCENE_SIZE = A.sceneSize || 2100, OFF_X = A.offX ?? 11, OFF_Z = A.offZ ?? -44, K = N / SCENE_SIZE;
+const TILES_DIR = A.tilesDir || 'tiles';
+document.title = A.map + ' 地圖圖鑑';
+document.getElementById('mapTitle').textContent = A.map + ' 地圖圖鑑';
+document.getElementById(MAP_ID === '101' ? 'sw101' : 'sw100').classList.add('on');
 const map = L.map('map', { crs: L.CRS.Simple, minZoom: 1, maxZoom: 5, zoomSnap: 1, wheelPxPerZoomLevel: 90, attributionControl: false, preferCanvas: true });
 const P = (x, y) => map.unproject([x, y], 5);
 const bounds = L.latLngBounds(P(0, N), P(N, 0));
@@ -121,7 +138,7 @@ let baseLayer = null;
 function makeBase() {
   if (baseLayer) baseLayer.remove();
   const hi = DPR() > 1.05;
-  baseLayer = L.tileLayer('tiles/{z}/{x}/{y}.webp?v=2', hi
+  baseLayer = L.tileLayer(TILES_DIR + '/{z}/{x}/{y}.webp?v=2', hi
     ? { tileSize: 128, zoomOffset: 1, maxNativeZoom: 4, maxZoom: 5, bounds, noWrap: true }
     : { tileSize: 256, maxNativeZoom: 5, maxZoom: 5, bounds, noWrap: true }).addTo(map);
   baseLayer.bringToBack();
@@ -135,11 +152,11 @@ makeBase();
 map.setMaxBounds(bounds.pad(0.2));
 map.fitBounds(bounds);
 
-const toWorld = (x, y) => [((x - 4096) / K + 11).toFixed(1), (-(y - 4096) / K - 44).toFixed(1)];
+const toWorld = (x, y) => [((x - 4096) / K + OFF_X).toFixed(1), (-(y - 4096) / K + OFF_Z).toFixed(1)];
 map.on('mousemove', e => { const p = map.project(e.latlng, 5); const w = toWorld(p.x, p.y); document.getElementById('coord').textContent = `X ${w[0]}　Z ${w[1]}`; });
 
 // ---- 完成標記
-const DKEY = 'atlas100_done';
+const DKEY = 'atlas' + MAP_ID + '_done';
 let done = new Set(JSON.parse(localStorage.getItem(DKEY) || '[]'));
 const saveDone = () => localStorage.setItem(DKEY, JSON.stringify([...done]));
 const pid = p => p[0] + '@' + Math.round(p[2]) + ',' + Math.round(p[3]);
@@ -158,15 +175,16 @@ A.cats.forEach(c => layers[c.id] = L.layerGroup());
 // 尺寸照實機地圖截圖比例（在 zoom 4 時的螢幕像素）
 // 尺寸依 1920×1080 原生實機截圖量測：首領框可見寬 108px、強敵框 78px、寶箱 46、投餵點 55、白色小圖示 20
 // 首領／強敵的 W 是整張框圖寬（框圖四周有透明邊，可見寬 = W×134/168、W×99/168）
-const SIZE = { boss:[136,126], elite:[132,123], tp:[60,60], tp2:[56,56], mine:[56,56], quarry:[56,56], wood:[56,56], facility:[56,56], shop:[48,48], chest:[54,54], wildegg:[40,40], g80:[30,30], g81:[30,30], g82:[30,30], g83:[30,30], g84:[30,30], g85:[30,30], g86:[30,30], g87:[30,30], umi:[26,26], puzzle:[26,26], challenge:[26,26], oculus:[30,30], view:[22,22] };
+const SIZE = { boss:[136,126], phantom:[136,126], relite:[92,85], rchest:[54,54], elite:[132,123], tp:[60,60], tp2:[56,56], mine:[56,56], quarry:[56,56], wood:[56,56], facility:[56,56], shop:[48,48], chest:[54,54], wildegg:[40,40], g80:[30,30], g81:[30,30], g82:[30,30], g83:[30,30], g84:[30,30], g85:[30,30], g86:[30,30], g87:[30,30], umi:[26,26], puzzle:[26,26], challenge:[26,26], oculus:[30,30], view:[22,22] };
 const GLYPH = new Set(['umi','puzzle','challenge','oculus','view']);   // 白色小圖示，加陰影
-const MAJOR = new Set(['boss','elite','tp','tp2']);                     // 地圖縮到最小也顯示
+const MAJOR = new Set(['boss','phantom','elite','tp','tp2']);                     // 地圖縮到最小也顯示
+const FRAMED = new Set(['boss','phantom','elite']);   // 頭像＋框（幻域獸框 godboss_02 的中空中心與首領框相同：78,82）
 const zf = () => Math.min(1.1, Math.max(0.6, Math.pow(2, (map.getZoom() - 4) * 0.25)));   // 遊戲內圖示是固定螢幕大小，只做輕微縮放
 function mkIcon(p, isDone) {
   const c = catById[p[0]], src = (typeof p[5] === 'string' && p[5]) || c.icon;
   const [w0, h0] = SIZE[p[0]] || [26, 26], f = zf(), w = Math.round(w0 * f), h = Math.round(h0 * f);
   const cls = 'mk' + (isDone ? ' done-icon' : '') + (GLYPH.has(p[0]) ? ' glyph' : '');
-  if (p[0] === 'boss' || p[0] === 'elite') {
+  if (FRAMED.has(p[0])) {
     // 頭像原檔（336px）與框原檔（168px）由瀏覽器直接疊，不做任何預先縮放
     // 框的中空中心在 (78,82)/(168,156)；實機頭像剛好填滿中空（直徑約框圖寬的 0.385），邊緣被框壓住
     const [pt, fr] = src.split('|'), cx = Math.round(w * 78 / 168), cy = Math.round(h * 82 / 156), D = Math.round(w * 0.385) & ~1;
@@ -182,14 +200,14 @@ function mkIcon(p, isDone) {
     return L.divIcon({ className: cls + ' bubble', iconSize: [w, h], iconAnchor: [Math.round(w / 2), Math.round(h * 0.94)],
       html: `<img class="bb" src="icons/tex_icon_mapnode_bg01.png" style="width:${w}px;height:${h}px"><img class="bi" src="${src.slice(7)}" style="width:${w}px;height:${h}px">${cnt}` });
   }
-  const tier = p[0] === 'chest' ? (p[1].includes('金') ? ' t-gold' : p[1].includes('鐵') ? ' t-iron' : p[1].includes('木') ? ' t-wood' : ' t-lock') : '';
+  const tier = p[0] === 'rchest' ? ' t-silver' : p[0] === 'chest' ? (p[1].includes('金') ? ' t-gold' : p[1].includes('鐵') ? ' t-iron' : p[1].includes('木') ? ' t-wood' : ' t-lock') : '';
   const gi = p[0][0] === 'g' && /^g\d/.test(p[0]) ? ' gi' : '';
   return L.divIcon({ className: cls + tier + gi, iconSize: [w, h], iconAnchor: [Math.round(w / 2), Math.round(h / 2)],
     html: `<img src="${src}" style="width:${w}px;height:${h}px">${cnt}` });
 }
 function popupHtml(p) {
   const c = catById[p[0]], w = toWorld(p[2], p[3]), id = pid(p);
-  const lv = (p[0] === 'boss' || p[0] === 'elite') ? '<br>等級隨世界等級變動' : '';
+  const lv = p[0] === 'phantom' ? '<br>每週可捕捉一次' : (p[0] === 'boss' || p[0] === 'elite') ? '<br>等級隨世界等級變動' : '';
   const n = (p[6] || 1) > 1 ? `<br>這裡有 ${p[6]} 個` : '';
   let egg = '';
   if (p[0] === 'wildegg' && p[1].includes('隨機') && A.eggOdds && A.eggOdds.length) {
@@ -233,7 +251,7 @@ A.pts.forEach(p => {
     const col = p[0] === 'kibo' ? hue(p[1]) : c.color;
     m = L.circleMarker(ll, { radius: p[0] === 'kibo' ? 6 : 4, color: '#0f172a', weight: 1.5, fillColor: col, fillOpacity: done.has(pid(p)) ? .25 : .95 });
   }
-  if (!(p[0] === 'boss' || p[0] === 'elite')) m.bindTooltip(p[1] || c.name, { direction: 'top', offset: [0, -8] });
+  if (!FRAMED.has(p[0])) m.bindTooltip(p[1] || c.name, { direction: 'top', offset: [0, -8] });
   m.bindPopup(() => popupHtml(p), { maxWidth: 420 });
   m._p = p; m._base = ic ? null : (p[0] === 'kibo' ? 5 : 3.5);
   layers[p[0]].addLayer(m); markers.push(m);
@@ -284,7 +302,7 @@ setTimeout(dodgeLabels, 300);
 
 // ---- 勾選清單
 const state = {}; A.cats.forEach(c => state[c.id] = c.on);
-const SKEY = 'atlas100_layers';
+const SKEY = 'atlas' + MAP_ID + '_layers';
 try { Object.assign(state, JSON.parse(localStorage.getItem(SKEY) || '{}')); } catch (e) {}
 const cnt = {}; A.pts.forEach(p => cnt[p[0]] = (cnt[p[0]] || 0) + 1);
 const groups = []; A.cats.forEach(c => { if (!groups.includes(c.group)) groups.push(c.group); });
