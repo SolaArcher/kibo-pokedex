@@ -119,8 +119,8 @@
   <div id="map"><div id="coord"></div></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=12"></script>
-<script src="data_101.js?v=4"></script>
+<script src="data.js?v=13"></script>
+<script src="data_101.js?v=5"></script>
 <script>
 const MAP_ID = new URLSearchParams(location.search).get('m') === '101' && window.ATLAS_101 ? '101' : '100';
 const A = MAP_ID === '101' ? window.ATLAS_101 : window.ATLAS;
@@ -209,13 +209,14 @@ function popupHtml(p) {
   const c = catById[p[0]], w = toWorld(p[2], p[3]), id = pid(p);
   const lv = p[0] === 'phantom' ? '<br>每週可捕捉一次' : (p[0] === 'boss' || p[0] === 'elite') ? '<br>等級隨世界等級變動' : '';
   const n = (p[6] || 1) > 1 ? `<br>這裡有 ${p[6]} 個` : '';
+  const note = p[7] ? `<br>${p[7]}` : '';   // 成群刷新：同一組成員、任務後才出現
   let egg = '';
   if (p[0] === 'wildegg' && p[1].includes('隨機') && A.eggOdds && A.eggOdds.length) {
     const ks = Object.keys(A.eggOdds[0].odds);
     egg = `<div class="meta">每次刷新依地圖難度抽一顆：</div><table class="odds"><tr><th>地圖難度</th>${ks.map(k => `<th>${({'普通的恩贊奇波蛋':'普通恩贊','奇特的恩贊奇波蛋':'奇特恩贊','普通奇波蛋（屬性）':'普通屬性蛋','閃耀的奇波蛋（屬性）':'閃耀屬性蛋'})[k] || k}</th>`).join('')}</tr>` +
       A.eggOdds.map(o => `<tr><td>${o.lv}「${o.name}」</td>${ks.map(k => `<td>${o.odds[k] ?? 0}%</td>`).join('')}</tr>`).join('') + '</table>';
   }
-  return `<div class="pop"><b>${p[1] || c.name}</b><div class="meta">${c.name}${lv}${n}<br>座標 X ${w[0]}　Z ${w[1]}　高度 ${p[4]}</div>${egg}` +
+  return `<div class="pop"><b>${p[1] || c.name}</b><div class="meta">${c.name}${lv}${n}${note}<br>座標 X ${w[0]}　Z ${w[1]}　高度 ${p[4]}</div>${egg}` +
     `<button onclick="toggleDone('${id}')">${done.has(id) ? '取消完成' : '標記完成'}</button></div>`;
 }
 A.pts.forEach(p => {
