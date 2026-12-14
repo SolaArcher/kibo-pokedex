@@ -1,10 +1,15 @@
 import json, re, os
 
-with open(r"C:\Users\Sola\.gemini\antigravity\brain\a2ce1c78-b81e-4f05-85a2-b80a25cff8ec\scratch\bwiki_kibo.html", "r", encoding="utf-8") as f:
+# 網站資料夾 = 這支腳本的上一層；repo 以外的來源檔路徑放在 scripts/local_paths.json（不上傳）
+SITE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "local_paths.json"), "r", encoding="utf-8") as f:
+    LOCAL = json.load(f)
+
+with open(LOCAL["bwiki_kibo_html"], "r", encoding="utf-8") as f:
     raw = f.read()
 
 # Reuse the sc2tc map from build_pokedex.py
-with open(r"C:\Users\Sola\.gemini\antigravity\brain\a2ce1c78-b81e-4f05-85a2-b80a25cff8ec\scratch\build_pokedex.py", "r", encoding="utf-8") as f:
+with open(LOCAL["sc2tc_source"], "r", encoding="utf-8") as f:
     bp_code = f.read()
 
 ns = {}
@@ -73,7 +78,7 @@ for c in chains:
     c.append({"type": "meta", "tags": tags})
 
 # Merge official 3217420 icons & 18 missing kibos, then sort all chains by NO.xxx
-patch_path = os.path.join(r"C:\Users\Sola\.gemini\antigravity\scratch\kibo_pokedex", "data", "official_kibo_patch.json")
+patch_path = os.path.join(SITE_DIR, "data", "official_kibo_patch.json")
 if os.path.exists(patch_path):
     with open(patch_path, "r", encoding="utf-8") as f:
         patch = json.load(f)
@@ -100,7 +105,7 @@ def chain_sort_key(c):
 
 chains.sort(key=chain_sort_key)
 
-out_dir = r"C:\Users\Sola\.gemini\antigravity\scratch\kibo_pokedex"
+out_dir = SITE_DIR
 os.makedirs(out_dir, exist_ok=True)
 out_html = os.path.join(out_dir, "index.html")
 

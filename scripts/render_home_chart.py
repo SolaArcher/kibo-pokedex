@@ -1,7 +1,7 @@
 import json, pathlib, re, base64, io, urllib.request
 from PIL import Image, ImageDraw, ImageFont
 
-root = pathlib.Path(r'C:\Users\Sola\.gemini\antigravity\scratch\kibo_pokedex')
+root = pathlib.Path(__file__).resolve().parent.parent  # 網站資料夾 = 這支腳本的上一層
 home_data = json.load((root / 'data' / 'home_guide.json').open(encoding='utf-8'))
 
 # 額外載入牧場 4 隻賺錢主力頭像 (從 index.html CHAINS 取得)
@@ -260,8 +260,11 @@ for tag, desc, col in tiers:
     draw.text((1388, ty+19), desc, fill='#ffffff', font=f_small)
     ty += 72
 
-out_art = pathlib.Path(r'C:\Users\Sola\.gemini\antigravity\brain\1f20cbbf-861d-4873-965d-930c4ae03473\home_placement_hd.png')
+# 額外存一份到本機其他位置（選用）：scripts/local_paths.json 的 home_chart_extra_copy，此檔不上傳
+_lp = root / 'scripts' / 'local_paths.json'
+_extra = json.loads(_lp.read_text('utf-8')).get('home_chart_extra_copy') if _lp.exists() else None
 out_site = root / 'assets' / 'home' / 'home_placement_hd.png'
-canvas.convert('RGB').save(out_art, format='PNG', compress_level=6)
+if _extra:
+    canvas.convert('RGB').save(pathlib.Path(_extra), format='PNG', compress_level=6)
 canvas.convert('RGB').save(out_site, format='PNG', compress_level=6)
 print('Saved:', out_site, out_site.stat().st_size, 'bytes')
