@@ -18,7 +18,7 @@
         "火"
       ],
       "note": "輸出",
-      "img": "https://trovebbs.com/wiki-assets/pet/500747.webp"
+      "img": "assets/pet/500747.webp"
     },
     {
       "char": "法蘭塔",
@@ -185,7 +185,7 @@
         "冰"
       ],
       "note": "主線劇情獎勵（可騎乘・輸出）",
-      "img": "https://trovebbs.com/wiki-assets/pet/500022.webp"
+      "img": "assets/pet/500022.webp"
     }
   ]
 }
