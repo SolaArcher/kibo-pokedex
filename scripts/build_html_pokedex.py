@@ -725,6 +725,18 @@ const ELEM_ICONS = __ELEM_ICONS__;
 const HOME_GUIDE = __HOME_GUIDE__;
 const KIBO_SKILLS = __KIBO_SKILLS__;
 const EQUIPMENT = __EQUIPMENT__;
+// 最高同調星數：取 maxStar、starSteps 與詞條解鎖星數的最大值，之後出現更高星的配置也能完整顯示
+(function () {
+  const all = [];
+  (EQUIPMENT.sets || []).forEach(s => (s.items || []).forEach(it => all.push(it)));
+  (EQUIPMENT.loose || []).forEach(it => { if (it && typeof it === "object") all.push(it); });
+  all.forEach(it => {
+    let m = it.maxStar || 0;
+    (it.starSteps || []).forEach(s => { if (s > m) m = s; });
+    (it.entries || []).forEach(en => (en.steps || []).forEach(st => { if (st.star > m) m = st.star; }));
+    it.maxStar = m;
+  });
+})();
 const TEAM_GUIDES = __TEAM_GUIDES__;
 let teamFilter = "all";
 const STORAGE_KEY = "azur_promilia_kibo_owned_v1";
