@@ -660,6 +660,10 @@ html_template = """<!DOCTYPE html>
   .home-banner-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .home-banner-head h2 { margin: 0; font-size: 18px; color: #f8fafc; }
   .home-banner-img { width: 100%; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(71,85,105,0.8); display: block; cursor: zoom-in; }
+  .to-top { position: fixed; right: 18px; bottom: 28px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(56,189,248,0.55); background: rgba(30,41,59,0.55); color: #e0f2fe; font-size: 20px; line-height: 1; cursor: pointer; z-index: 50; backdrop-filter: blur(4px); box-shadow: 0 4px 14px rgba(0,0,0,0.35); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s, background .15s; }
+  .to-top.show { opacity: 1; visibility: visible; transform: none; }
+  .to-top:hover { background: rgba(56,189,248,0.35); }
+  @media (max-width: 600px) { .to-top { right: 12px; bottom: 18px; width: 42px; height: 42px; } }
 </style>
 </head>
 <body>
@@ -668,11 +672,11 @@ html_template = """<!DOCTYPE html>
 
   <div class="main-tabs">
     <button class="main-tab active" data-section="pokedex">📖 奇波圖鑑</button>
-    <button class="main-tab" data-section="home">🏡 家園放置推薦</button>
-    <button class="main-tab" data-section="elem">⚡ 屬性相剋</button>
-    <button class="main-tab" data-section="equip">⚔️ 裝備圖鑑</button>
     <button class="main-tab" data-section="teams">👥 角色配隊</button>
+    <button class="main-tab" data-section="equip">⚔️ 裝備圖鑑</button>
+    <button class="main-tab" data-section="home">🏡 家園放置推薦</button>
     <a class="main-tab-link" href="map/">🗺️ 互動地圖</a>
+    <button class="main-tab" data-section="elem">⚡ 屬性相剋</button>
   </div>
 
   <div class="rare-wrap" id="rareWrap">
@@ -722,6 +726,7 @@ html_template = """<!DOCTYPE html>
 <div class="modal-mask hidden" id="kiboModal">
   <div class="modal-box" id="kiboModalBox"></div>
 </div>
+<button class="to-top" id="toTop" type="button" title="回到頂端" aria-label="回到頂端">▲</button>
 
 <script>
 const CHAINS = __DATA__;
@@ -2522,6 +2527,19 @@ if (urlTab) {
 } else {
   render();
 }
+(() => {
+  const b = document.getElementById("toTop");
+  // 只在「奇波圖鑑」「裝備圖鑑」「角色配隊」顯示
+  const TOP_TABS = ["pokedex", "equip", "teams"];
+  const upd = () => {
+    const t = document.querySelector(".main-tab.active");
+    b.classList.toggle("show", !!t && TOP_TABS.includes(t.dataset.section) && window.scrollY > 400);
+  };
+  window.addEventListener("scroll", upd, { passive: true });
+  document.querySelectorAll(".main-tab").forEach(t => t.addEventListener("click", upd));  // 分頁的 onclick 先註冊、先執行，這裡讀到的已是新分頁
+  b.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  upd();
+})();
 </script>
 </body>
 </html>
