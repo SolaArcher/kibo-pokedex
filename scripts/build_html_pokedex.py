@@ -59,7 +59,20 @@ for block in rows:
     if chain and not any(x.get("type") == "kibo" and x.get("num") in ("NO.0", "NO.000", "") for x in chain):
         chains.append(chain)
 
-hatch_only = ["導電螳", "雪球", "青華幼狐", "鷹嘴獸", "寶藍雛龍", "熾龍仔", "幼雷爪翼", "小雪狼"]
+# 孵蛋獲得：奇波 → 卡片上寫的對應蛋（依遊戲 pet_egg／egg_poolitem 孵化池；恆光之蛋·自選只含前 6 隻）
+hatch_egg = {
+    "導電螳": "雷光之蛋／恆光之蛋可自選",
+    "雪球": "絨雪之蛋／恆光之蛋可自選",
+    "青華幼狐": "灼華之蛋／恆光之蛋可自選",
+    "鷹嘴獸": "風翼之蛋／恆光之蛋可自選",
+    "寶藍雛龍": "寶藍之蛋／恆光之蛋可自選",
+    "熾龍仔": "熾炎之蛋／恆光之蛋可自選",
+    "幼雷爪翼": "雷光之蛋",
+    "小雪狼": "小雪狼蛋／絨雪之蛋",
+    "小芽狐": "小芽狐蛋",
+    "焰哞哞": "焰哞哞蛋／灼華之蛋／熾炎之蛋",
+    "河狸仔": "河狸仔蛋／寶藍之蛋",
+}
 buy_item = ["霧黏蛙", "覆甲犰", "穿甲蜥", "赤晶甲", "咩嗚狼", "拉加野豬", "灼加野豬", "三角蜥", "影蝠", "幻蝶", "雷咚咚"]
 main_story = ["灰葉苗雞", "菜雞", "烏爾"]
 starters = ["小芽狐", "焰哞哞", "河狸仔"]
@@ -69,13 +82,17 @@ for c in chains:
     tags = []
     if any(k in names for k in starters):
         tags.append("starter")
-    if any(k in names for k in hatch_only):
+    egg = next((v for k, v in hatch_egg.items() if k in names), None)
+    if egg:
         tags.append("hatch")
     if any(k in names for k in buy_item):
         tags.append("item")
     if any(k in names for k in main_story):
         tags.append("story")
-    c.append({"type": "meta", "tags": tags})
+    meta = {"type": "meta", "tags": tags}
+    if egg:
+        meta["egg"] = egg
+    c.append(meta)
 
 # Merge official 3217420 icons & 18 missing kibos, then sort all chains by NO.xxx
 patch_path = os.path.join(SITE_DIR, "data", "official_kibo_patch.json")
@@ -131,19 +148,7 @@ html_template = """<!DOCTYPE html>
   .main-tab.active { background: linear-gradient(90deg, #0284c7, #2563eb); border-color: #38bdf8; color: #fff; box-shadow: 0 2px 10px rgba(2,132,199,0.35); }
   .main-tab-link { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: #cbd5e1; font-size: 15px; font-weight: bold; text-decoration: none; transition: .15s; }
   .main-tab-link:hover { border-color: var(--accent); color: #fff; }
-  .rare-wrap { margin-bottom: 18px; }
-  .rare-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .rare-bar-title { font-size: 13px; font-weight: bold; color: #94a3b8; }
-  .rare-toggle { padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: #cbd5e1; font-size: 12px; cursor: pointer; }
-  .rare-toggle:hover { border-color: var(--accent); color: #fff; }
-  .rare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  @media (max-width: 720px) { .rare-grid { grid-template-columns: 1fr; } }
   .hidden { display: none !important; }
-  .rare-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-  .rare-box h3 { margin: 0 0 8px; font-size: 15px; color: #fde68a; }
-  .rare-box p { margin: 0; font-size: 13px; line-height: 1.7; color: #cbd5e1; }
-  .rare-box .rare-list { margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.65; color: #cbd5e1; display: flex; flex-direction: column; gap: 6px; }
-  .rare-box .rare-note { display: block; font-size: 12px; color: #94a3b8; padding-left: 10px; }
   .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; position: sticky; top: 0; background: rgba(15,23,42,0.95); padding: 10px 0; z-index: 10; border-bottom: 1px solid var(--border); }
   .controls input { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; width: 220px; }
   .btn { padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-size: 13px; transition: .15s; }
@@ -151,10 +156,17 @@ html_template = """<!DOCTYPE html>
   .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: bold; }
   .stats { margin-left: auto; font-size: 13px; color: var(--muted); }
   .chain-list { display: flex; flex-direction: column; gap: 12px; }
+  .chain-list.bond-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .chain-list.bond-grid .chain-flow { justify-content: center; }
+  .chain-list.bond-grid .chain-card { background: linear-gradient(180deg, rgba(157,23,77,0.22), var(--card) 45%); border-color: rgba(244,114,182,0.35); }
+  .chain-list.bond-grid .kibo.kibo-bond { width: 100%; }
+  .chain-list.bond-grid .kibo.kibo-bond > img { width: 120px; height: 120px; }
+  .bond-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .bond-char { font-size: 16px; font-weight: bold; color: #fbcfe8; }
+  .bond-lv { font-size: 11px; padding: 2px 9px; border-radius: 999px; background: #9d174d; color: #fce7f3; white-space: nowrap; }
   .chain-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
   .chain-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
   .badge { font-size: 14px; padding: 3px 10px; border-radius: 999px; font-weight: bold; }
-  .b-bond { background: #9d174d; color: #fce7f3; }
   .b-starter { background: #1d4ed8; color: #dbeafe; }
   .b-hatch { background: #4c1d95; color: #e9d5ff; }
   .b-item { background: #78350f; color: #fde68a; }
@@ -679,40 +691,11 @@ html_template = """<!DOCTYPE html>
     <button class="main-tab" data-section="elem">⚡ 屬性相剋</button>
   </div>
 
-  <div class="rare-wrap" id="rareWrap">
-    <div class="rare-bar">
-      <span class="rare-bar-title">📌 稀有奇波取得方式速查</span>
-      <button class="rare-toggle" id="rareToggle">收合速查 ▲</button>
-    </div>
-    <div class="rare-grid" id="rareGrid">
-    <div class="rare-box">
-      <h3>💖 角色好感度贈送（野外抓不到）</h3>
-      <p>芃芃、米蒂、法蘭塔、卡塔露、米砂、紅寶石、蘭香子、艾妮絲、諾諾、源千代、夏兒、末音、莉莉、楓糖（共 14 位角色牽絆 6 級領取專屬奇波）</p>
-    </div>
-    <div class="rare-box">
-      <h3>🥚 只能孵蛋（恆光之蛋可自選）</h3>
-      <p>導電螳、雪球、青華幼狐、鷹嘴獸、寶藍雛龍、熾龍仔（共 6 組進化線）</p>
-    </div>
-    <div class="rare-box">
-      <h3>🛒 需先買道具才會進化</h3>
-      <p>霧黏蛙、覆甲犰、穿甲蜥、赤晶甲、咩嗚狼、拉加野豬、灼加野豬、三角蜥、影蝠、幻蝶、雷咚咚</p>
-    </div>
-    <div class="rare-box">
-      <h3>👑 主線／傳說與每週限次</h3>
-      <ul class="rare-list">
-        <li><b>主線贈送</b>：灰葉苗雞、菜雞、烏爾</li>
-        <li><b>傳說奇波</b>：柯瑞夏、阿瑪爾蒂亞<span class="rare-note">└ 每週二選一，共可捕捉 1 隻</span></li>
-        <li><b>稀有奇波</b>：星雲伊歐、絨心布里尼<span class="rare-note">└ 每週限抓各 2 隻（每週一、週四刷新）</span></li>
-      </ul>
-    </div>
-  </div>
-  </div>
-
   <div class="controls" id="controlsBar">
     <input id="search" type="text" placeholder="搜尋奇波名稱、編號或屬性..." />
     <div id="pokedexFilters" style="display:flex;flex-wrap:wrap;gap:8px;">
       <button class="btn active" data-filter="all">全部 (81)</button>
-      <button class="btn" data-filter="hatch">🥚 只能孵蛋</button>
+      <button class="btn" data-filter="hatch">🥚 孵蛋獲得</button>
       <button class="btn" data-filter="bond">💖 好感度6取得</button>
       <button class="btn" data-filter="story">📖 主線贈送</button>
     </div>
@@ -1369,8 +1352,8 @@ function openAltCompareModal(teamObj, nodeIdx) {
 
 // ===== 整組陣容切換（每個陣容都有獨立、已核對的資料）=====
 let teamVariantSel = {};
-let teamHeroLv = 80;
-const TEAM_LV_INFO = { 60: "星識 30 以上｜臨階 V", 70: "星識 40 以上｜臨階 VI", 80: "星識 50 以上｜臨階 VII" };
+let teamHeroLv = 90;
+const TEAM_LV_INFO = { 60: "星識 30 以上｜臨階 V", 70: "星識 40 以上｜臨階 VI", 80: "星識 50 以上｜臨階 VII", 90: "星識 60 以上｜臨階 VIII" };
 function tvLv(v) { return (v && v.byLv && v.byLv[teamHeroLv]) ? Object.assign({}, v, v.byLv[teamHeroLv]) : v; }
 
 function tmNodeHtml(nd) {
@@ -1563,7 +1546,7 @@ function renderTeamsPage(list) {
   lvBar.className = "tm-lv-bar";
   lvBar.innerHTML = `
     <span class="tm-lv-lbl">角色等級</span>
-    ${[60, 70, 80].map(lv => `<button class="btn${teamHeroLv === lv ? " active" : ""}" data-tm-lv="${lv}">Lv${lv}</button>`).join("")}
+    ${[60, 70, 80, 90].map(lv => `<button class="btn${teamHeroLv === lv ? " active" : ""}" data-tm-lv="${lv}">Lv${lv}</button>`).join("")}
     <span class="tm-lv-desc">${TEAM_LV_INFO[teamHeroLv]}｜星賜全裝｜倍率旁標示技能等級</span>`;
   lvBar.querySelectorAll("[data-tm-lv]").forEach(b => {
     b.onclick = () => { teamHeroLv = parseInt(b.dataset.tmLv, 10); render(); };
@@ -2122,6 +2105,7 @@ function render() {
   const q = document.getElementById("search").value.trim().toLowerCase();
   const list = document.getElementById("list");
   list.innerHTML = "";
+  list.classList.toggle("bond-grid", section === "pokedex" && filter === "bond");
   let totalKibos = 0, ownedKibos = 0;
 
   if (section === "teams") {
@@ -2311,7 +2295,7 @@ function render() {
       const card = document.createElement("div");
       card.className = "chain-card";
       card.innerHTML = `
-        <div class="chain-head"><span class="badge b-bond">💖 ${b.char} 好感度 6 取得（野外抓不到）</span></div>
+        <div class="bond-head"><span class="bond-char">💖 ${b.char}</span><span class="bond-lv">好感度 6</span></div>
         <div class="chain-flow">
           <div class="kibo kibo-bond">
             ${b.img ? `<img src="${b.img}" alt="${b.name}" />` : `<div style="height:108px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:12px;">待補圖</div>`}
@@ -2337,7 +2321,7 @@ function render() {
       if (!q || hay.includes(q)) {
         const card = document.createElement("div");
         card.className = "chain-card";
-        card.innerHTML = `<div class="chain-head"><span class="badge b-hatch">🥚 只能孵蛋（所有閃耀奇波蛋有機率孵出）</span></div>`;
+        card.innerHTML = `<div class="chain-head"><span class="badge b-hatch">🥚 孵蛋獲得（所有閃耀奇波蛋有機率孵出）</span></div>`;
         const flow = document.createElement("div");
         flow.className = "chain-flow";
         const stages = { "NO.157": "幼年期", "NO.158": "成長期", "NO.159": "成熟期" };
@@ -2371,7 +2355,7 @@ function render() {
       const card = document.createElement("div");
       card.className = "chain-card";
       card.innerHTML = `
-        <div class="chain-head"><span class="badge b-hatch">🥚 只能孵蛋（${eg.note}）</span></div>
+        <div class="chain-head"><span class="badge b-hatch">🥚 孵蛋獲得（${eg.note}）</span></div>
         <div class="chain-flow">
           <div class="kibo" style="width:168px;">
             <img src="${eg.img}" alt="${eg.name}" />
@@ -2433,7 +2417,7 @@ function render() {
       const head = document.createElement("div");
       head.className = "chain-head";
       if (meta.tags.includes("starter")) head.innerHTML += '<span class="badge b-starter">⭐ 御三家（初始三選一／孵蛋）</span>';
-      if (meta.tags.includes("hatch")) head.innerHTML += '<span class="badge b-hatch">🥚 只能孵蛋（恆光之蛋可自選）</span>';
+      if (meta.tags.includes("hatch")) head.innerHTML += `<span class="badge b-hatch">🥚 孵蛋獲得（${meta.egg}）</span>`;
       if (meta.tags.includes("item")) head.innerHTML += '<span class="badge b-item">🛒 需先購買進化道具才能進化</span>';
       if (meta.tags.includes("story")) head.innerHTML += '<span class="badge b-story">📖 主線贈送</span>';
       if (meta.tags.includes("legend")) head.innerHTML += '<span class="badge b-legend">👑 傳說（每週二選一・只能抓1隻）</span>';
@@ -2475,19 +2459,12 @@ document.querySelectorAll(".main-tab").forEach(t => {
     t.classList.add("active");
     section = t.dataset.section;
     const isPokedex = section === "pokedex";
-    document.getElementById("rareWrap").classList.toggle("hidden", !isPokedex);
     document.getElementById("pokedexFilters").classList.toggle("hidden", !isPokedex);
     document.getElementById("controlsBar").classList.toggle("hidden", !isPokedex);
     document.getElementById("search").value = "";
     render();
   };
 });
-
-document.getElementById("rareToggle").onclick = () => {
-  const grid = document.getElementById("rareGrid");
-  const collapsed = grid.classList.toggle("hidden");
-  document.getElementById("rareToggle").textContent = collapsed ? "展開速查 ▼" : "收合速查 ▲";
-};
 
 let pokedexElem = "";
 const POKEDEX_ELEMS = ["火", "水", "冰", "雷", "木", "風", "地", "光", "暗", "無"];
