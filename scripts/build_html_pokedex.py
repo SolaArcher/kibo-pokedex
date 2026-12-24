@@ -142,14 +142,26 @@ html_template = """<!DOCTYPE html>
   .wrap { width: 96%; max-width: 1920px; margin: 0 auto; }
   h1 { margin: 0 0 6px; font-size: 26px; background: linear-gradient(90deg, #38bdf8, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
-  .main-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+  .top-bar { position: sticky; top: 0; z-index: 40; background: var(--bg); padding-top: 10px; margin-bottom: 18px; }
+  .main-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+  /* 手機：分頁排成一行左右滑，固定在頂端時只佔一行；切換鈕固定在這行最右邊 */
+  @media (max-width: 600px) {
+    /* 手機只固定分頁這一行；奇波的搜尋、篩選列跟著內容捲走，留畫面給內容 */
+    .top-bar { display: contents; }
+    .main-tabs { position: sticky; top: 0; z-index: 40; background: var(--bg); padding-top: 8px; }
+    .controls { margin-top: 10px; }
+    .chain-list { margin-top: 14px; }
+    .main-tabs { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 8px; scrollbar-width: none; }
+    .main-tabs > .main-tab, .main-tabs > .main-tab-link { flex-shrink: 0; padding: 8px 12px; font-size: 14px; }
+    .main-tabs > .theme-toggle { position: sticky; right: 0; width: 38px; height: 38px; }
+  }
   .main-tab { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: #cbd5e1; cursor: pointer; font-size: 15px; font-weight: bold; transition: .15s; }
   .main-tab:hover { border-color: var(--accent); color: #fff; }
   .main-tab.active { background: linear-gradient(90deg, #0284c7, #2563eb); border-color: #38bdf8; color: #fff; box-shadow: 0 2px 10px rgba(2,132,199,0.35); }
   .main-tab-link { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: #cbd5e1; font-size: 15px; font-weight: bold; text-decoration: none; transition: .15s; }
   .main-tab-link:hover { border-color: var(--accent); color: #fff; }
   .hidden { display: none !important; }
-  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; position: sticky; top: 0; background: rgba(15,23,42,0.95); padding: 10px 0; z-index: 10; border-bottom: 1px solid var(--border); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 0; background: rgba(15,23,42,0.95); padding: 10px 0; border-bottom: 1px solid var(--border); }
   .controls input { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px; width: 220px; }
   .btn { padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; font-size: 13px; transition: .15s; }
   .btn:hover { border-color: var(--accent); }
@@ -173,127 +185,69 @@ html_template = """<!DOCTYPE html>
   .b-story { background: #064e3b; color: #a7f3d0; }
   .b-legend { background: linear-gradient(90deg, #b45309, #d97706); color: #fef3c7; }
   .b-weekly { background: #6d28d9; color: #ede9fe; }
-  .b-home { background: linear-gradient(135deg, rgba(14,116,144,0.45), rgba(37,99,235,0.35)); border: 1.5px solid #38bdf8; color: #f0f9ff; font-size: 14.5px; padding: 5px 14px; box-shadow: 0 0 10px rgba(56,189,248,0.22); letter-spacing: 0.3px; }
-  .b-home .cnt-num { font-size: 18px; color: #fde047; font-weight: 900; margin: 0 2px; }
   .b-normal { background: #334155; color: #cbd5e1; }
-  /* 家園放置表：一個工種一行（工種｜放置｜所需技能｜推薦奇波） */
-  .hp { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px 8px; }
-  .hp-title { margin: 0 0 10px; font-size: 22px; color: #f8fafc; }
-  .hp-rules { margin: 0 0 14px; padding-left: 20px; font-size: 15px; line-height: 1.8; color: #f1f5f9; }
-  .hp-rules b { color: #fde047; }
-  .hp { padding-bottom: 20px; }
-  .hp-list { display: flex; flex-direction: column; gap: 14px; }
-  .hp-card { display: flex; gap: 20px; align-items: center; border: 2px solid var(--jc); border-radius: 14px; padding: 14px 18px; background: linear-gradient(90deg, rgba(15,23,42,0.85), rgba(15,23,42,0.55)); box-shadow: inset 4px 0 0 var(--jc); }
-  .hp-kibos { display: flex; gap: 12px; flex-shrink: 0; width: 324px; }
-  .hp-kb { width: 100px; text-align: center; }
-  .hp-kb img, .hp-kb .ph { width: 96px; height: 96px; display: block; margin: 0 auto; border-radius: 12px; border: 2px solid var(--jc); background: #0f172a; }
-  .hp-kb .ph { display: flex; align-items: center; justify-content: center; font-size: 36px; color: var(--jc); border-style: dashed; }
-  .hp-kb b { display: block; margin-top: 6px; font-size: 15.5px; color: #f8fafc; }
-  .hp-kb span { display: block; font-size: 13px; color: #e2e8f0; }
-  .hp-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-  .hp-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .hp-head img { width: 36px; height: 36px; }
-  .hp-name { font-size: 21px; color: #f8fafc; }
-  .hp-cnt { background: var(--jc); color: #0f172a; font-weight: 900; font-size: 16px; border-radius: 8px; padding: 0 10px; line-height: 30px; }
-  .hp-cnt b { font-size: 21px; }
-  .hp-extra { font-size: 14px; color: #f1f5f9; }
-  .hp-off { font-size: 13.5px; font-weight: bold; color: #1c1917; background: #fb923c; border-radius: 999px; padding: 2px 10px; }
-  .hp-skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  @media (max-width: 1100px) { .hp-skills { grid-template-columns: 1fr; } }
-  .hp-sk { display: flex; gap: 12px; align-items: center; border: 2px solid var(--lc); border-radius: 10px; padding: 9px 12px; background: rgba(15,23,42,0.75); }
-  .hp-sk .sk-badge { width: 44px; height: 50px; }
-  .hp-sk .sk-badge img { width: 24px; height: 24px; position: relative; }
-  .hp-sk .sk-badge b { right: 7px; bottom: 8px; font-size: 10.5px; }
-  .hp-sk-body { min-width: 0; }
-  .hp-sk-body small { display: block; font-size: 12.5px; font-weight: bold; color: var(--lc); }
-  .hp-sk-name { font-size: 16.5px; font-weight: bold; color: #f8fafc; }
-  .hp-sk-desc { font-size: 14px; line-height: 1.55; color: #f1f5f9; }
-  .hp-sk-vals { font-size: 13px; color: #e2e8f0; margin-top: 2px; }
-  .hp-sk-vals i { font-style: normal; font-weight: bold; }
-  @media (max-width: 760px) {
-    .hp-card { flex-direction: column; align-items: stretch; padding: 12px; }
-    .hp-kibos { width: auto; flex-wrap: wrap; justify-content: center; order: 2; }
+  /* 家園放置（版面照 50 等家園配置圖） */
+  .hm { display: flex; flex-direction: column; gap: 18px; font-size: 15px; line-height: 1.55; color: #ffffff; font-weight: bold; }   /* 原配置圖全部是粗體 */
+  .hm-box { background: #131c2e; border: 2px solid; border-radius: 16px; padding: 16px 20px; min-width: 0; }
+  .hm-box h3 { margin: 0 0 8px; font-size: 21px; }
+  .hm-top { background: #162032; border: 3px solid #38bdf8; padding: 14px 24px; }
+  .hm-top h2 { margin: 0; font-size: 26px; color: #ffffff; }
+  .hm-top p { margin: 4px 0 0; font-size: 15.5px; color: #e0f2fe; }
+  .hm-note { margin: 0 0 12px; font-size: 14.5px; color: #fef08a; }
+  .hm-jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .hm-job { background: #1e293b; border: 2px solid; border-radius: 14px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .hm-job-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hm-job-head img { width: 30px; height: 30px; }
+  .hm-job-head > b { font-size: 21px; color: #ffffff; }
+  .hm-cnt { color: #0b1120; font-weight: 900; font-size: 17px; border-radius: 8px; padding: 0 10px; line-height: 28px; }
+  .hm-off { font-size: 13px; font-weight: bold; color: #ffffff; background: #4c1d95; border: 2px solid #c084fc; border-radius: 6px; padding: 1px 10px; }
+  .hm-job-body { display: grid; grid-template-columns: minmax(118px, 0.55fr) 1fr; gap: 10px; flex: 1; }
+  .hm-kibos { background: #0f172a; border: 1px solid #475569; border-radius: 12px; padding: 8px 6px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .hm-kb { flex: 1; min-width: 0; text-align: center; }
+  .hm-kb img { width: 100%; max-width: 92px; aspect-ratio: 1; object-fit: contain; display: block; margin: 0 auto; }
+  .hm-kibos.n1 .hm-kb img { max-width: 120px; }
+  .hm-kb b { display: block; font-size: 14px; color: #ffffff; }
+  .hm-kibos-none { flex-direction: column; border-width: 2px; font-size: 14px; }
+  .hm-kibos-none img { width: 64px; height: 64px; }
+  .hm-skills { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .hm-sk { display: flex; gap: 8px; align-items: center; border: 2px solid; border-radius: 12px; padding: 7px 9px; }
+  .hm-sk > img { width: 38px; height: 38px; flex-shrink: 0; object-fit: contain; }
+  .hm-sk-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .hm-sk-top b { font-size: 15px; color: #ffffff; }
+  .hm-tag { color: #0b1120; font-size: 12.5px; font-weight: bold; border-radius: 6px; padding: 0 6px; line-height: 20px; }
+  .hm-sk-desc { font-size: 13.5px; color: #f1f5f9; margin-top: 2px; }
+  .hm-pick { margin: auto 0 0; font-size: 14px; color: #ffffff; }
+  .hm-ranch { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; }
+  .hm-ranch-left { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .hm-sub { background: #1e293b; border: 2px solid #64748b; border-radius: 14px; padding: 10px 16px; min-width: 0; }
+  .hm-sub-title { display: block; font-size: 16.5px; margin-bottom: 6px; }
+  .hm-bar { display: grid; grid-template-columns: 60px 1fr; align-items: center; gap: 10px; margin: 6px 0; font-size: 16px; font-weight: bold; }
+  .hm-track { height: 32px; }
+  .hm-fill { height: 100%; box-sizing: border-box; border: 2px solid; border-radius: 10px; display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; font-size: 15px; white-space: nowrap; }
+  .hm-tips { margin: 0; padding-left: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 18px; font-size: 14px; color: #ffffff; }
+  .hm-ranch-right { min-width: 0; }
+  .hm-pets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .hm-pet { background: #1e293b; border: 2px solid #eab308; border-radius: 14px; padding: 10px 8px; text-align: center; }
+  .hm-pet-img { background: #0f172a; border: 2px solid #64748b; border-radius: 12px; padding: 4px; }
+  .hm-pet-img img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; }
+  .hm-pet b { display: block; margin-top: 6px; font-size: 17px; color: #ffffff; }
+  .hm-pet span { font-size: 13.5px; color: #fef08a; }
+  .hm-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .hm-farm { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hm-farm .hm-sub { border-width: 1px; }
+  .hm-lines { margin: 0; padding: 0; list-style: none; font-size: 14.5px; color: #ffffff; line-height: 2; }
+  .hm-tiers { display: flex; flex-direction: column; gap: 8px; }
+  /* 顏色寫在 JS 的實心標籤（--hc）：深色版＝彩色底深字；明亮版＝同色系淡底＋加深的同色字 */
+  .hm-cnt, .hm-tag, .hm-tier b { background: var(--hc); }
+  html[data-theme="light"] .hm-cnt, html[data-theme="light"] .hm-tag, html[data-theme="light"] .hm-tier b { background: color-mix(in srgb, var(--hc) 20%, white); color: color-mix(in srgb, var(--hc) 55%, black); }
+  .hm-tier { display: grid; grid-template-columns: 82px 1fr; gap: 12px; align-items: center; background: #1e293b; border: 2px solid; border-radius: 10px; padding: 7px 10px; font-size: 14.5px; color: #ffffff; }
+  .hm-tier b { color: #0b1120; text-align: center; border-radius: 8px; padding: 4px 0; font-size: 14.5px; }
+  @media (max-width: 1180px) { .hm-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hm-ranch, .hm-row2 { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) {
+    .hm-jobs, .hm-farm, .hm-tips { grid-template-columns: 1fr; }
+    .hm-pets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hm-box { padding: 12px; } .hm-top h2 { font-size: 20px; } .hm-box h3 { font-size: 18px; }
   }
-  .home-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
-  .home-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(51,65,85,0.75); flex-wrap: wrap; }
-  .home-icon { width: 38px; height: 38px; object-fit: contain; display: block; }
-  .home-title { font-size: 19px; font-weight: bold; color: #f8fafc; letter-spacing: 0.5px; }
-  .home-head .b-home { margin-left: auto; }
-  .home-pick { font-size: 14px; line-height: 1.65; color: #e2e8f0; background: rgba(15,23,42,0.55); border-left: 3px solid #38bdf8; border-radius: 0 8px 8px 0; padding: 9px 13px; }
-  .home-sec-title { font-size: 14.5px; font-weight: bold; color: #f1f5f9; letter-spacing: 0.4px; margin-bottom: 9px; }
-  .home-skills { display: flex; flex-direction: column; gap: 10px; }
-  .skill-card { background: rgba(15,23,42,0.52); border: 1px solid rgba(51,65,85,0.85); border-radius: 10px; padding: 10px 13px; display: flex; align-items: center; gap: 12px; }
-  .skill-card img { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; border-radius: 8px; background: rgba(30,41,59,0.8); padding: 4px; border: 1px solid rgba(148,163,184,0.25); }
-  .skill-card .sk-body { min-width: 0; flex: 1; }
-  .skill-card .sk-label { font-size: 15.5px; font-weight: bold; color: #fde68a; margin-bottom: 3px; }
-  .skill-card .sk-desc { font-size: 14.5px; line-height: 1.6; color: #f1f5f9; }
-  /* 家園技能等級色：Lv1 藍、Lv2 紫、Lv3 金（對照遊戲截圖） */
-  .skill-card.lv1 { --lc: #60a5fa; --lbg: rgba(30,58,138,0.40); }
-  .skill-card.lv2 { --lc: #c084fc; --lbg: rgba(88,28,135,0.40); }
-  .skill-card.lv3 { --lc: #facc15; --lbg: rgba(113,63,18,0.42); }
-  .skill-card[class*="lv"] { border: 1.5px solid var(--lc); background: linear-gradient(135deg, var(--lbg), rgba(15,23,42,0.6)); }
-  .skill-card .sk-label { color: var(--lc, #fde68a); }
-  .sk-badge { position: relative; width: 52px; height: 58px; flex-shrink: 0; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--lc); display: flex; align-items: center; justify-content: center; }
-  .sk-badge::before { content: ""; position: absolute; inset: 3px; clip-path: inherit; background: #1e293b; }
-  .skill-card .sk-badge img { position: relative; width: 30px; height: 30px; padding: 0; border: 0; background: none; border-radius: 0; }
-  .sk-badge b { position: absolute; right: 9px; bottom: 9px; font: 900 12px/1 "Times New Roman", serif; color: var(--lc); }
-  .sk-tag { display: inline-block; font-size: 12.5px; font-weight: bold; padding: 1px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; background: var(--lc); color: #0f172a; }
-  .sk-tag.alt { background: #e2e8f0; }
-  .sk-lvs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-  .sk-lvs span { font-size: 13.5px; font-weight: bold; padding: 1px 8px; border-radius: 6px; border: 1.5px solid; background: rgba(15,23,42,0.7); }
-  .sk-lvs span.on { color: #0f172a !important; }
-  .off-duty { background: rgba(124,45,18,0.45); border: 1.5px solid #fb923c; border-radius: 8px; padding: 7px 12px; font-size: 14.5px; color: #ffedd5; }
-  .off-duty b { color: #fdba74; }
-  .b-off { background: #ea580c; color: #fff; font-size: 13.5px; font-weight: bold; padding: 4px 10px; }
-  .hk-row { display: flex; align-items: center; gap: 14px; border: 1.5px solid #38bdf8; border-radius: 10px; padding: 8px 13px; background: rgba(12,74,110,0.28); cursor: pointer; transition: .15s; }
-  .hk-row:hover { background: rgba(12,74,110,0.5); }
-  .hk-row img { width: 64px; height: 64px; flex-shrink: 0; border-radius: 10px; }
-  .hk-main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 5px; }
-  .hk-name { font-size: 16px; font-weight: bold; color: #f8fafc; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .hk-num { font-size: 13.5px; font-weight: normal; color: #e2e8f0; }
-  .hk-name .elems { display: inline-flex; gap: 4px; }
-  .hk-has { font-size: 14px; color: #f1f5f9; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .hk-has span { background: rgba(56,189,248,0.18); border: 1px solid #38bdf8; border-radius: 6px; padding: 0 7px; color: #e0f2fe; }
-  .hk-more { font-size: 14px; color: #7dd3fc; font-weight: bold; white-space: nowrap; }
-  .hk-empty { font-size: 14.5px; color: #fdba74; border: 1.5px dashed #fb923c; border-radius: 10px; padding: 10px 13px; }
-  .home-grid-title { font-size: 20px; font-weight: bold; color: #f8fafc; margin: 4px 0 12px; }
-  .home-rules { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; background: rgba(15,23,42,0.6); border: 1.5px solid #38bdf8; border-radius: 10px; padding: 10px 14px; font-size: 15px; font-weight: normal; color: #f1f5f9; line-height: 1.6; }
-  .home-rules b { color: #fde047; }
-  .home-grid-title small { display: block; font-size: 14.5px; font-weight: normal; color: #e2e8f0; margin-top: 4px; }
-  .home-kibo-wrap { padding-top: 10px; border-top: 1px dashed rgba(51,65,85,0.85); }
-  .home-kibo-wrap .kibo .num { color: #e2e8f0; font-size: 12.5px; }
-  /* 家園畢業總覽（網頁原生文字，任何 DPI 都清晰） */
-  .hov { background: var(--card); border: 1px solid rgba(56,189,248,0.5); border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 18px; color: #f8fafc; font-size: 15px; line-height: 1.65; }
-  .hov h2 { margin: 0; font-size: 22px; color: #f8fafc; }
-  .hov h3 { margin: 0 0 10px; font-size: 18px; }
-  .hov-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .hov-sub { margin: 4px 0 0; font-size: 15px; color: #e2e8f0; }
-  .hov-dl { font-size: 14px; white-space: nowrap; text-decoration: none; }
-  .hov-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; }
-  .hov-step { display: flex; align-items: center; gap: 10px; border: 1.5px solid; border-radius: 10px; padding: 9px 12px; background: rgba(15,23,42,0.55); }
-  .hov-step img { width: 36px; height: 36px; flex-shrink: 0; }
-  .hov-step b { display: block; font-size: 16px; }
-  .hov-step span { font-size: 14px; color: #f1f5f9; }
-  .hov-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; align-items: start; }
-  .hov-box { border: 1.5px solid; border-radius: 12px; padding: 14px 16px; background: rgba(15,23,42,0.45); }
-  .hov-note { margin: 0 0 12px; font-size: 14.5px; color: #f1f5f9; }
-  .hov-bars { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-  .hov-bar { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 10px; font-size: 15px; font-weight: bold; }
-  .hov-bar .track { position: relative; height: 28px; }
-  .hov-bar .fill { height: 100%; border-radius: 7px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 14.5px; font-weight: bold; color: #fff; white-space: nowrap; }
-  .hov-ranch-kibos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 12px; }
-  .hov-rk { text-align: center; border: 1.5px solid #f59e0b; border-radius: 10px; padding: 8px 4px; background: rgba(15,23,42,0.6); }
-  .hov-rk img { width: 72px; height: 72px; display: block; margin: 0 auto 4px; border-radius: 8px; }
-  .hov-rk b { display: block; font-size: 14.5px; }
-  .hov-rk span { font-size: 13px; color: #fde68a; }
-  .hov ul { margin: 0; padding-left: 20px; }
-  .hov li { margin: 3px 0; font-size: 14.5px; }
-  .hov li strong { color: #fde047; }
-  .hov-sub2 { font-size: 15.5px; font-weight: bold; margin: 0 0 6px; }
-  .hov-tiers { display: flex; flex-direction: column; gap: 7px; }
-  .hov-tier { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: center; border: 1.5px solid; border-radius: 9px; padding: 7px 10px; background: rgba(15,23,42,0.6); font-size: 14.5px; }
-  .hov-tier b { text-align: center; border-radius: 6px; padding: 3px 0; font-size: 14.5px; }
-  @media (max-width: 540px) { .hov { padding: 14px 12px; } .hov h2 { font-size: 19px; } .hov-ranch-kibos { grid-template-columns: repeat(2, 1fr); } }
   .elem-page { display: flex; flex-direction: column; gap: 18px; }
   .elem-top-grid { display: grid; grid-template-columns: minmax(320px, 1.15fr) minmax(280px, 0.85fr); gap: 16px; }
   @media (max-width: 820px) { .elem-top-grid { grid-template-columns: 1fr; } }
@@ -668,27 +622,121 @@ html_template = """<!DOCTYPE html>
   .tm-step-tbl { width: 100%; border-collapse: collapse; font-size: 14.2px; color: #f8fafc; }
   .tm-step-tbl th, .tm-step-tbl td { padding: 8px 10px; border-bottom: 1px solid rgba(148,163,184,0.15); text-align: left; vertical-align: top; }
   .tm-step-tbl th { background: rgba(15,23,42,0.88); color: #e2e8f0; font-size: 13.5px; white-space: nowrap; }
-  .home-banner { width: 100%; max-width: none; margin: 0 auto 18px; background: var(--card); border: 1px solid rgba(56,189,248,0.45); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; }
-  .home-banner-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .home-banner-head h2 { margin: 0; font-size: 18px; color: #f8fafc; }
-  .home-banner-img { width: 100%; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(71,85,105,0.8); display: block; cursor: zoom-in; }
   .to-top { position: fixed; right: 18px; bottom: 28px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(56,189,248,0.55); background: rgba(30,41,59,0.55); color: #e0f2fe; font-size: 20px; line-height: 1; cursor: pointer; z-index: 50; backdrop-filter: blur(4px); box-shadow: 0 4px 14px rgba(0,0,0,0.35); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s, background .15s; }
   .to-top.show { opacity: 1; visibility: visible; transform: none; }
   .to-top:hover { background: rgba(56,189,248,0.35); }
   @media (max-width: 600px) { .to-top { right: 12px; bottom: 18px; width: 42px; height: 42px; } }
+
+  /* 亮暗切換按鈕：固定在畫面右上角 */
+  .theme-toggle { margin-left: auto; flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--gold); cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,0.3); transition: border-color .15s, transform .15s; }
+  .theme-toggle:hover { border-color: var(--accent); transform: scale(1.06); }
+  .theme-toggle svg { width: 22px; height: 22px; }
+  .theme-toggle .ic-moon { display: none; }
+  html[data-theme="light"] .theme-toggle .ic-sun { display: none; }
+  html[data-theme="light"] .theme-toggle .ic-moon { display: block; }
+
+  /* 角色圖鑑、靈子圖鑑 */
+  .cx-bar { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+  .cx-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .cx-row > .cx-lbl { font-size: 13px; color: var(--muted); font-weight: 700; min-width: 52px; }
+  .cx-row .btn { padding: 5px 11px; font-size: 13px; display: inline-flex; align-items: center; gap: 5px; }
+  .cx-row .btn img { width: 17px; height: 17px; border-radius: 50%; }
+  .cx-row .btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .cx-search { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; width: 220px; }
+  .cx-count { font-size: 13px; color: var(--muted); margin: 0 0 10px 2px; }
+  .cx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .cx-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s; display: flex; flex-direction: column; }
+  .cx-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
+  .cx-card .cx-img { position: relative; aspect-ratio: 1 / 1; background: linear-gradient(180deg, var(--card2), var(--card)); display: flex; align-items: center; justify-content: center; }
+  .cx-card .cx-img img.pic { width: 100%; height: 100%; object-fit: cover; }
+  .cx-card.r5 .cx-img { background: linear-gradient(180deg, rgba(245,158,11,0.28), var(--card)); }
+  .cx-card.r4 .cx-img { background: linear-gradient(180deg, rgba(168,85,247,0.26), var(--card)); }
+  .cx-card.r3 .cx-img { background: linear-gradient(180deg, rgba(59,130,246,0.24), var(--card)); }
+  .cx-elems { position: absolute; top: 6px; left: 6px; display: flex; flex-direction: column; gap: 3px; }
+  .cx-elems img { width: 22px; height: 22px; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,0.45); }
+  .cx-rar { position: absolute; top: 6px; right: 6px; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 6px; letter-spacing: .5px; }
+  .cx-rar.r5 { background: #b45309; color: #fef3c7; }
+  .cx-rar.r4 { background: #7e22ce; color: #f3e8ff; }
+  .cx-rar.r3 { background: #1d4ed8; color: #dbeafe; }
+  .cx-lim { position: absolute; top: 6px; left: 6px; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 6px; background: #dc2626; color: #fef2f2; }
+  .cx-group { grid-column: 1 / -1; font-size: 16px; font-weight: 800; padding-left: 10px; border-left: 4px solid var(--gold); margin-top: 6px; }
+  .cx-info { padding: 8px 10px 10px; text-align: center; }
+  .cx-name { font-weight: bold; font-size: 15px; }
+  .cx-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .cx-stars { color: var(--gold); font-size: 12px; letter-spacing: 1px; }
+
+  .modal-box.cx-modal { max-width: 980px; width: 96vw; }
+  .cx-head { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 14px; }
+  .cx-head-img { flex: 0 0 auto; width: 220px; border-radius: 12px; overflow: hidden; background: linear-gradient(180deg, var(--card2), var(--bg)); border: 1px solid var(--border); }
+  .cx-head-img img { width: 100%; display: block; }
+  .cx-head-main { flex: 1 1 320px; min-width: 0; }
+  .cx-title { font-size: 26px; font-weight: 900; margin: 2px 0 6px; }
+  .cx-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .cx-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--card2); border: 1px solid var(--border); }
+  .cx-tag img { width: 16px; height: 16px; border-radius: 50%; }
+  .cx-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .cx-fact { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; }
+  .cx-fact .k { font-size: 11.5px; color: var(--muted); }
+  .cx-fact .v { font-size: 14px; font-weight: 700; margin-top: 2px; }
+  .cx-intro { font-size: 14px; line-height: 1.75; color: var(--text); opacity: .9; }
+  .cx-sec { font-size: 16px; font-weight: 800; margin: 18px 0 8px; padding-left: 10px; border-left: 4px solid var(--gold); }
+  /* 技能分頁：一次看一個技能，等級按鈕就在說明正上方，切換都不用捲動 */
+  .cx-sk-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 8px; }
+  .cx-sk-tab { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; font: inherit; text-align: left; }
+  .cx-sk-tab small { font-size: 11.5px; font-weight: 800; color: var(--gold); }
+  .cx-sk-tab b { font-size: 14px; }
+  .cx-sk-tab.active { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); background: rgba(245,158,11,0.12); }
+  .cx-lv { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+  .cx-lv > span { font-weight: 800; font-size: 13.5px; margin-right: 4px; }
+  .cx-lv .btn { min-width: 40px; padding: 3px 0; justify-content: center; font-size: 13px; }
+  .cx-lv .btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+  .cx-soul-lv input[type=range] { flex: 1 1 160px; accent-color: var(--gold); }
+  .cx-soul-lv b { min-width: 56px; text-align: right; color: var(--gold); }
+  .cx-skill { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .cx-skill-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .cx-skill-type { font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 6px; background: rgba(245,158,11,0.16); color: var(--gold); border: 1px solid rgba(245,158,11,0.35); }
+  .cx-skill-name { font-size: 16px; font-weight: 800; }
+  .cx-skill-meta { margin-left: auto; font-size: 12px; color: var(--muted); }
+  .cx-desc { font-size: 13.5px; line-height: 1.8; }
+  .cx-desc b.num { color: var(--gold); }
+  .cx-flavor { font-size: 12.5px; color: var(--muted); font-style: italic; margin-top: 6px; }
+  .cx-grade { display: flex; gap: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+  .cx-grade .no { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: rgba(245,158,11,0.16); color: var(--gold); font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .cx-grade .t { font-weight: 800; margin-bottom: 3px; }
+  .cx-grade .d { font-size: 13.5px; line-height: 1.7; white-space: pre-line; }
+  .cx-stat-tbl { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 6px; }
+  .cx-stat-tbl th, .cx-stat-tbl td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  .cx-stat-tbl th { color: var(--muted); font-size: 12.5px; font-weight: 700; }
+  .cx-stat-tbl td.n { font-weight: 800; text-align: right; }
+  .cx-stat-tbl th.n { text-align: right; }
+  .cx-star-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .cx-star-btns .btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+  @media (max-width: 600px) { .cx-head-img { width: 100%; max-width: 140px; margin: 0 auto; } .cx-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); } }
 </style>
+<script>
+  // 在畫面繪製前套用上次選的模式，避免閃一下深色；沒選過就是深色
+  document.documentElement.dataset.theme = localStorage.getItem("theme") === "light" ? "light" : "dark";
+</script>
 </head>
 <body>
 <div class="wrap">
   <h1>《藍色星原：旅謠》圖鑑與養成攻略</h1>
 
+  <!-- 分頁列＋奇波搜尋列：捲動時固定在畫面最上方，隨時可以換分頁 -->
+  <div class="top-bar">
   <div class="main-tabs">
     <button class="main-tab active" data-section="pokedex">📖 奇波圖鑑</button>
+    <button class="main-tab" data-section="heroes">🎭 角色圖鑑</button>
+    <button class="main-tab" data-section="souls">🃏 靈子圖鑑</button>
     <button class="main-tab" data-section="teams">👥 角色配隊</button>
     <button class="main-tab" data-section="equip">⚔️ 裝備圖鑑</button>
     <button class="main-tab" data-section="home">🏡 家園放置推薦</button>
-    <a class="main-tab-link" href="map/">🗺️ 互動地圖</a>
     <button class="main-tab" data-section="elem">⚡ 屬性相剋</button>
+    <a class="main-tab-link" href="map/">🗺️ 互動地圖</a>
+    <button class="theme-toggle" id="themeToggle" type="button" title="切換明亮／黑夜模式" aria-label="切換明亮／黑夜模式">
+      <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    </button>
   </div>
 
   <div class="controls" id="controlsBar">
@@ -701,6 +749,7 @@ html_template = """<!DOCTYPE html>
     </div>
     <div class="stats" id="stats"></div>
     <div id="pokedexElemFilters" style="display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-top:2px;align-items:center;"></div>
+  </div>
   </div>
 
   <div class="chain-list" id="list"></div>
@@ -718,6 +767,8 @@ const ELEM_ICONS = __ELEM_ICONS__;
 const HOME_GUIDE = __HOME_GUIDE__;
 const KIBO_SKILLS = __KIBO_SKILLS__;
 const EQUIPMENT = __EQUIPMENT__;
+const HEROES = __HEROES__;
+const SOULS = __SOULS__;
 // 最高同調星數：取 maxStar、starSteps 與詞條解鎖星數的最大值，之後出現更高星的配置也能完整顯示
 (function () {
   const all = [];
@@ -1175,7 +1226,7 @@ function openKiboModal(k) {
 }
 
 document.getElementById("kiboModal").onclick = (e) => {
-  if (e.target.id === "kiboModal") e.target.classList.add("hidden");
+  if (e.target.id === "kiboModal") closeCxModal();  // 同時拿掉角色／靈子彈窗的寬版樣式
 };
 
 const KIBO_BY_NAME = {};
@@ -1628,7 +1679,7 @@ function renderTeamsPage(list) {
     rankBox.querySelectorAll("[data-jump-team]").forEach(tr => {
       tr.onclick = () => {
         const el = document.getElementById(tr.dataset.jumpTeam);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - document.querySelector(".main-tabs").getBoundingClientRect().height - 18, behavior: "smooth" });
       };
     });
     list.appendChild(rankBox);
@@ -1899,7 +1950,7 @@ function renderElemPage(list) {
     // Draw subtle base ring
     for (let i = 0; i < 7; i++) {
       const a = pos[RING_ELEMS[i]], b = pos[RING_ELEMS[(i + 1) % 7]];
-      edgesSvg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="rgba(148,163,184,0.16)" stroke-width="1.5" />`;
+      edgesSvg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" style="stroke:rgba(148,163,184,0.16);stroke-width:1.5" />`;
     }
     const drawArrow = (from, to, color, dashed) => {
       const p1 = pos[from], p2 = pos[to];
@@ -1908,14 +1959,14 @@ function renderElemPage(list) {
       const sx = p1.x + (dx / dist) * 30, sy = p1.y + (dy / dist) * 30;
       const ex = p2.x - (dx / dist) * 33, ey = p2.y - (dy / dist) * 33;
       const marker = color === "#22c55e" ? "url(#arrGreen)" : "url(#arrRed)";
-      return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${color}" stroke-width="3" ${dashed ? 'stroke-dasharray="6,4"' : ""} marker-end="${marker}" />`;
+      return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" style="stroke:${color};stroke-width:3" ${dashed ? 'stroke-dasharray="6,4"' : ""} marker-end="${marker}" />`;
     };
     cur.strong.forEach(t => { edgesSvg += drawArrow(selectedElem, t, "#22c55e", false); });
     cur.weak.forEach(s => { edgesSvg += drawArrow(s, selectedElem, "#ef4444", true); });
   } else {
     for (let i = 0; i < 7; i++) {
       const a = pos[RING_ELEMS[i]], b = pos[RING_ELEMS[(i + 1) % 7]];
-      edgesSvg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="rgba(148,163,184,0.14)" stroke-width="1.5" />`;
+      edgesSvg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" style="stroke:rgba(148,163,184,0.14);stroke-width:1.5" />`;
     }
   }
 
@@ -1930,9 +1981,9 @@ function renderElemPage(list) {
     const ic = ELEM_ICONS[e] || "";
     nodesSvg += `
       <g class="elem-node" data-elem="${e}" opacity="${op}">
-        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="26" fill="#1e293b" stroke="${stroke}" stroke-width="${sw}" />
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="26" style="fill:#1e293b;stroke:${stroke};stroke-width:${sw}" />
         ${ic ? `<image href="${ic}" x="${(p.x - 16).toFixed(1)}" y="${(p.y - 19).toFixed(1)}" width="32" height="32" />` : ""}
-        <text x="${p.x.toFixed(1)}" y="${(p.y + 22).toFixed(1)}" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="bold">${e}</text>
+        <text x="${p.x.toFixed(1)}" y="${(p.y + 22).toFixed(1)}" text-anchor="middle" style="fill:#f8fafc" font-size="12" font-weight="bold">${e}</text>
       </g>
     `;
   });
@@ -2005,10 +2056,10 @@ function renderElemPage(list) {
           <svg class="elem-svg" viewBox="0 0 400 370">
             <defs>
               <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e" />
+                <path d="M 0 1 L 10 5 L 0 9 z" style="fill:#22c55e" />
               </marker>
               <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                <path d="M 0 1 L 10 5 L 0 9 z" style="fill:#ef4444" />
               </marker>
             </defs>
             ${edgesSvg}
@@ -2101,6 +2152,101 @@ function save() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify([...owned]));
 }
 
+// ---- 家園放置：照「50 等家園畢業配置圖」的版面，用網頁排版（會跟著明亮／黑夜模式換色）----
+const HOME_ORDER = ["採礦", "照料", "耕種", "元素", "澆水", "伐木", "手工", "燃火", "鍛造"];
+const HOME_JOB_COLOR = { "採礦": "#fbbf24", "照料": "#f472b6", "耕種": "#34d399", "元素": "#c084fc", "澆水": "#22d3ee", "伐木": "#4ade80", "手工": "#a78bfa", "燃火": "#fb923c", "鍛造": "#60a5fa" };
+// 技能等級 → [框線色, 底色, 標籤]
+const HOME_SKILL_LV = { 3: ["#eab308", "#1f1a0a", "金技能"], 2: ["#a855f7", "#1e1030", "紫技能"], 1: ["#38bdf8", "#0c1f33", "備選"] };
+const HOME_RANCH = [["森境鹿", 500209, "靈獸之角 / 軟絨"], ["加杜", 500134, "靈角 / 軟絨 / 醇奶"], ["炎灼角羊", 500039, "高價角絨素材"], ["風翼獅鷲", 500056, "產蛋＋高價素材"]];
+const HOME_TIPS = [
+  "每日看板優先挑「弗利斯城邦」→ 解鎖靈角擺飾、軟絨圍巾",
+  "建築減法：製革/紡織各留1座，煉金台拆掉",
+  "領蛋跳動畫：人在家園外點家園中樞領取，一鍵跳過動畫",
+  "防罷工：千萬不要在家園裡下線（先傳回大地圖）",
+  "清單排序：礦場/林果園/祭壇收起重放，手動加工台會置頂",
+  "牧場內記得派照料奇波提升產出效率",
+];
+const HOME_CROPS = ["T0 金麥(買滿250)：1星做波波餅養全場", "T1 新月薯(馬鈴薯) ＋ 派派種子", "T2 紅茄(100) ＋ 狼椒(100)", "T3 玉米(150) ＋ 高麗菜(每日約30顆)", "• 雲綿/月麻不必種；栗栗花果樹要買", "• 白天丟1星進小屋，睡前丟高星過夜", "• 每週找呱呱買便宜的白糖和鹽備用"];
+const HOME_COOK = ["• 餵食唯一：小份波波餅（金麥養全場）", "• 賣錢①：暖洋洋燉菜（最高性價比）", "• 賣錢②：金麥腿扒千層（與燉菜佔6成）", "• 賣錢③：珍珠薯泥（消耗醇厚的奶）", "• 餘料消化：跑得快/新月燉肉/金麥麵包", "• 加工首選：【金】旋轉小馬音樂盒", "• 避坑彩蛋：璐璐卡愛心藥膳(飽食反降)"];
+const HOME_TIERS = [
+  ["S 必買", "原初水滴、幻彩星結卡(必出特殊)、織造圖譜、追憶絲緒", "#ef4444"],
+  ["A 換滿", "角色好感禮物(好感6送專屬奇波)、星語果、潛能訓練補給", "#f97316"],
+  ["B 依需", "角色/武器養成材料(50等全買約500萬，55等再+200萬)", "#3b82f6"],
+  ["C 餘裕", "奇波蛋(性價比低，有餘裕再買)；珍貴記憶可做滿抽", "#64748b"],
+  ["避 坑", "家園圖騰每種買1個擺著就好！升10級才+2%屬傷極耗幣", "#eab308"],
+];
+
+function homeJobCard(h) {
+  const col = HOME_JOB_COLOR[h.cat];
+  const n = (h.count.match(/\d+/) || [""])[0];
+  const kibos = h.kiboInfo || [];
+  const left = kibos.length
+    ? `<div class="hm-kibos n${Math.min(kibos.length, 3)}">${kibos.slice(0, 3).map(k => `<div class="hm-kb"><img src="assets/home/kibo/tex_icon_pet_${k.id}.png" alt="${k.name}" loading="lazy" /><b>${k.name}</b></div>`).join("")}</div>`
+    : `<div class="hm-kibos hm-kibos-none" style="border-color:${col}"><img src="${h.icon}" alt="" /><span style="color:#fef08a">優先選「${h.cat}」</span><span>等級最高奇波</span></div>`;
+  const skills = h.skills.map(sk => {
+    const [sc, sbg, tag] = HOME_SKILL_LV[Math.min(sk.lv || 3, 3)];
+    return `<div class="hm-sk" style="border-color:${sc};background:${sbg}">
+        <img src="${sk.img || ""}" alt="" loading="lazy" />
+        <div><div class="hm-sk-top"><span class="hm-tag" style="--hc:${sc}">${tag}</span><b>${sk.name}</b></div><div class="hm-sk-desc">${sk.desc || ""}</div></div>
+      </div>`;
+  }).join("");
+  return `<div class="hm-job" style="border-color:${col}">
+      <div class="hm-job-head"><img src="${h.icon}" alt="" /><b>${h.cat}</b><span class="hm-cnt" style="--hc:${col}">×${n}</span>${h.offDuty ? '<span class="hm-off">平時不上場</span>' : ""}</div>
+      <div class="hm-job-body">${left}<div class="hm-skills">${skills}${h.skills.length === 1 ? `<p class="hm-pick">• ${h.pick}</p>` : ""}</div></div>
+    </div>`;
+}
+
+function renderHomePage(list) {
+  const byCat = Object.fromEntries(HOME_GUIDE.map(h => [h.cat, h]));
+  const sec = document.createElement("section");
+  sec.className = "hm";
+  sec.innerHTML = `
+    <div class="hm-box hm-top">
+      <h2>《藍色星原：旅謠》50等家園畢業視覺化配置圖</h2>
+      <p>總計 20 隻打工奇波配置（優先推金技能 Lv3 / 紫技能 Lv2 備選）＋ 牧場防雷鐵則 ＋ 週入 1,000 萬生產線</p>
+    </div>
+    <div class="hm-box" style="border-color:#38bdf8">
+      <h3 style="color:#38bdf8">一、打工奇波工位配置（總計 20 隻｜全部設定「精確派駐」）</h3>
+      <p class="hm-note">• 工種評分 >= 50 即可上場、越高越好 ｜ 工作評分不受等級與進化影響 ｜ 優先選金技能（Lv3 金／Lv2 紫／Lv1 藍）</p>
+      <div class="hm-jobs">${HOME_ORDER.filter(c => byCat[c]).map(c => homeJobCard(byCat[c])).join("")}</div>
+    </div>
+    <div class="hm-box" style="border-color:#f97316">
+      <h3 style="color:#fb923c">二、牧場配置鐵則：絕對不要放「幼年體」！</h3>
+      <div class="hm-ranch">
+        <div class="hm-ranch-left">
+          <div class="hm-sub">
+            <b class="hm-sub-title" style="color:#ffffff">每日單隻產量對比（放錯幼年體直接少掉 1/3 產量！）</b>
+            <div class="hm-bar"><span style="color:#fca5a5">幼年體</span><div class="hm-track"><div class="hm-fill" style="width:66.7%;background:#7f1d1d;border-color:#ef4444;color:#ffffff">80 個/天 (-33%)</div></div></div>
+            <div class="hm-bar"><span style="color:#86efac">成年體</span><div class="hm-track"><div class="hm-fill" style="width:100%;background:#14532d;border-color:#22c55e;color:#ffffff">120 個/天 (推薦)</div></div></div>
+          </div>
+          <div class="hm-sub">
+            <b class="hm-sub-title" style="color:#4ade80">必記操作與防雷技巧</b>
+            <ul class="hm-tips">${HOME_TIPS.map(t => `<li>${t}</li>`).join("")}</ul>
+          </div>
+        </div>
+        <div class="hm-ranch-right">
+          <b class="hm-sub-title" style="color:#fde047">牧場空位首推賺錢主力（強化素材各×3，空位塞這 4 隻）</b>
+          <div class="hm-pets">${HOME_RANCH.map(([nm, id, d]) => `<div class="hm-pet"><div class="hm-pet-img"><img src="assets/home/kibo/tex_icon_pet_${id}.png" alt="${nm}" loading="lazy" /></div><b>${nm}</b><span>${d}</span></div>`).join("")}</div>
+        </div>
+      </div>
+    </div>
+    <div class="hm-row2">
+      <div class="hm-box" style="border-color:#eab308">
+        <h3 style="color:#fde047">三、種田優先級 ＋ 料理「一吃三賣」與加工品變現</h3>
+        <div class="hm-farm">
+          <div class="hm-sub"><b class="hm-sub-title" style="color:#fde047">每日買滿全種（5 主力＋高麗菜）</b><ul class="hm-lines">${HOME_CROPS.map(t => `<li>${t}</li>`).join("")}</ul></div>
+          <div class="hm-sub"><b class="hm-sub-title" style="color:#fbbf24">料理＆加工品（優先高品質，+35%賣）</b><ul class="hm-lines">${HOME_COOK.map(t => `<li>${t}</li>`).join("")}</ul></div>
+        </div>
+      </div>
+      <div class="hm-box" style="border-color:#a855f7">
+        <h3 style="color:#d8b4fe">四、每週家園商店兌換優先級（上限 1,000 萬）</h3>
+        <div class="hm-tiers">${HOME_TIERS.map(([t, d, c]) => `<div class="hm-tier" style="border-color:${c}"><b style="--hc:${c}">${t}</b><span>${d}</span></div>`).join("")}</div>
+      </div>
+    </div>`;
+  list.appendChild(sec);
+  document.getElementById("stats").textContent = "50 等家園畢業配置（總計 20 隻打工奇波）";
+}
+
 function render() {
   const q = document.getElementById("search").value.trim().toLowerCase();
   const list = document.getElementById("list");
@@ -2118,171 +2264,23 @@ function render() {
     return;
   }
 
+  if (section === "heroes") {
+    renderHeroesPage(list);
+    return;
+  }
+
+  if (section === "souls") {
+    renderSoulsPage(list);
+    return;
+  }
+
   if (section === "elem") {
     renderElemPage(list);
     return;
   }
 
   if (section === "home") {
-    const hero = document.createElement("section");
-    hero.className = "home-banner";
-    hero.innerHTML = `
-      <div class="home-banner-head">
-        <h2>🏡 50 等家園畢業視覺化配置圖</h2>
-        <a class="btn" href="assets/home/home_placement_hd.png" target="_blank" rel="noopener">🔍 開啟原圖放大</a>
-      </div>
-      <a href="assets/home/home_placement_hd.png" target="_blank" rel="noopener" style="display:block;width:100%;">
-        <img class="home-banner-img" src="assets/home/home_placement_hd.png" alt="50等家園畢業視覺化配置圖" />
-      </a>
-    `;
-    list.appendChild(hero);
-    document.getElementById("stats").textContent = "50 等家園畢業視覺化配置圖（總計 20 隻，點擊圖片可開原圖放大）";
-    return;
-    const HI = n => `assets/home/icon/tex_icon_hometalentitem_${n}.png`;
-    const KI = id => `assets/home/kibo/tex_icon_pet_${id}.png`;
-    const steps = [
-      ["#4ade80", "type_plant", "① 種田＋牧場", "金麥／新月薯／紅茄｜牧場只放成年體"],
-      ["#facc15", "pengrenguo", "② 加工料理", "小份波波餅餵全場｜燉菜／千層／音樂盒"],
-      ["#f87171", "gongzuotai", "③ 等漲價出售", "依漲幅排序｜專挑 +35% 出貨"],
-      ["#c084fc", "hatch", "④ 商店每週必換", "S：水滴／幻彩／圖譜｜A：好感禮／星語果"],
-    ];
-    const ranch = [["500209", "森境鹿", "靈獸之角／軟絨"], ["500134", "加杜", "靈角／軟絨／醇奶"], ["500039", "炎灼角羊", "高價角絨素材"], ["500056", "風翼獅鷲", "產蛋＋高價素材"]];
-    const tiers = [
-      ["#ef4444", "#fff", "S 必買", "原初水滴、幻彩星結卡（必出特殊）、織造圖譜、追憶絲緒"],
-      ["#f97316", "#fff", "A 換滿", "角色好感禮物（好感 6 送專屬奇波）、星語果、潛能訓練補給"],
-      ["#3b82f6", "#fff", "B 依需", "角色／武器養成材料（50 等全買約 500 萬，55 等再 +200 萬）"],
-      ["#e2e8f0", "#0f172a", "C 餘裕", "奇波蛋（性價比低，有餘裕再買）；珍貴記憶可做滿抽"],
-      ["#facc15", "#1c1917", "避坑", "家園圖騰每種買 1 個擺著就好！升到 10 級才 +2% 屬傷，極耗幣"],
-    ];
-    const banner = document.createElement("section");
-    banner.className = "hov";
-    banner.innerHTML = `
-      <div class="hov-head">
-        <div>
-          <h2>🏡 牧場・種田・商店（50 等家園畢業）</h2>
-          <p class="hov-sub">牧場防雷鐵則＋種田料理＋每週 1,000 萬家園幣生產線</p>
-        </div>
-        <a class="btn hov-dl" href="assets/home/home_placement_hd.png" target="_blank" rel="noopener">🖼 整張放置圖（PNG 2400×1620）</a>
-      </div>
-      <div class="hov-flow">
-        ${steps.map(([c, ic, t, d]) => `<div class="hov-step" style="border-color:${c}"><img src="${HI(ic)}" alt="" /><div><b style="color:${c}">${t}</b><span>${d}</span></div></div>`).join("")}
-      </div>
-      <div class="hov-cols">
-        <div class="hov-box" style="border-color:#f97316">
-          <h3 style="color:#fdba74">二、牧場鐵則：別放幼年體！</h3>
-          <p class="hov-sub2">每日單隻產量（放錯直接少掉 1/3）</p>
-          <div class="hov-bars">
-            <div class="hov-bar"><span style="color:#fca5a5">幼年體</span><div class="track"><div class="fill" style="width:66.7%;background:#b91c1c">80 個／天（−33%）</div></div></div>
-            <div class="hov-bar"><span style="color:#86efac">成年體</span><div class="track"><div class="fill" style="width:100%;background:#15803d">120 個／天（推薦）</div></div></div>
-          </div>
-          <p class="hov-note">同產出奇波可互換，一律優先放「成長階段最高」的個體。</p>
-          <p class="hov-sub2" style="color:#fde68a">空位首推賺錢主力（強化素材各放 3 隻，剩下的空位放這 4 隻）</p>
-          <div class="hov-ranch-kibos">
-            ${ranch.map(([id, nm, d]) => `<div class="hov-rk"><img src="${KI(id)}" alt="${nm}" /><b>${nm}</b><span>${d}</span></div>`).join("")}
-          </div>
-          <p class="hov-sub2" style="color:#86efac">必記操作與防雷技巧</p>
-          <ul>
-            <li>每日看板優先挑<strong>弗利斯城邦</strong>，早點解鎖靈角擺飾、軟絨圍巾</li>
-            <li>建築減法：製革鋪、紡織鋪各留 1 座最高階；煉金台直接拆掉</li>
-            <li>清單排序：礦場／林果園／祭壇收起再重放，手動加工台就會排到最上面</li>
-            <li>領蛋跳動畫：人在家園外，從大地圖點「家園中樞」領取</li>
-            <li>防罷工：<strong>千萬不要在家園裡下線</strong>，下線前先傳回大地圖</li>
-            <li>刷異色：等磨粉時騎坐騎傳送全圖（100 m 偵測，切角色可刷新）</li>
-          </ul>
-        </div>
-        <div class="hov-box" style="border-color:#facc15">
-          <h3 style="color:#fde047">三、種田優先級＋料理「一吃三賣」</h3>
-          <p class="hov-sub2">每日買滿全種（5 主力＋高麗菜）</p>
-          <ul>
-            <li><strong>T0</strong> 金麥（買滿 250）：1 星做波波餅養全場</li>
-            <li><strong>T1</strong> 新月薯（馬鈴薯）＋派派種子</li>
-            <li><strong>T2</strong> 紅茄（100）＋狼椒（100）</li>
-            <li><strong>T3</strong> 玉米（150）＋高麗菜（每日約 30 顆）</li>
-            <li>雲綿、月麻不必種；栗栗花小鋪的果樹種子要買</li>
-            <li>白天丟 1 星進小屋，睡前丟高星過夜；每週找呱呱買便宜白糖和鹽</li>
-          </ul>
-          <p class="hov-sub2" style="margin-top:12px">料理＆加工品（勾選優先高品質，等 +35% 再賣）</p>
-          <ul>
-            <li>餵食唯一：<strong>小份波波餅</strong>（只用金麥）</li>
-            <li>賣錢 ①：<strong>暖洋洋燉菜</strong>（性價比最高）</li>
-            <li>賣錢 ②：<strong>金麥腿扒千層</strong>（與燉菜合佔 6 成收入）</li>
-            <li>賣錢 ③：<strong>珍珠薯泥</strong>（消耗醇厚的奶）</li>
-            <li>餘料消化：跑得快、新月燉肉、金麥麵包</li>
-            <li>加工首選：【金】旋轉小馬音樂盒</li>
-            <li>避坑：璐璐卡愛心藥膳（飽食度反而變低）</li>
-          </ul>
-        </div>
-      </div>
-        <div class="hov-box" style="border-color:#a855f7">
-          <h3 style="color:#d8b4fe">四、每週家園商店兌換優先級（上限 1,000 萬）</h3>
-          <div class="hov-tiers">
-            ${tiers.map(([c, fg, t, d]) => `<div class="hov-tier" style="border-color:${c}"><b style="background:${c};color:${fg}">${t}</b><span>${d}</span></div>`).join("")}
-          </div>
-        </div>
-    `;
-    const LV_COLOR = { 1: "#60a5fa", 2: "#c084fc", 3: "#facc15" };
-    const LV_NAME = { 1: "藍", 2: "紫", 3: "金" };
-    const ROMAN = { 1: "I", 2: "II", 3: "III" };
-    const sec = document.createElement("section");
-    sec.className = "hp";
-    const JOB_COLOR = { "燃火": "#fb7185", "伐木": "#a3e635", "耕種": "#4ade80", "採礦": "#facc15", "鍛造": "#fb923c", "手工": "#c084fc", "元素": "#2dd4bf", "澆水": "#38bdf8", "照料": "#f472b6" };
-    let shown = 0;
-    const rows = HOME_GUIDE.map(h => {
-      const hay = (h.cat + " " + h.count + " " + h.pick + " " + h.skills.map(s => s.name + " " + s.desc).join(" ") + " " + h.kibos.join(" ")).toLowerCase();
-      if (q && !hay.includes(q)) return "";
-      shown++;
-      const jc = JOB_COLOR[h.cat] || "#38bdf8";
-      const n = (h.count.match(/\d+/) || [""])[0];
-      const extra = (h.count.match(/（(.*)）/) || ["", ""])[1];
-      const skills = h.skills.map(s => {
-        const lv = s.lv || 3;
-        const alt = s.name.includes("備選");
-        const name = s.name.replace(/（(優先|備選)）/, "");
-        const vals = (s.lvVals || []).map((v, i) => `<i style="color:${LV_COLOR[i + 1]}">${v}</i>`).join(" / ");
-        return `
-          <div class="hp-sk" style="--lc:${LV_COLOR[lv]}">
-            <div class="sk-badge"><img src="assets/home/icon/tex_icon_hometalentitem_hire_type_${s.tp || 1}_big.png" alt="" /><b>${ROMAN[lv]}</b></div>
-            <div class="hp-sk-body">
-              <small>${LV_NAME[lv]}色技能 Lv${lv}${alt ? "・備選" : ""}</small>
-              <div class="hp-sk-name">${name}</div>
-              <div class="hp-sk-desc">${s.desc || ""}</div>
-              ${vals ? `<div class="hp-sk-vals">Lv1～3：${vals}</div>` : ""}
-            </div>
-          </div>`;
-      }).join("");
-      const kibos = (h.kiboInfo || []).map(ki => {
-        const k = KIBO_BY_NAME[ki.name];
-        if (!k) return "";
-        return `<div class="hp-kb"><img src="assets/home/kibo/tex_icon_pet_${ki.id}.png" alt="${k.name}" loading="lazy" /><b>${k.name}</b><span>${k.stage}</span></div>`;
-      }).join("") || '<div class="hp-kb hp-todo"><div class="ph">？</div><b>推薦待補</b></div>';
-      return `
-        <div class="hp-card" style="--jc:${jc}">
-          <div class="hp-kibos">${kibos}</div>
-          <div class="hp-main">
-            <div class="hp-head">
-              <img src="${h.icon}" alt="" />
-              <b class="hp-name">${h.cat}</b>
-              <span class="hp-cnt">×<b>${n}</b></span>
-              ${extra ? `<span class="hp-extra">${extra}</span>` : ""}
-              ${h.offDuty ? '<span class="hp-off">平時不上場</span>' : ""}
-            </div>
-            <div class="hp-skills">${skills}</div>
-          </div>
-        </div>`;
-    }).join("");
-    sec.innerHTML = `
-      <h2 class="hp-title">🐾 一、家園放置（共 20 隻）</h2>
-      <ul class="hp-rules">
-        <li>全部設定<b>「精確派駐」</b>。</li>
-        <li>工種評分 <b>≥ 50</b> 就能上場，<b>評分越高越好</b>；工作評分不受等級、進化影響。</li>
-        <li>技能顏色＝技能等級：<b style="color:#60a5fa">藍 Lv1</b>、<b style="color:#c084fc">紫 Lv2</b>、<b style="color:#facc15">金 Lv3</b>。同一技能優先放金色的個體。</li>
-        <li>標<b style="color:#fb923c">平時不上場</b>的工種：加工時先不派駐，做完、領取前再派駐（省飽食度）。</li>
-      </ul>
-      <div class="hp-list">${rows}</div>`;
-    list.appendChild(sec);
-    banner.style.marginTop = "22px";
-    list.appendChild(banner);
-    document.getElementById("stats").textContent = `家園放置推薦：共 ${shown} / ${HOME_GUIDE.length} 種工作類別（總計建議放置 20 隻，其中燃火／手工／鍛造 4 隻平時不上場）`;
+    renderHomePage(list);
     return;
   }
 
@@ -2453,6 +2451,226 @@ function render() {
   document.getElementById("stats").textContent = `共 ${totalKibos} 隻奇波`;
 }
 
+// ===== 角色圖鑑、靈子圖鑑（資料來自遊戲設定表） =====
+const ELEM_NAME = { 1: "火", 2: "風", 3: "地", 4: "木", 5: "冰", 6: "水", 7: "雷", 8: "光", 9: "暗" };
+const PROFS = ["爆發", "破壞", "猛攻", "增幅", "賦予"];
+const SOUL_RANK = { 5: "SSR", 4: "SR", 3: "R" };
+const elemImg = id => ELEM_ICONS[ELEM_NAME[id]] ? `<img src="${ELEM_ICONS[ELEM_NAME[id]]}" alt="${ELEM_NAME[id]}" title="${ELEM_NAME[id]}屬性" />` : "";
+// 技能說明範本的 {0}{1}… 換成該等級數值
+const fillTpl = (tpl, vals) => tpl.replace(/\\{(\\d+)\\}/g, (_, i) => `<b class="num">${vals[+i] ?? ""}</b>`);
+const heroFilter = { rarity: 0, elem: 0, prof: "", q: "" };
+const soulFilter = { rarity: 0, prof: "", q: "" };
+
+// 篩選列：每列一組按鈕，點同一顆再點一次不會取消（固定有「全部」）
+function cxRow(label, items, cur, onPick) {
+  const row = document.createElement("div");
+  row.className = "cx-row";
+  row.innerHTML = `<span class="cx-lbl">${label}</span>` + items.map(([v, html]) =>
+    `<button class="btn${String(cur) === String(v) ? " active" : ""}" data-v="${v}">${html}</button>`).join("");
+  row.querySelectorAll("[data-v]").forEach(b => { b.onclick = () => onPick(b.dataset.v); });
+  return row;
+}
+function cxSearch(cur, onInput) {
+  const row = document.createElement("div");
+  row.className = "cx-row";
+  row.innerHTML = `<span class="cx-lbl">名稱</span><input class="cx-search" type="text" placeholder="輸入名稱搜尋…" />`;
+  const inp = row.querySelector("input");
+  inp.value = cur;
+  inp.oninput = () => onInput(inp.value.trim());
+  return row;
+}
+
+function renderHeroesPage(list) {
+  const bar = document.createElement("div");
+  bar.className = "cx-bar";
+  bar.appendChild(cxRow("稀有度", [[0, "全部"], [5, "★★★★★"], [4, "★★★★"]], heroFilter.rarity, v => { heroFilter.rarity = +v; render(); }));
+  bar.appendChild(cxRow("屬性", [[0, "全部"], ...[1, 6, 5, 7, 4, 2, 3, 8, 9].map(e => [e, elemImg(e) + ELEM_NAME[e]])], heroFilter.elem, v => { heroFilter.elem = +v; render(); }));
+  bar.appendChild(cxRow("職業", [["", "全部"], ...PROFS.map(p => [p, p])], heroFilter.prof, v => { heroFilter.prof = v; render(); }));
+  bar.appendChild(cxSearch(heroFilter.q, q => { heroFilter.q = q; drawGrid(); }));
+  list.appendChild(bar);
+  const count = document.createElement("div"); count.className = "cx-count"; list.appendChild(count);
+  const grid = document.createElement("div"); grid.className = "cx-grid"; list.appendChild(grid);
+  const sorted = HEROES.slice().sort((a, b) => b.rarity - a.rarity || a.id - b.id);
+  function drawGrid() {
+    const shown = sorted.filter(h =>
+      (!heroFilter.rarity || h.rarity === heroFilter.rarity) &&
+      (!heroFilter.elem || h.elems.includes(heroFilter.elem)) &&
+      (!heroFilter.prof || h.prof === heroFilter.prof) &&
+      (!heroFilter.q || h.name.includes(heroFilter.q)));
+    count.textContent = `共 ${HEROES.length} 名角色，顯示 ${shown.length} 名`;
+    grid.innerHTML = "";
+    shown.forEach(h => {
+      const c = document.createElement("div");
+      c.className = "cx-card r" + h.rarity;
+      c.innerHTML = `
+        <div class="cx-img"><img class="pic" src="assets/hero_card/${h.id}.webp" alt="${h.name}" loading="lazy" />
+          <div class="cx-elems">${h.elems.map(elemImg).join("")}</div></div>
+        <div class="cx-info"><div class="cx-name">${h.name}</div>
+          <div class="cx-stars">${"★".repeat(h.rarity)}</div>
+          <div class="cx-sub">${[h.prof, h.group].filter(Boolean).join("・")}</div></div>`;
+      c.onclick = () => openHeroModal(h);
+      grid.appendChild(c);
+    });
+  }
+  drawGrid();
+  document.getElementById("stats").textContent = "";
+}
+
+let heroSkillLv = 10;
+function openHeroModal(h) {
+  const modal = document.getElementById("kiboModal");
+  const box = document.getElementById("kiboModalBox");
+  box.classList.add("cx-modal");
+  const img = h.full ? `assets/hero_full/${h.id}.webp` : `assets/hero_card/${h.id}.webp`;
+  let tab = 0;
+  const drawSkill = () => {
+    const sk = h.skills[tab];
+    const multi = sk.vals.length > 1;
+    const lv = multi ? Math.min(heroSkillLv, sk.vals.length) : 1;
+    const meta = [sk.cd ? `冷卻 ${sk.cd} 秒` : "", sk.sp ? `能量 ${sk.sp}` : ""].filter(Boolean).join("｜");
+    box.querySelector("#cxSkill").innerHTML = `
+      ${multi ? `<div class="cx-lv"><span>技能等級</span>${sk.vals.map((_, i) => `<button class="btn${i + 1 === lv ? " active" : ""}" data-lv="${i + 1}">Lv${i + 1}</button>`).join("")}</div>` : ""}
+      <div class="cx-skill">
+        <div class="cx-skill-head"><span class="cx-skill-type">${sk.type}</span><span class="cx-skill-name">${sk.name}</span><span class="cx-skill-meta">${meta}</span></div>
+        <div class="cx-desc">${fillTpl(sk.tpl, sk.vals[lv - 1] || [])}</div>
+        ${sk.flavor ? `<div class="cx-flavor">✦ ${sk.flavor}</div>` : ""}
+      </div>`;
+    box.querySelectorAll("#cxSkill [data-lv]").forEach(b => b.onclick = () => { heroSkillLv = +b.dataset.lv; drawSkill(); });
+    box.querySelectorAll(".cx-sk-tab").forEach((b, i) => b.classList.toggle("active", i === tab));
+  };
+  const grades = h.grades.map((g, i) => `<div class="cx-grade"><div class="no">${i + 1}</div><div><div class="t">${g.title}</div><div class="d">${g.text}</div></div></div>`).join("");
+  box.innerHTML = `
+      <button class="modal-close" id="cxClose">✕</button>
+      <div class="cx-head">
+        <div class="cx-head-img"><img src="${img}" alt="${h.name}" /></div>
+        <div class="cx-head-main">
+          <div class="cx-stars" style="font-size:16px;">${"★".repeat(h.rarity)}</div>
+          <div class="cx-title">${h.name}</div>
+          <div class="cx-tags">${h.elems.map(e => `<span class="cx-tag">${elemImg(e)}${ELEM_NAME[e]}屬性</span>`).join("")}${h.prof ? `<span class="cx-tag">${h.prof}</span>` : ""}</div>
+          <div class="cx-facts">
+            ${h.group ? `<div class="cx-fact"><div class="k">陣營</div><div class="v">${h.group}</div></div>` : ""}
+            ${h.birthday ? `<div class="cx-fact"><div class="k">生日</div><div class="v">${h.birthday}</div></div>` : ""}
+          </div>
+          <div class="cx-sk-tabs">${h.skills.map((sk, i) => `<button class="cx-sk-tab" data-tab="${i}"><small>${sk.type}</small><b>${sk.name}</b></button>`).join("")}</div>
+          <div id="cxSkill"></div>
+        </div>
+      </div>
+      ${h.intro ? `<div class="cx-sec">角色介紹</div><div class="cx-intro">${h.intro.replace(/\\n/g, "<br>")}</div>` : ""}
+      ${grades ? `<div class="cx-sec">定弦</div>${grades}` : ""}`;
+  box.querySelectorAll(".cx-sk-tab").forEach(b => b.onclick = () => { tab = +b.dataset.tab; drawSkill(); });
+  box.querySelector("#cxClose").onclick = closeCxModal;
+  drawSkill();
+  modal.classList.remove("hidden");
+  box.scrollTop = 0;
+}
+
+function renderSoulsPage(list) {
+  const bar = document.createElement("div");
+  bar.className = "cx-bar";
+  bar.appendChild(cxRow("稀有度", [[0, "全部"], [5, "SSR"], [4, "SR"], [3, "R"]], soulFilter.rarity, v => { soulFilter.rarity = +v; render(); }));
+  bar.appendChild(cxRow("職業", [["", "全部"], ...PROFS.map(p => [p, p]), ["-", "不限職業"]], soulFilter.prof, v => { soulFilter.prof = v; render(); }));
+  bar.appendChild(cxSearch(soulFilter.q, q => { soulFilter.q = q; drawGrid(); }));
+  list.appendChild(bar);
+  const count = document.createElement("div"); count.className = "cx-count"; list.appendChild(count);
+  const grid = document.createElement("div"); grid.className = "cx-grid"; list.appendChild(grid);
+  // 分組：限定 SSR → SSR → 限定 SR → SR → R（每組從新的一行開始）
+  const sorted = SOULS.slice().sort((a, b) => b.rarity - a.rarity || b.limited.length - a.limited.length || b.id - a.id);
+  function drawGrid() {
+    const shown = sorted.filter(s =>
+      (!soulFilter.rarity || s.rarity === soulFilter.rarity) &&
+      (!soulFilter.prof || (soulFilter.prof === "-" ? !s.prof : s.prof === soulFilter.prof)) &&
+      (!soulFilter.q || s.name.includes(soulFilter.q)));
+    count.textContent = `共 ${SOULS.length} 張靈子，顯示 ${shown.length} 張`;
+    grid.innerHTML = "";
+    let group = "";
+    shown.forEach(s => {
+      const g = (s.limited.length ? "限定 " : "") + SOUL_RANK[s.rarity];
+      if (g !== group) {
+        group = g;
+        const h = document.createElement("div");
+        h.className = "cx-group";
+        h.textContent = g;
+        grid.appendChild(h);
+      }
+      const c = document.createElement("div");
+      c.className = "cx-card r" + s.rarity;
+      c.innerHTML = `
+        <div class="cx-img"><img class="pic" src="assets/soul_card/${s.id}.webp" alt="${s.name}" loading="lazy" />
+          <span class="cx-rar r${s.rarity}">${SOUL_RANK[s.rarity]}</span>${s.limited.length ? '<span class="cx-lim">限定</span>' : ""}</div>
+        <div class="cx-info"><div class="cx-name">${s.name}</div>
+          <div class="cx-sub">${[s.prof || "不限職業", s.face].filter(Boolean).join("・")}</div></div>`;
+      c.onclick = () => openSoulModal(s);
+      grid.appendChild(c);
+    });
+  }
+  drawGrid();
+  document.getElementById("stats").textContent = "";
+}
+
+let soulStar = 1;
+// 數值：比例屬性存的是萬分比的百倍（750 → 7.5%）
+const soulVal = (a, v) => a.ratio ? (v / 100).toFixed(1).replace(/\\.0$/, "") + "%" : v;
+let soulLv = 100;
+function openSoulModal(s) {
+  const modal = document.getElementById("kiboModal");
+  const box = document.getElementById("kiboModalBox");
+  box.classList.add("cx-modal");
+  const maxLv = s.stats.length;
+  const draw = () => {
+    const stars = s.skill.vals.map((_, i) => `<button class="btn${soulStar === i + 1 ? " active" : ""}" data-star="${i + 1}">${i + 1} 星</button>`).join("");
+    box.innerHTML = `
+      <button class="modal-close" id="cxClose">✕</button>
+      <div class="cx-head">
+        <div class="cx-head-img" style="background:none;border:none;"><img src="assets/soul/${s.id}.webp" alt="${s.name}" /></div>
+        <div class="cx-head-main">
+          <span class="cx-rar r${s.rarity}" style="position:static;font-size:13px;">${SOUL_RANK[s.rarity]}</span>
+          <div class="cx-title">${s.name}</div>
+          <div class="cx-facts">
+            <div class="cx-fact"><div class="k">職業限定</div><div class="v">${s.prof || "不限職業"}</div></div>
+            ${s.face ? `<div class="cx-fact"><div class="k">卡面角色</div><div class="v">${s.face}</div></div>` : ""}
+            ${s.way ? `<div class="cx-fact"><div class="k">取得方式</div><div class="v">${s.way}</div></div>` : ""}
+          </div>
+          <div class="cx-lv cx-soul-lv"><span>等級</span><input type="range" min="1" max="${maxLv}" id="cxSoulLv" /><b id="cxSoulLvVal"></b></div>
+          <div class="cx-lv">${[1, ...s.caps].map(v => `<button class="btn" data-soullv="${v}">Lv${v}</button>`).join("")}</div>
+          <table class="cx-stat-tbl"><thead><tr><th>屬性</th><th class="n" id="cxSoulLvHead"></th></tr></thead><tbody id="cxSoulStats"></tbody></table>
+        </div>
+      </div>
+      <div class="cx-sec">靈子效果${s.skill.name ? `：${s.skill.name}` : ""}</div>
+      <div class="cx-star-btns">${stars}</div>
+      <div class="cx-skill"><div class="cx-desc">${fillTpl(s.skill.tpl, s.skill.vals[soulStar - 1] || [])}</div></div>
+      ${s.story ? `<div class="cx-flavor" style="white-space:pre-line;">${s.story}</div>` : ""}`;
+    box.querySelectorAll("[data-star]").forEach(b => { b.onclick = () => { soulStar = +b.dataset.star; const y = box.scrollTop; draw(); box.scrollTop = y; }; });
+    box.querySelector("#cxClose").onclick = closeCxModal;
+    // 等級：拉桿或突破等級按鈕切換，只更新屬性表
+    const range = box.querySelector("#cxSoulLv");
+    const drawStats = () => {
+      const lv = Math.min(soulLv, maxLv);
+      range.value = lv;
+      box.querySelector("#cxSoulLvVal").textContent = `Lv ${lv}`;
+      box.querySelector("#cxSoulLvHead").textContent = `Lv ${lv}`;
+      box.querySelector("#cxSoulStats").innerHTML = s.attrs.map((a, i) => `<tr><td>${a.name}</td><td class="n">${soulVal(a, s.stats[lv - 1][i])}</td></tr>`).join("");
+      box.querySelectorAll("[data-soullv]").forEach(b => b.classList.toggle("active", +b.dataset.soullv === lv));
+    };
+    range.oninput = () => { soulLv = +range.value; drawStats(); };
+    box.querySelectorAll("[data-soullv]").forEach(b => { b.onclick = () => { soulLv = +b.dataset.soullv; drawStats(); }; });
+    drawStats();
+  };
+  draw();
+  modal.classList.remove("hidden");
+  box.scrollTop = 0;
+}
+
+function closeCxModal() {
+  document.getElementById("kiboModal").classList.add("hidden");
+  document.getElementById("kiboModalBox").classList.remove("cx-modal");
+}
+
+document.getElementById("themeToggle").onclick = () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem("theme", next);
+};
+
 document.querySelectorAll(".main-tab").forEach(t => {
   t.onclick = () => {
     document.querySelectorAll(".main-tab").forEach(x => x.classList.remove("active"));
@@ -2463,6 +2681,7 @@ document.querySelectorAll(".main-tab").forEach(t => {
     document.getElementById("controlsBar").classList.toggle("hidden", !isPokedex);
     document.getElementById("search").value = "";
     render();
+    window.scrollTo(0, 0);   // 分頁列固定在頂端、捲到哪都能點，換分頁後從新分頁的開頭看起
   };
 });
 
@@ -2506,8 +2725,8 @@ if (urlTab) {
 }
 (() => {
   const b = document.getElementById("toTop");
-  // 只在「奇波圖鑑」「裝備圖鑑」「角色配隊」顯示
-  const TOP_TABS = ["pokedex", "equip", "teams"];
+  // 只在「奇波圖鑑」「角色圖鑑」「靈子圖鑑」「裝備圖鑑」「角色配隊」顯示
+  const TOP_TABS = ["pokedex", "heroes", "souls", "equip", "teams"];
   const upd = () => {
     const t = document.querySelector(".main-tab.active");
     b.classList.toggle("show", !!t && TOP_TABS.includes(t.dataset.section) && window.scrollY > 400);
@@ -2540,6 +2759,149 @@ with open(os.path.join(out_dir, "data", "equipment.json"), "r", encoding="utf-8"
 with open(os.path.join(out_dir, "data", "team_guides.json"), "r", encoding="utf-8") as f:
     team_guides_data = json.load(f)
 
+with open(os.path.join(out_dir, "data", "heroes.json"), "r", encoding="utf-8") as f:
+    heroes_data = json.load(f)
+
+with open(os.path.join(out_dir, "data", "souls.json"), "r", encoding="utf-8") as f:
+    souls_data = json.load(f)
+
+# ---- 明亮／黑夜模式 ----
+# 版面上寫死的顏色（約 430 處，含 JS 組出來的 inline style）在產生時換成 CSS 變數：
+# 深色＝原本的顏色（畫面不變），亮色＝light_rgb() 換算的米白系配色。只處理版面範本，不碰插入的遊戲資料。
+import colorsys
+
+WARM_HUE = 38 / 360   # 亮色中性色的色相（參考米白 #f1eadc、深棕 #3b2e22）
+LIGHT_FIX = {   # 強調色：深色版天藍 → 明亮版金棕（比參考站 #93651a 略深，米白底上對比 ≥ 4.5）
+    '--c-38bdf8': '#865a17', '--c-0ea5e9': '#865a17', '--c-0284c7': '#8f6420', '--c-2563eb': '#7a5214',
+    '--c-7dd3fc': '#7a5418', '--c-f59e0b': '#865a17', '--r-56-189-248': '134,90,23', '--r-2-132-199': '134,90,23',
+}
+MASK_RGB = (2, 6, 23)            # 彈窗遮罩：明亮版改半透明深棕，不要洗白整頁
+MASK_LIGHT = (59, 46, 34)
+
+
+def light_rgb(r, g, b):
+    h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    chroma = (max(r, g, b) - min(r, g, b)) / 255   # 色彩濃度；深藍灰的 HLS 飽和度會偏高，不能拿來判斷
+    if l < 0.03:                        # 純黑（陰影）→ 深棕，陰影仍看得到
+        return (90, 70, 50)
+    if chroma < 0.22:                   # 中性色（藍灰底、灰字）→ 米白／深棕
+        if l <= 0.22:                   # 底色、卡片：越深的換成越淺的米白
+            nl, ns = min(0.975, 0.905 + (l - 0.06) / 0.16 * 0.06), 0.42
+        elif l <= 0.42:                 # 框線、hover 底
+            nl, ns = 0.86 - (l - 0.22) / 0.2 * 0.09, 0.3
+        else:                           # 文字：淺字換深字（主文字最深、灰色次要字稍淺，但都要看得清楚）
+            nl, ns = 0.62 - (l - 0.42) / 0.58 * 0.43, 0.25
+            while _contrast(_hls(WARM_HUE, nl, ns), LIGHT_PAPER) < MUTED_CONTRAST and nl > 0.12:
+                nl -= 0.02
+        h = WARM_HUE
+    else:                               # 彩色：保留色相，調到米白底上看得清楚的深淺
+        ns, nl = s * 0.85, light_rgb_l(l)   # 淺色（淡粉、淡藍）→ 同色系深色；其餘調到中等深淺
+    rr, gg, bb = colorsys.hls_to_rgb(h, nl, ns)
+    return tuple(round(x * 255) for x in (rr, gg, bb))
+
+
+HEX_RE = re.compile(r'(?<=[\s:,("\'])#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b')
+RGB_RE = re.compile(r'rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,\s*[\d.]+\s*)?\)')
+PROP_RE = re.compile(r'\s*([a-zA-Z-]+)\s*:')
+LIGHT_PAPER = (246, 240, 232)   # 明亮模式卡片底（米白），字色對它算對比
+TEXT_CONTRAST = 6.0             # 彩色字對米白的對比；留餘裕，放在較深的淡色底（如金色標籤）上也看得清楚
+MUTED_CONTRAST = 5.0            # 灰色次要字對米白的最低對比
+
+
+def _lum(rgb):
+    f = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = (f(x / 255) for x in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contrast(a, b):
+    x, y = sorted((_lum(a), _lum(b)), reverse=True)
+    return (x + 0.05) / (y + 0.05)
+
+
+def _hls(h, l, s):
+    return tuple(round(x * 255) for x in colorsys.hls_to_rgb(h, l, s))
+
+
+def light_fg(r, g, b):
+    """字色：一律換成在米白底上看得清楚的深色（同色系）。"""
+    h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    if (max(r, g, b) - min(r, g, b)) / 255 < 0.22:      # 中性色
+        if l <= 0.42: return _hls(WARM_HUE, 0.19, 0.25)  # 原本是亮色底上的深字 → 深棕
+        return light_rgb(r, g, b)
+    nl, ns = min(0.45, light_rgb_l(l)), s * 0.85
+    while _contrast(_hls(h, nl, ns), LIGHT_PAPER) < TEXT_CONTRAST and nl > 0.12:   # 黃、綠等亮色要壓得更深
+        nl -= 0.02
+    return _hls(h, nl, ns)
+
+
+def light_bg(r, g, b):
+    """實心底色：彩色換成同色系的淺底（配深色字），中性色照一般換法。"""
+    h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    if (max(r, g, b) - min(r, g, b)) / 255 < 0.22:
+        if l > 0.42: return _hls(WARM_HUE, 0.86, 0.3)    # 原本的淺灰底 → 淺米色底
+        return light_rgb(r, g, b)
+    return _hls(h, 0.87, min(0.75, s * 0.8))
+
+
+def light_rgb_l(l):
+    return 0.32 if l > 0.75 else max(0.3, min(0.55, 1.02 - l))
+
+
+def color_role(text, pos, alpha=1.0):
+    """這個顏色用在哪：'f' 字色、'b' 實心底色、'' 其他（框線、陰影、半透明淡底、JS 常數）。"""
+    j = max(text.rfind(c, 0, pos) for c in ';{"\'`\n')
+    m = PROP_RE.match(text, j + 1)
+    prop = m.group(1).lower() if m and m.end() <= pos else ''
+    if prop in ('color', '-webkit-text-fill-color'): return 'f'
+    if prop in ('background', 'background-color', 'background-image'):
+        end = min(x for x in (text.find('}', pos), text.find('"', pos), len(text)) if x >= 0)
+        if 'background-clip: text' in text[pos:end]: return 'f'   # 漸層文字：背景其實是字色
+        if alpha >= 0.6: return 'b'
+    return ''
+
+
+def apply_theme(tpl):
+    dark, light = {}, {}
+    convert = {'f': light_fg, 'b': light_bg, '': light_rgb}
+
+    def light_of(role, rgb, hexkey):
+        if rgb == MASK_RGB: return MASK_LIGHT
+        fix = LIGHT_FIX.get(hexkey)
+        if fix:   # 強調色：字、框線用金棕；實心底用淺金
+            frgb = tuple(int(fix.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4)) if fix.startswith('#') else tuple(map(int, fix.split(',')))
+            return light_bg(*frgb) if role == 'b' else frgb
+        return convert[role](*rgb)
+
+    def hex_sub(m):
+        hx = m.group(1).lower()
+        if len(hx) == 3: hx = ''.join(c * 2 for c in hx)
+        role = color_role(m.string, m.start())
+        key = f'--c{role}-{hx}'
+        rgb = tuple(int(hx[i:i + 2], 16) for i in (0, 2, 4))
+        dark[key] = '#' + hx
+        light[key] = '#%02x%02x%02x' % light_of(role, rgb, '--c-' + hx)
+        return f'var({key})'
+
+    def rgb_sub(m):
+        rgb = tuple(int(m.group(i)) for i in (1, 2, 3))
+        alpha = float(m.group(4).strip(' ,')) if m.group(4) else 1.0
+        role = color_role(m.string, m.start(), alpha)
+        key = '--r%s-%d-%d-%d' % ((role,) + rgb)
+        dark[key] = '%d,%d,%d' % rgb
+        light[key] = '%d,%d,%d' % light_of(role, rgb, '--r-%d-%d-%d' % rgb)
+        return f'rgba(var({key}){m.group(4) or ",1"})'
+
+    out = RGB_RE.sub(rgb_sub, HEX_RE.sub(hex_sub, tpl))
+    css = ('  :root { ' + ' '.join(f'{k}: {v};' for k, v in sorted(dark.items())) + ' }\n'
+           '  html[data-theme="light"] { ' + ' '.join(f'{k}: {v};' for k, v in sorted(light.items())) + ' }\n')
+    i = out.index('<style>') + len('<style>\n')
+    return out[:i] + css + out[i:], len(dark)
+
+
+html_template, theme_color_count = apply_theme(html_template)
+print("明亮／黑夜模式：轉換顏色", theme_color_count, "種")
+
 html_final = (
     html_template
     .replace("__DATA__", json.dumps(chains, ensure_ascii=False))
@@ -2548,6 +2910,8 @@ html_final = (
     .replace("__HOME_GUIDE__", json.dumps(home_guide, ensure_ascii=False))
     .replace("__KIBO_SKILLS__", json.dumps(kibo_skills, ensure_ascii=False))
     .replace("__EQUIPMENT__", json.dumps(equipment_data, ensure_ascii=False))
+    .replace("__HEROES__", json.dumps(heroes_data, ensure_ascii=False))
+    .replace("__SOULS__", json.dumps(souls_data, ensure_ascii=False))
     .replace("__TEAM_GUIDES__", json.dumps(team_guides_data, ensure_ascii=False))
 )
 with open(out_html, "w", encoding="utf-8") as f:
