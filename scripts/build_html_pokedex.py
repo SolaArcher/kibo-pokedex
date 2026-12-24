@@ -156,6 +156,7 @@ html_template = """<!DOCTYPE html>
     .main-tabs > .theme-toggle { position: sticky; right: 0; width: 38px; height: 38px; }
   }
   .main-tab { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: #cbd5e1; cursor: pointer; font-size: 15px; font-weight: bold; transition: .15s; }
+  @media (min-width: 601px) and (max-width: 1600px) { .main-tabs { gap: 6px; } .main-tab { padding: 9px 11px; font-size: 14px; } }   /* 9 個分頁＋亮暗按鈕排在同一行 */
   .main-tab:hover { border-color: var(--accent); color: #fff; }
   .main-tab.active { background: linear-gradient(90deg, #0284c7, #2563eb); border-color: #38bdf8; color: #fff; box-shadow: 0 2px 10px rgba(2,132,199,0.35); }
   .main-tab-link { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: #cbd5e1; font-size: 15px; font-weight: bold; text-decoration: none; transition: .15s; }
@@ -712,6 +713,120 @@ html_template = """<!DOCTYPE html>
   .cx-star-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
   .cx-star-btns .btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
   @media (max-width: 600px) { .cx-head-img { width: 100%; max-width: 140px; margin: 0 auto; } .cx-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); } }
+  /* 角色養成工具試算 */
+  .pl-group { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 10px; align-items: center; }
+  .pl-group > b { text-align: center; padding: 4px 0; border-radius: 8px; font-size: 14px; font-weight: 900; }
+  .pl-group.r5 > b { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .pl-group.r4 > b { background: rgba(168,85,247,0.2); color: #d8b4fe; }
+  .pl-heroes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pl-hero { width: 66px; padding: 4px 2px 5px; border-radius: 12px; border: 2px solid transparent; background: none; color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; font-family: inherit; position: relative; }
+  .pl-hero img { display: block; width: 52px; height: 52px; margin: 0 auto 3px; border-radius: 50%; object-fit: cover; background: var(--card2); border: 2px solid var(--border); }
+  .pl-hero i { position: absolute; top: 0; right: 0; padding: 1px 5px; border-radius: 7px; background: var(--gold); color: var(--bg); font-style: normal; font-size: 11px; font-weight: 800; }
+  .pl-hero:hover img { border-color: var(--gold); }
+  .pl-hero.active { border-color: var(--gold); background: rgba(245,158,11,0.12); }
+  .pl-hero.active img { border-color: var(--gold); }
+  .pl-set { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 8px 28px; margin: 0 0 10px; padding: 10px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  .pl-top { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; align-items: center; margin: 12px 0; }
+  .pl-pic { text-align: center; }
+  .pl-pic img { display: block; width: 100%; height: 146px; object-fit: contain; }
+  .pl-pic b { font-size: 16px; font-weight: 900; }
+  .pl-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 32px; }
+  .pl-row > span { font-size: 14px; font-weight: 800; }
+  .pl-row > b { min-width: 92px; text-align: right; color: var(--gold); font-size: 15px; }
+  .pl-slide { position: relative; height: 30px; cursor: pointer; touch-action: pan-y; user-select: none; }
+  .pl-slide::before { content: ""; position: absolute; left: 11px; right: 11px; top: 12px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--border) var(--a), var(--gold) var(--a) var(--b), var(--border) var(--b)); pointer-events: none; }
+  .pl-slide input { position: absolute; inset: 0; width: 100%; height: 30px; margin: 0; background: none; -webkit-appearance: none; appearance: none; pointer-events: none; }
+  .pl-slide input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; background: var(--gold); border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--gold); }
+  .pl-slide input::-moz-range-thumb { width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; background: var(--gold); border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--gold); }
+  .pl-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pl-seg .btn { padding: 5px 12px; font-size: 13px; }
+  .pl-seg .btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+  .pl-warn { font-size: 13px; font-weight: 700; color: #f87171; line-height: 1.7; margin: 0 0 10px; }
+  .pl-warn:empty { display: none; }
+  .pl-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .pl-tile { background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--gold); border-radius: 12px; padding: 10px 14px; }
+  .pl-tile small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .pl-tile b { font-size: 25px; font-weight: 900; }
+  .pl-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .pl-runs { display: flex; flex-direction: column; gap: 9px; }
+  .pl-run { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; }
+  .pl-run-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .pl-run-top b { font-size: 15.5px; font-weight: 800; }
+  .pl-run-top small { font-size: 12px; color: var(--muted); }
+  .pl-run-top em { margin-left: auto; font-style: normal; font-weight: 900; font-size: 16px; color: var(--gold); }
+  .pl-bar { height: 7px; border-radius: 4px; background: var(--card2); overflow: hidden; margin: 7px 0 8px; }
+  .pl-bar i { display: block; height: 100%; border-radius: 4px; background: var(--gold); }
+  .pl-drops { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--muted); align-items: center; }
+  .pl-drops span { display: inline-flex; align-items: center; gap: 3px; }
+  .pl-drops img { width: 22px; height: 22px; }
+  .pl-mats { display: grid; grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 8px; }
+  .pl-mat { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 8px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; }
+  .pl-mat img { width: 42px; height: 42px; }
+  .pl-mat strong { display: block; font-size: 13px; line-height: 1.3; }
+  .pl-mat b { color: var(--gold); font-size: 15px; }
+  .pl-note { font-size: 13px; color: var(--muted); line-height: 1.75; margin: 0 0 9px; }
+  @media (max-width: 900px) { .pl-cols { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    .pl-heroes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .pl-hero { flex: 0 0 66px; }
+    .pl-set { grid-template-columns: 1fr; gap: 4px; padding: 8px 12px; } .pl-top { grid-template-columns: 1fr; gap: 6px; } .pl-pic img { height: 120px; } .pl-row > b { min-width: 78px; font-size: 14px; }
+    .pl-sum { grid-template-columns: 1fr 1fr; } .pl-tile b { font-size: 21px; }
+  }
+  /* 橫幅（只在首頁分頁）：比例固定，任何寬度都露出四位角色的臉。
+     標題壓在圖上，兩種模式都要白字深影，所以用 white／hsl()，不讓產生程式轉成明亮版顏色 */
+  .hero-banner { position: relative; margin: -20px -20px 0; }
+  .hero-banner img { display: block; width: 100%; aspect-ratio: 1920 / 700; object-fit: cover; object-position: 50% 11%; }
+  .hero-banner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, hsl(257 54% 10% / .62), transparent 38%); }
+  .hero-banner::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12%; background: linear-gradient(to top, var(--bg), transparent); }
+  .hero-title { position: absolute; z-index: 1; left: calc(2% + 20px); bottom: 14%; color: white; text-shadow: 0 2px 10px hsl(257 54% 10% / .75); }
+  .hero-title em { display: block; margin-bottom: 6px; font: 700 clamp(20px, 2.1vw, 38px)/1.3 Georgia, "Times New Roman", serif; letter-spacing: .02em; }
+  .hero-title b { display: block; margin-left: -.5em; font-size: clamp(25px, 3.3vw, 60px); line-height: 1.3; letter-spacing: .04em; }
+  .hero-title span { font-size: clamp(13px, 1.05vw, 19px); font-weight: 700; }
+  body:has(.main-tab[data-section="start"]:not(.active)) .hero-banner, body:has(.main-tab[data-section="start"].active) h1 { display: none; }
+  .st-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .st-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 116px; padding: 14px 16px 14px 20px; border-radius: 14px; border: 1px solid var(--border); background: linear-gradient(100deg, var(--card) 45%, var(--card2)); color: var(--text); font: inherit; text-align: left; text-decoration: none; cursor: pointer; overflow: hidden; transition: transform .15s, border-color .15s, box-shadow .15s; }
+  .st-card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
+  .st-card b { display: block; font-size: 19px; margin-bottom: 5px; }
+  .st-card small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+  .st-art { flex: 0 0 auto; display: flex; }
+  .st-art img { width: 78px; height: 78px; object-fit: contain; }
+  .st-art img + img { margin-left: -14px; }
+  .st-art.round img { border-radius: 50%; background: var(--card2); border: 2px solid var(--border); object-fit: cover; }
+  .st-art.gap img { width: 56px; height: 56px; }
+  .st-art.gap img + img { margin-left: 4px; }
+  .st-art.wide img { width: 190px; height: 116px; margin: -14px -16px -14px 0; object-fit: cover; mask: linear-gradient(to right, transparent, black 45%); }
+  .st-head { display: flex; align-items: center; justify-content: space-between; margin: 28px 0 12px; }
+  .st-head .cx-sec { margin: 0; font-size: 19px; }
+  .st-head small { margin-left: 10px; color: var(--muted); font-size: 12.5px; font-weight: 400; }
+  .st-head a.btn { text-decoration: none; }
+  /* 消息卡片：官方圖完整露出，標題壓在下緣；固定只佔一排，畫面窄時左右滑。
+     文字壓在圖上，兩種模式都要白字，所以用 white／hsl() */
+  .st-news { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); gap: 12px; overflow-x: auto; scrollbar-width: thin; }
+  .st-news > p { margin: 0; color: var(--muted); font-size: 14px; }
+  .nw-card { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--card2); color: white; text-decoration: none; }
+  .nw-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+  .nw-card:hover img { transform: scale(1.05); }
+  .nw-card div { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 9px; background: linear-gradient(to top, hsl(222 47% 8% / .92), hsl(222 47% 8% / .7) 55%, transparent); }
+  .nw-card b { display: block; font-size: 14px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nw-card span { font-size: 12px; opacity: .85; }
+  .nw-card i { margin-right: 7px; font-style: normal; font-weight: 800; }
+  .st-heroes { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; }
+  .st-heroes .cx-name { font-size: 14px; }
+  .st-heroes .cx-info { padding: 6px 4px 8px; }
+  .st-heroes .cx-elems img { width: 18px; height: 18px; }
+  @media (max-width: 1100px) { .st-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .st-heroes { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+  .site-foot { margin: 28px 0 4px; text-align: center; color: var(--muted); font-size: 12px; }
+  @media (max-width: 600px) {
+    .hero-banner img { aspect-ratio: 16 / 9; }
+    .hero-banner::before { display: none; }
+    .st-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .st-card { min-height: 88px; padding: 10px 12px 10px 16px; }
+    .st-card b { font-size: 17px; }
+    .st-art img { width: 58px; height: 58px; }
+    .st-art.gap img { width: 38px; height: 38px; }
+    .st-art.wide img { width: 130px; height: 88px; margin: -10px -12px -10px 0; }
+    .st-heroes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .hero-title { position: static; padding: 6px 28px 8px; color: var(--text); text-shadow: none; }
+  }
 </style>
 <script>
   // 在畫面繪製前套用上次選的模式，避免閃一下深色；沒選過就是深色
@@ -719,15 +834,21 @@ html_template = """<!DOCTYPE html>
 </script>
 </head>
 <body>
+<div class="hero-banner">
+  <img src="assets/banner/kv.jpg" alt="塗山小玉、男女主角與源千代">
+  <div class="hero-title"><b>《藍色星原：旅謠》</b><em lang="en">Azur Promilia</em><span>圖鑑與養成攻略</span></div>
+</div>
 <div class="wrap">
   <h1>《藍色星原：旅謠》圖鑑與養成攻略</h1>
 
   <!-- 分頁列＋奇波搜尋列：捲動時固定在畫面最上方，隨時可以換分頁 -->
   <div class="top-bar">
   <div class="main-tabs">
-    <button class="main-tab active" data-section="pokedex">📖 奇波圖鑑</button>
+    <button class="main-tab" data-section="start">🏠 首頁</button>
+    <button class="main-tab" data-section="pokedex">📖 奇波圖鑑</button>
     <button class="main-tab" data-section="heroes">🎭 角色圖鑑</button>
     <button class="main-tab" data-section="souls">🃏 靈子圖鑑</button>
+    <button class="main-tab" data-section="planner">🧮 角色養成工具試算</button>
     <button class="main-tab" data-section="teams">👥 角色配隊</button>
     <button class="main-tab" data-section="equip">⚔️ 裝備圖鑑</button>
     <button class="main-tab" data-section="home">🏡 家園放置推薦</button>
@@ -753,6 +874,7 @@ html_template = """<!DOCTYPE html>
   </div>
 
   <div class="chain-list" id="list"></div>
+  <div class="site-foot">遊戲圖片版權屬於《藍色星原：旅謠》官方，本站為玩家自製攻略。</div>
 </div>
 
 <div class="modal-mask hidden" id="kiboModal">
@@ -769,6 +891,7 @@ const KIBO_SKILLS = __KIBO_SKILLS__;
 const EQUIPMENT = __EQUIPMENT__;
 const HEROES = __HEROES__;
 const SOULS = __SOULS__;
+const PLANNER = __PLANNER__;
 // 最高同調星數：取 maxStar、starSteps 與詞條解鎖星數的最大值，之後出現更高星的配置也能完整顯示
 (function () {
   const all = [];
@@ -1241,7 +1364,7 @@ function renderElem(e) {
   return `<span class="el el-${e}">${ic}${e}</span>`;
 }
 let owned = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
-let section = "pokedex";
+let section = "start";
 let filter = "all";
 let selectedElem = "火";
 let enemyElems = [];
@@ -2254,6 +2377,11 @@ function render() {
   list.classList.toggle("bond-grid", section === "pokedex" && filter === "bond");
   let totalKibos = 0, ownedKibos = 0;
 
+  if (section === "start") {
+    renderStartPage(list);
+    return;
+  }
+
   if (section === "teams") {
     renderTeamsPage(list);
     return;
@@ -2271,6 +2399,11 @@ function render() {
 
   if (section === "souls") {
     renderSoulsPage(list);
+    return;
+  }
+
+  if (section === "planner") {
+    renderPlannerPage(list);
     return;
   }
 
@@ -2480,6 +2613,66 @@ function cxSearch(cur, onInput) {
   return row;
 }
 
+const limitedRank = x => PLANNER.limited.includes(x.id) ? PLANNER.limited.indexOf(x.id) : PLANNER.limited.length;
+const heroPic = id => `assets/hero_card/${id}.webp`;
+const homeIcon = n => `assets/home/icon/tex_icon_hometalentitem_${n}.png`;
+// 首頁功能入口：分頁代號（互動地圖是連結）、說明、圖片、圖片排法
+const START_CARDS = [
+  ["pokedex", `${CHAINS.flat().filter(x => x.type === "kibo").length} 隻奇波的進化、取得方式與技能`, [500001, 500258, 500313].map(id => `assets/pet/${id}.webp`), ""],
+  ["heroes", `${HEROES.length} 名角色的技能倍率與星賜效果`, [101010, 104001, 101003].map(heroPic), "round"],
+  ["souls", `${SOULS.length} 張靈子的屬性與效果，限定另外標示`, [10086, 10121, 10164].map(id => `assets/soul_card/${id}.webp`), "gap"],
+  ["planner", "選好目標，算出要準備的素材與體力", ["c2", "c702", "c706"].map(k => `assets/mat/${k}.webp`), "gap"],
+  ["teams", "各角色推薦的隊友、裝備與奇波", [101007, 101008, 104001].map(heroPic), "round"],
+  ["equip", "套裝效果、各等級數值與品質比較", EQUIPMENT.sets.slice(0, 3).map(x => x.items[0].img), "gap"],
+  ["home", "50 等家園要放哪些奇波、做哪些工作", ["harvest", "hatch", "mine"].map(n => homeIcon(n)), "gap"],
+  ["elem", "查屬性剋制，選敵人就列出弱點", ["火", "水", "木"].map(e => ELEM_ICONS[e]), "gap"],
+  ["map", "兩張地圖的奇波、寶箱、採集物與挑戰獎勵", ["map/tiles/2/1/1.webp"], "wide"],
+];
+// 官網消息：data/news.json 由 GitHub 定時更新，所以開網頁時才讀，不寫死在頁面裡
+const NEWS_URL = "https://azurpromilia.jimi-global.com/home/news/";
+const newsLoad = fetch("data/news.json").then(r => { if (!r.ok) throw new Error(`data/news.json ${r.status}`); return r.json(); });
+function newsCard(n) {
+  const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+  const a = document.createElement("a"), img = document.createElement("img"), info = document.createElement("div");
+  a.className = "nw-card"; a.href = `${NEWS_URL}detail/${n.id}`; a.target = "_blank"; a.rel = "noopener noreferrer";
+  img.src = n.img; img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+  const meta = el("span", n.date);
+  meta.prepend(el("i", n.type));
+  info.append(el("b", n.title), meta);
+  a.append(img, info);
+  return a;
+}
+function fillNews(box, stamp) {
+  newsLoad.then(news => {
+    stamp.textContent = `更新到 ${news.items[0].date}`;
+    box.replaceChildren(...news.items.map(newsCard));
+  }).catch(e => {
+    console.error(e);
+    box.innerHTML = "<p>消息讀取失敗，請點右上角到官網查看。</p>";
+  });
+}
+function renderStartPage(list) {
+  const card = ([key, desc, imgs, cls]) => {
+    const tab = document.querySelector(key === "map" ? ".main-tab-link" : `.main-tab[data-section="${key}"]`);
+    const body = `<span><b>${tab.textContent.trim().split(" ").slice(1).join(" ")}</b><small>${desc}</small></span><span class="st-art ${cls}">${imgs.map(u => `<img src="${u}" alt="" />`).join("")}</span>`;
+    return key === "map" ? `<a class="st-card" href="${tab.getAttribute("href")}">${body}</a>` : `<button class="st-card" type="button" data-go="${key}">${body}</button>`;
+  };
+  const heroes = HEROES.slice().sort((a, b) => b.rarity - a.rarity || limitedRank(a) - limitedRank(b) || a.id - b.id);
+  const page = document.createElement("div");
+  page.innerHTML = `<div class="st-grid">${START_CARDS.map(card).join("")}</div>
+    <div class="st-head"><div class="cx-sec">最新消息<small></small></div><a class="btn" href="${NEWS_URL}" target="_blank" rel="noopener noreferrer">到官網看全部</a></div>
+    <div class="st-news"></div>
+    <div class="st-head"><div class="cx-sec">角色一覽</div><button class="btn" type="button" data-go="heroes">查看全部</button></div>
+    <div class="st-heroes">${heroes.map(h => `<div class="cx-card r${h.rarity}" data-hero="${h.id}">
+      <div class="cx-img"><img class="pic" src="${heroPic(h.id)}" alt="${h.name}" loading="lazy" /><div class="cx-elems">${h.elems.map(elemImg).join("")}</div></div>
+      <div class="cx-info"><div class="cx-name">${h.name}</div></div></div>`).join("")}</div>`;
+  page.querySelectorAll("[data-go]").forEach(b => { b.onclick = () => document.querySelector(`.main-tab[data-section="${b.dataset.go}"]`).click(); });
+  page.querySelectorAll("[data-hero]").forEach(c => { c.onclick = () => openHeroModal(HEROES.find(h => h.id === +c.dataset.hero)); });
+  fillNews(page.querySelector(".st-news"), page.querySelector(".st-head small"));
+  list.appendChild(page);
+  document.getElementById("stats").textContent = "";
+}
+
 function renderHeroesPage(list) {
   const bar = document.createElement("div");
   bar.className = "cx-bar";
@@ -2660,6 +2853,169 @@ function openSoulModal(s) {
   box.scrollTop = 0;
 }
 
+// ===== 角色養成工具試算（資料來自遊戲設定表：data/planner.json） =====
+const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+const GOLD = "c2";                 // 尤尼
+const PL_THUMB = 22;               // 滑桿把手寬度，和 .pl-slide 的樣式一致
+const STAMINA_PER_DAY = 240;       // 每 6 分鐘回 1 點
+const ELEM_PARTICLES = ["c702", "c701", "c704", "c705", "c706", "c703", "c700", "c707", "c708"];
+const plan = { hero: 104001, from: 1, to: 8, lv0: 1, lv1: 90, star: 60, boss: false };
+const plFmt = n => Math.ceil(n).toLocaleString();
+const plImg = k => `<img src="assets/mat/${k}.webp" alt="${PLANNER.mats[k].n}" title="${PLANNER.mats[k].n}" loading="lazy" />`;
+// 首領星賜＝四種稀有度共用一個首領；週本素材＝每個週本固定一種
+const PL_WEEK_MAT = PLANNER.week.map(w => Object.keys(w.tiers[0].d).find(k => k !== GOLD && !(k in PLANNER.crystal)));
+
+function plGifts() {
+  const n = {};
+  PLANNER.heroes[plan.hero].g.slice(plan.from - 1, plan.to).flat().forEach(k => { n[k] = (n[k] || 0) + 1; });
+  return n;
+}
+
+function plCalc() {
+  const need = {}, got = {}, runs = new Map(), locked = [];
+  const add = (o, k, n) => { o[k] = (o[k] || 0) + n; };
+  // 已解鎖的階級裡，value 最高的那一階（同值取較高階）
+  const best = (stage, value) => stage.tiers.filter(t => t.u <= plan.star && value(t.d) > 0)
+    .reduce((b, t) => !b || value(t.d) >= value(b.d) ? t : b, null);
+  const farm = (stage, tier, n, kind) => {
+    const id = stage.n + tier.t, r = runs.get(id) || { stage, tier, kind, n: 0 };
+    r.n += n; runs.set(id, r);
+    Object.entries(tier.d).forEach(([k, v]) => add(got, k, v * n));
+  };
+
+  PLANNER.heroes[plan.hero].c.slice(plan.from - 1, plan.to - 1).forEach(c => Object.entries(c).forEach(([k, n]) => add(need, k, n)));
+  const exp = PLANNER.exp.slice(plan.lv0 - 1, plan.lv1 - 1).reduce((a, v) => a + v, 0);
+  add(need, GOLD, Math.floor(exp * PLANNER.expGold));
+
+  const gifts = plGifts();
+  if (plan.boss) PLANNER.boss.forEach(b => {
+    const keys = Object.keys(gifts).filter(k => b.tiers.some(t => t.d[k])).sort((x, y) => PLANNER.mats[y].r - PLANNER.mats[x].r);
+    keys.forEach(k => {   // 先刷稀有的，順便掉的低階星賜會抵掉後面的需求
+      const rest = gifts[k] - (got[k] || 0), tier = best(b, d => d[k] || 0);
+      if (rest > 0 && tier) farm(b, tier, Math.ceil(rest / tier.d[k]), "首領挑戰");
+    });
+  });
+  Object.entries(gifts).forEach(([k, n]) => {
+    const craft = Math.max(0, n - (got[k] || 0));
+    Object.entries(PLANNER.gifts[k]).forEach(([m, c]) => add(need, m, c * craft));
+  });
+
+  PLANNER.week.forEach((w, i) => {
+    const k = PL_WEEK_MAT[i], rest = need[k];
+    if (!rest) return;
+    const tier = best(w, d => d[k] || 0);
+    if (tier) farm(w, tier, Math.ceil(rest / tier.d[k]), "往厄殘影"); else locked.push(PLANNER.mats[k].n);
+  });
+
+  const expOf = d => Object.entries(PLANNER.crystal).reduce((a, [k, v]) => a + (d[k] || 0) * v, 0);
+  const sideExp = expOf(got), sideGold = got[GOLD] || 0, expRest = exp - sideExp;
+  if (expRest > 0) { const t = best(PLANNER.crys, expOf); farm(PLANNER.crys, t, Math.ceil(expRest / expOf(t.d)), "基礎材料"); }
+  const goldRest = need[GOLD] - sideGold;
+  if (goldRest > 0) { const t = best(PLANNER.gold, d => d[GOLD]); farm(PLANNER.gold, t, Math.ceil(goldRest / t.d[GOLD]), "基礎材料"); }
+
+  const list = [...runs.values()];
+  return { need, gifts, sideExp, sideGold, locked, runs: list,
+    stamina: list.reduce((a, r) => a + r.n * r.stage.sta, 0),
+    weekRuns: list.filter(r => r.kind === "往厄殘影").reduce((a, r) => a + r.n, 0) };
+}
+
+const plMat = (k, n) => `<div class="pl-mat">${plImg(k)}<span><strong>${PLANNER.mats[k].n}</strong><b>×${plFmt(n)}</b></span></div>`;
+
+function renderPlanResult(head, out) {
+  const c = plCalc();
+  const warn = [], req = PLANNER.lvreq[plan.to - 1], cap = PLANNER.starCap.find(([, lv]) => plan.lv1 <= lv);
+  if (plan.lv1 < req) warn.push(`臨階 ${ROMAN[plan.to]} 需要角色 Lv${req}，目標等級不夠。`);
+  if (cap[0] > plan.star) warn.push(`角色要升到 Lv${plan.lv1}，星識等級需要 ${cap[0]}。`);
+  if (c.locked.length) warn.push(`${c.locked.join("、")}：星識等級 ${PLANNER.week[0].tiers[0].u} 才能刷，沒有算進體力。`);
+  const giftKeys = Object.keys(c.gifts).sort((a, b) => PLANNER.mats[b].r - PLANNER.mats[a].r || a.localeCompare(b));
+  const weekKeys = PL_WEEK_MAT.filter(k => PLANNER.heroes[plan.hero].c.some(cost => cost[k]));
+  head.innerHTML = `
+    <div class="pl-warn">${warn.join("<br>")}</div>
+    <div class="pl-sum">${[["總體力", plFmt(c.stamina)], ["自然恢復約", plFmt(c.stamina / STAMINA_PER_DAY) + " 天"], ["往厄殘影", c.weekRuns + " 場"], ["尤尼總共要", plFmt(c.need[GOLD])]]
+      .map(([t, v]) => `<div class="pl-tile"><small>${t}</small><b>${v}</b></div>`).join("")}</div>`;
+  out.innerHTML = `
+    <div class="pl-cols">
+      <div><h3 class="cx-sec">體力花在哪裡</h3><p class="pl-note">${c.sideGold || c.sideExp
+        ? `已扣掉往厄殘影${plan.boss ? "、首領挑戰" : ""}順便掉的 ${plFmt(c.sideGold)} 尤尼、${plFmt(c.sideExp)} 經驗。` : "依星識等級選已解鎖、單場掉最多的那一階。"}</p>
+        <div class="pl-runs">${c.runs.slice().sort((a, b) => b.n * b.stage.sta - a.n * a.stage.sta).map(r => {
+      const sta = r.n * r.stage.sta;
+      return `<div class="pl-run"><div class="pl-run-top"><b>${r.stage.n} ${ROMAN[r.tier.t]}</b><small>${r.kind}・${r.n} 場 × ${r.stage.sta} 體力</small><em>${plFmt(sta)}</em></div>
+        <div class="pl-bar"><i style="width:${sta / c.stamina * 100}%"></i></div>
+        <div class="pl-drops">每場${Object.entries(r.tier.d).map(([k, v]) => `<span>${plImg(k)}×${v.toLocaleString()}</span>`).join("")}</div></div>`;
+    }).join("") || `<p class="pl-note">不用刷體力。</p>`}</div></div>
+      <div><h3 class="cx-sec">總共需要</h3>
+        <p class="pl-note">目前臨階的星賜當作還沒裝。升級每 1 點經驗花 ${PLANNER.expGold} 尤尼，已經算進去。元素微粒日常委託不會掉，不算進體力。</p>
+        <div class="pl-mats">${[GOLD, ...weekKeys, ...ELEM_PARTICLES].filter(k => c.need[k]).map(k => plMat(k, c.need[k])).join("")}</div></div>
+    </div>
+    <h3 class="cx-sec">要裝的星賜（臨階 ${ROMAN[plan.from]}${plan.from === plan.to ? "" : " ～ " + ROMAN[plan.to]}，共 ${(plan.to - plan.from + 1) * 5} 個）</h3>
+    <div class="pl-mats">${giftKeys.map(k => plMat(k, c.gifts[k])).join("")}</div>`;
+}
+
+function renderPlannerPage(list) {
+  const h = HEROES.find(x => x.id === plan.hero);
+  // 限定排最前（新的在前），其餘照編號
+  const slider = (name, keys, max) => `<div class="pl-row"><span>${name}</span><div class="pl-slide">${keys.map(k =>
+    `<input type="range" min="1" max="${max}" value="${plan[k]}" data-set="${k}" aria-label="${(keys.length === 1 ? "" : k === keys[0] ? "目前" : "目標") + name}" />`).join("")}</div><b></b></div>`;
+  list.innerHTML = `
+    <div class="cx-bar">${[5, 4].map(rarity => `<div class="pl-group r${rarity}"><b>${SOUL_RANK[rarity]}</b><div class="pl-heroes">${HEROES.filter(x => x.rarity === rarity).sort((a, b) => limitedRank(a) - limitedRank(b) || a.id - b.id).map(x =>
+      `<button class="pl-hero${x.id === plan.hero ? " active" : ""}" data-hero="${x.id}"><img src="assets/hero_card/${x.id}.webp" alt="" />${PLANNER.limited.includes(x.id) ? "<i>限定</i>" : ""}${x.name}</button>`).join("")}</div></div>`).join("")}</div>
+    <div class="pl-top"><div class="pl-pic"><img src="assets/hero_card/${h.id}.webp" alt="" /><b>${h.name}</b></div><div>
+    <div class="pl-set">
+      ${slider("臨階", ["from", "to"], 12)}${slider("星識等級", ["star"], 100)}
+      ${slider("等級", ["lv0", "lv1"], 100)}<div class="pl-row"><span>星賜</span><div class="pl-seg">
+        <button class="btn" data-boss="0">全部合成</button><button class="btn" data-boss="1">首領會掉的用刷的</button></div></div>
+    </div>
+    <div class="pl-head"></div></div></div>
+    <div class="pl-out"></div>`;
+  list.querySelectorAll("[data-hero]").forEach(b => { b.onclick = () => {
+    const pos = [...list.querySelectorAll(".pl-heroes")].map(x => x.scrollLeft);   // 手機角色列可左右滑，重畫後停在原位
+    plan.hero = +b.dataset.hero;
+    render();
+    list.querySelectorAll(".pl-heroes").forEach((x, i) => { x.scrollLeft = pos[i]; });
+  }; });
+  const showPlan = () => {
+    list.querySelectorAll(".pl-slide").forEach(box => {
+      const ends = [...box.children], pct = x => (x.value - 1) / (x.max - 1) * 100;
+      ends.forEach(x => { x.value = plan[x.dataset.set]; });
+      box.style.setProperty("--a", (ends.length > 1 ? pct(ends[0]) : 0) + "%");
+      box.style.setProperty("--b", pct(ends[ends.length - 1]) + "%");
+      const text = x => x.max === "12" ? ROMAN[x.value] : ends.length > 1 ? "Lv" + x.value : x.value;
+      box.nextElementSibling.textContent = ends.map(text).join(" → ");
+    });
+    list.querySelectorAll("[data-boss]").forEach(b => b.classList.toggle("active", (b.dataset.boss === "1") === plan.boss));
+    renderPlanResult(list.querySelector(".pl-head"), list.querySelector(".pl-out"));
+  };
+  const setPlan = (key, n) => {
+    plan[key] = n;
+    // 目前不能高於目標：另一頭被推著走
+    if (plan.from > plan.to) plan[key === "from" ? "to" : "from"] = n;
+    if (plan.lv0 > plan.lv1) plan[key === "lv0" ? "lv1" : "lv0"] = n;
+    showPlan();
+  };
+  list.querySelectorAll("[data-set]").forEach(x => { x.oninput = () => setPlan(x.dataset.set, +x.value); });
+  // 整條軌道都能按：抓最近的一頭，按住就跟著走（原生把手太小，按偏就拖不動）
+  list.querySelectorAll(".pl-slide").forEach(box => {
+    const ends = [...box.children], max = +ends[0].max;
+    let held;
+    const valueAt = e => {
+      const r = box.getBoundingClientRect(), pos = (e.clientX - r.left - PL_THUMB / 2) / (r.width - PL_THUMB);
+      return Math.round(Math.min(1, Math.max(0, pos)) * (max - 1)) + 1;
+    };
+    box.onpointerdown = e => {
+      const n = valueAt(e), low = ends[0], high = ends[ends.length - 1];
+      const toLow = Math.abs(low.value - n), toHigh = Math.abs(high.value - n);
+      // 兩頭疊在一起時：往左按或已經在最右端就抓左頭，否則抓右頭
+      held = toLow < toHigh || (toLow === toHigh && (n < +low.value || +low.value === max)) ? low : high;
+      box.setPointerCapture(e.pointerId);
+      setPlan(held.dataset.set, n);
+    };
+    box.onpointermove = e => { if (box.hasPointerCapture(e.pointerId)) setPlan(held.dataset.set, valueAt(e)); };
+  });
+  list.querySelectorAll("[data-boss]").forEach(b => { b.onclick = () => { plan.boss = b.dataset.boss === "1"; showPlan(); }; });
+  showPlan();
+  document.getElementById("stats").textContent = "";
+}
+
 function closeCxModal() {
   document.getElementById("kiboModal").classList.add("hidden");
   document.getElementById("kiboModalBox").classList.remove("cx-modal");
@@ -2716,13 +3072,8 @@ document.querySelectorAll("#pokedexFilters .btn").forEach(b => {
 });
 initPokedexElemFilters();
 document.getElementById("search").oninput = render;
-const urlTab = new URLSearchParams(location.search).get("tab");
-if (urlTab) {
-  const tb = document.querySelector(`.main-tab[data-section="${urlTab}"]`);
-  if (tb) tb.click();
-} else {
-  render();
-}
+const urlTab = new URLSearchParams(location.search).get("tab") || "start";
+document.querySelector(`.main-tab[data-section="${urlTab}"]`)?.click();
 (() => {
   const b = document.getElementById("toTop");
   // 只在「奇波圖鑑」「角色圖鑑」「靈子圖鑑」「裝備圖鑑」「角色配隊」顯示
@@ -2764,6 +3115,9 @@ with open(os.path.join(out_dir, "data", "heroes.json"), "r", encoding="utf-8") a
 
 with open(os.path.join(out_dir, "data", "souls.json"), "r", encoding="utf-8") as f:
     souls_data = json.load(f)
+
+with open(os.path.join(out_dir, "data", "planner.json"), "r", encoding="utf-8") as f:
+    planner_data = json.load(f)
 
 # ---- 明亮／黑夜模式 ----
 # 版面上寫死的顏色（約 430 處，含 JS 組出來的 inline style）在產生時換成 CSS 變數：
@@ -2912,6 +3266,7 @@ html_final = (
     .replace("__EQUIPMENT__", json.dumps(equipment_data, ensure_ascii=False))
     .replace("__HEROES__", json.dumps(heroes_data, ensure_ascii=False))
     .replace("__SOULS__", json.dumps(souls_data, ensure_ascii=False))
+    .replace("__PLANNER__", json.dumps(planner_data, ensure_ascii=False))
     .replace("__TEAM_GUIDES__", json.dumps(team_guides_data, ensure_ascii=False))
 )
 with open(out_html, "w", encoding="utf-8") as f:

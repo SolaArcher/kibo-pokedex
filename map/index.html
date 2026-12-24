@@ -78,6 +78,7 @@
   .mk[class*=" t-"]::after { content:''; position:absolute; left:-1px; bottom:-1px; width:11px; height:11px; border-radius:50%; border:1.5px solid #fff; box-shadow:0 1px 2px #000; }
   .mk.t-wood::after { background:#b9773a; } .mk.t-iron::after { background:#aab6c2; }
   .mk.t-gold::after { background:#f2c94c; } .mk.t-silver::after { background:#e3ecf5; } .mk.t-lock::after { background:#9b6cff; }
+  .mk.t-gem::after, .mk.t-memory::after { width:9px; height:9px; } .mk.t-gem::after { background:#f2c94c; } .mk.t-memory::after { background:#ff6fb5; }
   .mk .cnt { position:absolute; right:-8px; bottom:-6px; font:bold 11px/1 sans-serif; color:#fff; background:#c0392b; border-radius:8px; padding:2px 4px; box-shadow:0 0 0 1px #fff8; pointer-events:none; }
   .pop table.odds { border-collapse:collapse; font-size:11px; margin-top:4px; }
   .pop table.odds th, .pop table.odds td { border:1px solid #3a4656; padding:2px 4px; text-align:center; white-space:nowrap; }
@@ -114,13 +115,13 @@
       <label><input type="checkbox" id="showSmall" checked> 顯示小地名</label>
       <label><button id="resetDone" style="background:none;border:1px solid var(--line);color:var(--dim);border-radius:4px;cursor:pointer">清除所有完成標記</button></label>
     </div>
-    <div class="note">寶箱、烏咪等點擊後可「標記完成」，紀錄存在本機瀏覽器。<br>「未知氣息」是隨機出現的，設定表裡沒有固定位置，所以不標。</div>
+    <div class="note">寶箱、烏咪等點擊後可「標記完成」，紀錄存在本機瀏覽器。<br>探索挑戰的色點：黃＝獎勵有秘虹晶，粉紅＝獎勵有析光憶痕；點開可看完整獎勵。<br>「未知氣息」是隨機出現的，設定表裡沒有固定位置，所以不標。</div>
   </aside>
   <div id="map"><div id="coord"></div></div>
 </div>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="data.js?v=13"></script>
-<script src="data_101.js?v=5"></script>
+<script src="data.js?v=14"></script>
+<script src="data_101.js?v=6"></script>
 <script>
 const MAP_ID = new URLSearchParams(location.search).get('m') === '101' && window.ATLAS_101 ? '101' : '100';
 const A = MAP_ID === '101' ? window.ATLAS_101 : window.ATLAS;
@@ -200,7 +201,7 @@ function mkIcon(p, isDone) {
     return L.divIcon({ className: cls + ' bubble', iconSize: [w, h], iconAnchor: [Math.round(w / 2), Math.round(h * 0.94)],
       html: `<img class="bb" src="icons/tex_icon_mapnode_bg01.png" style="width:${w}px;height:${h}px"><img class="bi" src="${src.slice(7)}" style="width:${w}px;height:${h}px">${cnt}` });
   }
-  const tier = p[0] === 'rchest' ? ' t-silver' : p[0] === 'chest' ? (p[1].includes('金') ? ' t-gold' : p[1].includes('鐵') ? ' t-iron' : p[1].includes('木') ? ' t-wood' : ' t-lock') : '';
+  const tier = p[0] === 'rchest' ? ' t-silver' : p[0] === 'chest' ? (p[1].includes('金') ? ' t-gold' : p[1].includes('鐵') ? ' t-iron' : p[1].includes('木') ? ' t-wood' : ' t-lock') : p[8] ? ' t-' + p[8] : '';   // p[8]：探索挑戰的獎勵色點
   const gi = p[0][0] === 'g' && /^g\d/.test(p[0]) ? ' gi' : '';
   return L.divIcon({ className: cls + tier + gi, iconSize: [w, h], iconAnchor: [Math.round(w / 2), Math.round(h / 2)],
     html: `<img src="${src}" style="width:${w}px;height:${h}px">${cnt}` });
