@@ -1,0 +1,35 @@
+name: 更新官網最新消息
+
+on:
+  schedule:
+    - cron: "20 4,7,10,14 * * *"   # 台灣時間每天 12:20、15:20、18:20、22:20（官網多在 18:00 發消息）
+  workflow_dispatch:
+
+permissions:
+  contents: write   # 提交 data/news.json
+  pages: write      # 通知 GitHub Pages 重新發佈
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright==1.66.1
+      - run: python scripts/update_news.py
+        env:
+          NEWS_BROWSER: chrome
+      - name: 有新消息才提交並重新發佈
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/news.json
+          if git diff --cached --quiet; then echo "沒有新消息"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "更新官網最新消息"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
