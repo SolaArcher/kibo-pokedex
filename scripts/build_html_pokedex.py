@@ -141,6 +141,9 @@ html_template = """<!DOCTYPE html>
   body { margin: 0; font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
   .wrap { width: 96%; max-width: 1920px; margin: 0 auto; }
   h1 { margin: 0 0 6px; font-size: 26px; background: linear-gradient(90deg, #38bdf8, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  h1 b { display: block; margin-left: -.5em; font-size: 32px; line-height: 1.3; letter-spacing: .04em; }
+  h1 em { display: block; margin-bottom: 4px; font: 700 21px/1.3 Georgia, "Times New Roman", serif; letter-spacing: .02em; }
+  h1 span { display: block; font-size: 15px; line-height: 1.4; }
   .sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
   .top-bar { position: sticky; top: 0; z-index: 40; background: var(--bg); padding-top: 10px; margin-bottom: 18px; }
   .main-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
@@ -660,6 +663,7 @@ html_template = """<!DOCTYPE html>
   .cx-rar.r4 { background: #7e22ce; color: #f3e8ff; }
   .cx-rar.r3 { background: #1d4ed8; color: #dbeafe; }
   .cx-lim { position: absolute; top: 6px; left: 6px; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 6px; background: #dc2626; color: #fef2f2; }
+  .cx-elems ~ .cx-lim { left: auto; right: 6px; }
   .cx-group { grid-column: 1 / -1; font-size: 16px; font-weight: 800; padding-left: 10px; border-left: 4px solid var(--gold); margin-top: 6px; }
   .cx-info { padding: 8px 10px 10px; text-align: center; }
   .cx-name { font-weight: bold; font-size: 15px; }
@@ -839,7 +843,7 @@ html_template = """<!DOCTYPE html>
   <div class="hero-title"><b>《藍色星原：旅謠》</b><em lang="en">Azur Promilia</em><span>圖鑑與養成攻略</span></div>
 </div>
 <div class="wrap">
-  <h1>《藍色星原：旅謠》圖鑑與養成攻略</h1>
+  <h1><b>《藍色星原：旅謠》</b><em lang="en">Azur Promilia</em><span>圖鑑與養成攻略</span></h1>
 
   <!-- 分頁列＋奇波搜尋列：捲動時固定在畫面最上方，隨時可以換分頁 -->
   <div class="top-bar">
@@ -2613,7 +2617,8 @@ function cxSearch(cur, onInput) {
   return row;
 }
 
-const limitedRank = x => PLANNER.limited.includes(x.id) ? PLANNER.limited.indexOf(x.id) : PLANNER.limited.length;
+const isLimited = x => PLANNER.limited.includes(x.id);
+const limitedRank = x => isLimited(x) ? PLANNER.limited.indexOf(x.id) : PLANNER.limited.length;
 const heroPic = id => `assets/hero_card/${id}.webp`;
 const homeIcon = n => `assets/home/icon/tex_icon_hometalentitem_${n}.png`;
 // 首頁功能入口：分頁代號（互動地圖是連結）、說明、圖片、圖片排法
@@ -2683,7 +2688,8 @@ function renderHeroesPage(list) {
   list.appendChild(bar);
   const count = document.createElement("div"); count.className = "cx-count"; list.appendChild(count);
   const grid = document.createElement("div"); grid.className = "cx-grid"; list.appendChild(grid);
-  const sorted = HEROES.slice().sort((a, b) => b.rarity - a.rarity || a.id - b.id);
+  // 分組：限定 SSR → SSR → SR（每組從新的一行開始）
+  const sorted = HEROES.slice().sort((a, b) => b.rarity - a.rarity || limitedRank(a) - limitedRank(b) || a.id - b.id);
   function drawGrid() {
     const shown = sorted.filter(h =>
       (!heroFilter.rarity || h.rarity === heroFilter.rarity) &&
@@ -2692,12 +2698,21 @@ function renderHeroesPage(list) {
       (!heroFilter.q || h.name.includes(heroFilter.q)));
     count.textContent = `共 ${HEROES.length} 名角色，顯示 ${shown.length} 名`;
     grid.innerHTML = "";
+    let group = "";
     shown.forEach(h => {
+      const g = (isLimited(h) ? "限定 " : "") + SOUL_RANK[h.rarity];
+      if (g !== group) {
+        group = g;
+        const head = document.createElement("div");
+        head.className = "cx-group";
+        head.textContent = g;
+        grid.appendChild(head);
+      }
       const c = document.createElement("div");
       c.className = "cx-card r" + h.rarity;
       c.innerHTML = `
         <div class="cx-img"><img class="pic" src="assets/hero_card/${h.id}.webp" alt="${h.name}" loading="lazy" />
-          <div class="cx-elems">${h.elems.map(elemImg).join("")}</div></div>
+          <div class="cx-elems">${h.elems.map(elemImg).join("")}</div>${isLimited(h) ? '<span class="cx-lim">限定</span>' : ""}</div>
         <div class="cx-info"><div class="cx-name">${h.name}</div>
           <div class="cx-stars">${"★".repeat(h.rarity)}</div>
           <div class="cx-sub">${[h.prof, h.group].filter(Boolean).join("・")}</div></div>`;
@@ -2958,7 +2973,7 @@ function renderPlannerPage(list) {
     `<input type="range" min="1" max="${max}" value="${plan[k]}" data-set="${k}" aria-label="${(keys.length === 1 ? "" : k === keys[0] ? "目前" : "目標") + name}" />`).join("")}</div><b></b></div>`;
   list.innerHTML = `
     <div class="cx-bar">${[5, 4].map(rarity => `<div class="pl-group r${rarity}"><b>${SOUL_RANK[rarity]}</b><div class="pl-heroes">${HEROES.filter(x => x.rarity === rarity).sort((a, b) => limitedRank(a) - limitedRank(b) || a.id - b.id).map(x =>
-      `<button class="pl-hero${x.id === plan.hero ? " active" : ""}" data-hero="${x.id}"><img src="assets/hero_card/${x.id}.webp" alt="" />${PLANNER.limited.includes(x.id) ? "<i>限定</i>" : ""}${x.name}</button>`).join("")}</div></div>`).join("")}</div>
+      `<button class="pl-hero${x.id === plan.hero ? " active" : ""}" data-hero="${x.id}"><img src="assets/hero_card/${x.id}.webp" alt="" />${isLimited(x) ? "<i>限定</i>" : ""}${x.name}</button>`).join("")}</div></div>`).join("")}</div>
     <div class="pl-top"><div class="pl-pic"><img src="assets/hero_card/${h.id}.webp" alt="" /><b>${h.name}</b></div><div>
     <div class="pl-set">
       ${slider("臨階", ["from", "to"], 12)}${slider("星識等級", ["star"], 100)}
