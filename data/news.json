@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "id": "924754041387487232",
+   "title": "外掛違規行為處理情況及風險提醒公告",
+   "type": "公告",
+   "date": "2026-12-25",
+   "img": "https://l1-prod-plat-server-rgn1.jimi-global.com/websiteManagementRgn1/img/notice/644b951080062a66e6dbcfbfc0274fd4-1798191394734.png"
+  },
+  {
    "id": "924365897932607488",
    "title": "裝扮介紹 |夏兒·星夜巡禮",
    "type": "活動",
@@ -27,13 +34,6 @@
    "type": "活動",
    "date": "2026-12-19",
    "img": "https://l1-prod-plat-server-rgn1.jimi-global.com/websiteManagementRgn1/img/activity/b4ead378ffe203981cc5c28f1d764fe3-1797591767561.png"
-  },
-  {
-   "id": "911726725929504768",
-   "title": "限時優惠禮包",
-   "type": "活動",
-   "date": "2026-12-19",
-   "img": "https://l1-prod-plat-server-rgn1.jimi-global.com/websiteManagementRgn1/img/activity/d6d45918e654a98e4d9c96ff02a202ed-1797658716913.png"
   }
  ]
 }
