@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "id": "925085475369259008",
+   "title": "星原旅札 | 鏡花洲",
+   "type": "新聞",
+   "date": "2026-12-27",
+   "img": "https://l1-prod-plat-server-rgn1.jimi-global.com/websiteManagementRgn1/img/news/6454d9ec325ad55cc5c96a9854da5ded-1798270377626.png"
+  },
+  {
    "id": "924754041387487232",
    "title": "外掛違規行為處理情況及風險提醒公告",
    "type": "公告",
@@ -27,13 +34,6 @@
    "type": "活動",
    "date": "2026-12-20",
    "img": "https://l1-prod-plat-server-rgn1.jimi-global.com/websiteManagementRgn1/img/activity/606c858698fd02763aef43dcc6b3b42c-1797591701036.png"
-  },
-  {
-   "id": "912033766833262592",
-   "title": "奇波裝扮 | 怯影之翼·寒夜冰晶",
-   "type": "活動",
-   "date": "2026-12-19",
-   "img": "https://l1-prod-plat-server-rgn1.jimi-global.com/websiteManagementRgn1/img/activity/b4ead378ffe203981cc5c28f1d764fe3-1797591767561.png"
   }
  ]
 }
