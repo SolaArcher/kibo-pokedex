@@ -693,7 +693,7 @@ html_template = """<!DOCTYPE html>
   .cx-sk-tab.active { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); background: rgba(245,158,11,0.12); }
   .cx-lv { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
   .cx-lv > span { font-weight: 800; font-size: 13.5px; margin-right: 4px; }
-  .cx-lv .btn { min-width: 40px; padding: 3px 0; justify-content: center; font-size: 13px; }
+  .cx-lv .btn { min-width: 40px; padding: 3px 5px; justify-content: center; font-size: 13px; }
   .cx-lv .btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
   .cx-soul-lv input[type=range] { flex: 1 1 160px; accent-color: var(--gold); }
   .cx-soul-lv b { min-width: 56px; text-align: right; color: var(--gold); }
@@ -714,6 +714,7 @@ html_template = """<!DOCTYPE html>
   .cx-stat-tbl th { color: var(--muted); font-size: 12.5px; font-weight: 700; }
   .cx-stat-tbl td.n { font-weight: 800; text-align: right; }
   .cx-stat-tbl th.n { text-align: right; }
+  .cx-stat-note { color: var(--muted); font-size: 13px; line-height: 1.7; }
   .cx-star-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
   .cx-star-btns .btn.active { background: var(--gold); color: var(--bg); border-color: var(--gold); }
   @media (max-width: 600px) { .cx-head-img { width: 100%; max-width: 140px; margin: 0 auto; } .cx-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); } }
@@ -894,6 +895,7 @@ const HOME_GUIDE = __HOME_GUIDE__;
 const KIBO_SKILLS = __KIBO_SKILLS__;
 const EQUIPMENT = __EQUIPMENT__;
 const HEROES = __HEROES__;
+const HERO_STATS = __HERO_STATS__;
 const SOULS = __SOULS__;
 const PLANNER = __PLANNER__;
 // 最高同調星數：取 maxStar、starSteps 與詞條解鎖星數的最大值，之後出現更高星的配置也能完整顯示
@@ -1530,8 +1532,8 @@ function openAltCompareModal(teamObj, nodeIdx) {
 
 // ===== 整組陣容切換（每個陣容都有獨立、已核對的資料）=====
 let teamVariantSel = {};
-let teamHeroLv = 90;
-const TEAM_LV_INFO = { 60: "星識 30 以上｜臨階 V", 70: "星識 40 以上｜臨階 VI", 80: "星識 50 以上｜臨階 VII", 90: "星識 60 以上｜臨階 VIII" };
+let teamHeroLv = 100;
+const TEAM_LV_INFO = { 60: "星識 30 以上｜臨階 V", 70: "星識 40 以上｜臨階 VI", 80: "星識 50 以上｜臨階 VII", 90: "星識 60 以上｜臨階 VIII", 100: "星識 70 以上｜臨階 XII" };
 function tvLv(v) { return (v && v.byLv && v.byLv[teamHeroLv]) ? Object.assign({}, v, v.byLv[teamHeroLv]) : v; }
 
 function tmNodeHtml(nd) {
@@ -1724,7 +1726,7 @@ function renderTeamsPage(list) {
   lvBar.className = "tm-lv-bar";
   lvBar.innerHTML = `
     <span class="tm-lv-lbl">角色等級</span>
-    ${[60, 70, 80, 90].map(lv => `<button class="btn${teamHeroLv === lv ? " active" : ""}" data-tm-lv="${lv}">Lv${lv}</button>`).join("")}
+    ${[60, 70, 80, 90, 100].map(lv => `<button class="btn${teamHeroLv === lv ? " active" : ""}" data-tm-lv="${lv}">Lv${lv}</button>`).join("")}
     <span class="tm-lv-desc">${TEAM_LV_INFO[teamHeroLv]}｜星賜全裝｜倍率旁標示技能等級</span>`;
   lvBar.querySelectorAll("[data-tm-lv]").forEach(b => {
     b.onclick = () => { teamHeroLv = parseInt(b.dataset.tmLv, 10); render(); };
@@ -2724,14 +2726,26 @@ function renderHeroesPage(list) {
   document.getElementById("stats").textContent = "";
 }
 
-let heroSkillLv = 10;
+let heroSkillLv = 11;   // Lv100、臨階 XII、星賜全裝時的技能等級
+let heroStatLv = 100;
 function openHeroModal(h) {
   const modal = document.getElementById("kiboModal");
   const box = document.getElementById("kiboModalBox");
   box.classList.add("cx-modal");
   const img = h.full ? `assets/hero_full/${h.id}.webp` : `assets/hero_card/${h.id}.webp`;
-  let tab = 0;
+  let tab = -1;   // -1＝角色數值，其餘為 h.skills 的索引
+  const drawStats = () => {
+    const byLv = HERO_STATS[h.id], st = byLv[heroStatLv];
+    box.querySelector("#cxSkill").innerHTML = `
+      <div class="cx-lv"><span>角色等級</span>${Object.keys(byLv).map(lv => `<button class="btn${+lv === heroStatLv ? " active" : ""}" data-herolv="${lv}">Lv${lv}</button>`).join("")}</div>
+      <table class="cx-stat-tbl"><thead><tr><th>屬性</th><th class="n">等級基礎</th><th class="n">臨階 ${ROMAN[st.linjie]}＋星賜全裝</th><th class="n">合計</th></tr></thead>
+        <tbody>${Object.entries(st.base).map(([k, v]) => `<tr><td>${k}</td><td class="n">${v}</td><td class="n">+${st.attrs[k] || 0}</td><td class="n">${v + (st.attrs[k] || 0)}</td></tr>`).join("")}</tbody></table>
+      <div class="cx-stat-note">技能等級：${st.skills.map(([k, v]) => `${k} Lv${v}`).join("｜")}<br>不含裝備、靈子、奇波、定弦與好感加成</div>`;
+    box.querySelectorAll("#cxSkill [data-herolv]").forEach(b => b.onclick = () => { heroStatLv = +b.dataset.herolv; drawStats(); });
+  };
   const drawSkill = () => {
+    box.querySelectorAll(".cx-sk-tab").forEach(b => b.classList.toggle("active", +b.dataset.tab === tab));
+    if (tab < 0) { drawStats(); return; }
     const sk = h.skills[tab];
     const multi = sk.vals.length > 1;
     const lv = multi ? Math.min(heroSkillLv, sk.vals.length) : 1;
@@ -2744,7 +2758,6 @@ function openHeroModal(h) {
         ${sk.flavor ? `<div class="cx-flavor">✦ ${sk.flavor}</div>` : ""}
       </div>`;
     box.querySelectorAll("#cxSkill [data-lv]").forEach(b => b.onclick = () => { heroSkillLv = +b.dataset.lv; drawSkill(); });
-    box.querySelectorAll(".cx-sk-tab").forEach((b, i) => b.classList.toggle("active", i === tab));
   };
   const grades = h.grades.map((g, i) => `<div class="cx-grade"><div class="no">${i + 1}</div><div><div class="t">${g.title}</div><div class="d">${g.text}</div></div></div>`).join("");
   box.innerHTML = `
@@ -2759,7 +2772,7 @@ function openHeroModal(h) {
             ${h.group ? `<div class="cx-fact"><div class="k">陣營</div><div class="v">${h.group}</div></div>` : ""}
             ${h.birthday ? `<div class="cx-fact"><div class="k">生日</div><div class="v">${h.birthday}</div></div>` : ""}
           </div>
-          <div class="cx-sk-tabs">${h.skills.map((sk, i) => `<button class="cx-sk-tab" data-tab="${i}"><small>${sk.type}</small><b>${sk.name}</b></button>`).join("")}</div>
+          <div class="cx-sk-tabs"><button class="cx-sk-tab" data-tab="-1"><small>數值</small><b>角色數值</b></button>${h.skills.map((sk, i) => `<button class="cx-sk-tab" data-tab="${i}"><small>${sk.type}</small><b>${sk.name}</b></button>`).join("")}</div>
           <div id="cxSkill"></div>
         </div>
       </div>
@@ -3128,6 +3141,14 @@ with open(os.path.join(out_dir, "data", "team_guides.json"), "r", encoding="utf-
 with open(os.path.join(out_dir, "data", "heroes.json"), "r", encoding="utf-8") as f:
     heroes_data = json.load(f)
 
+# 角色數值：各等級的基礎屬性、臨階＋星賜加成與技能等級
+with open(os.path.join(out_dir, "data", "level_gates.json"), "r", encoding="utf-8") as f:
+    hero_stats = {
+        hid: {lv: {"linjie": v["linjie"], "base": v["base"], "attrs": v["attrs"],
+                   "skills": [[s["slot"], s["level"]] for s in v["skills"]]}
+              for lv, v in h["byLevel"].items()}
+        for hid, h in json.load(f)["heroes"].items()}
+
 with open(os.path.join(out_dir, "data", "souls.json"), "r", encoding="utf-8") as f:
     souls_data = json.load(f)
 
@@ -3280,6 +3301,7 @@ html_final = (
     .replace("__KIBO_SKILLS__", json.dumps(kibo_skills, ensure_ascii=False))
     .replace("__EQUIPMENT__", json.dumps(equipment_data, ensure_ascii=False))
     .replace("__HEROES__", json.dumps(heroes_data, ensure_ascii=False))
+    .replace("__HERO_STATS__", json.dumps(hero_stats, ensure_ascii=False))
     .replace("__SOULS__", json.dumps(souls_data, ensure_ascii=False))
     .replace("__PLANNER__", json.dumps(planner_data, ensure_ascii=False))
     .replace("__TEAM_GUIDES__", json.dumps(team_guides_data, ensure_ascii=False))
