@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "id": "926231558296309760",
+   "title": "項目組來信",
+   "type": "公告",
+   "date": "2026-12-29",
+   "img": "https://l1-prod-plat-server-rgn1.jimi-global.com/websiteManagementRgn1/img/notice/8e9dd6be339af01c5c8629e6fe73fbc2-1798543726775.png"
+  },
+  {
    "id": "925085475369259008",
    "title": "星原旅札 | 鏡花洲",
    "type": "新聞",
@@ -27,13 +34,6 @@
    "type": "活動",
    "date": "2026-12-23",
    "img": "https://l1-prod-plat-server-rgn1.jimi-global.com/websiteManagementRgn1/img/activity/984655242da9210904111a5b8dd578c4-1797998128901.png"
-  },
-  {
-   "id": "922238489897078784",
-   "title": "奇波裝扮 | 絨心布里尼·歡樂贈禮",
-   "type": "活動",
-   "date": "2026-12-20",
-   "img": "https://l1-prod-plat-server-rgn1.jimi-global.com/websiteManagementRgn1/img/activity/606c858698fd02763aef43dcc6b3b42c-1797591701036.png"
   }
  ]
 }
