@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "id": "926908404398690304",
+   "title": "1.1版本更新維護公告",
+   "type": "公告",
+   "date": "2026-12-31",
+   "img": "https://l1-prod-plat-server-rgn1.jimi-global.com/websiteManagementRgn1/img/notice/1535cfbbd4ae1c8e9c0bb2c9a4766623-1798704899425.png"
+  },
+  {
    "id": "926231558296309760",
    "title": "項目組來信",
    "type": "公告",
@@ -27,13 +34,6 @@
    "type": "活動",
    "date": "2026-12-24",
    "img": "https://l1-prod-plat-server-rgn1.jimi-global.com/websiteManagementRgn1/img/activity/d0d96d4acef820aa778dbab945a1543b-1798098920935.png"
-  },
-  {
-   "id": "923943172902621184",
-   "title": "今天坐點啥·星誕特輯 | 「鈴與願馳」",
-   "type": "活動",
-   "date": "2026-12-23",
-   "img": "https://l1-prod-plat-server-rgn1.jimi-global.com/websiteManagementRgn1/img/activity/984655242da9210904111a5b8dd578c4-1797998128901.png"
   }
  ]
 }
