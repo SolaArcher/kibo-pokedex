@@ -1,6 +1,13 @@
 {
  "items": [
   {
+   "id": "926982499190575104",
+   "title": "1.1版本預先下載公告",
+   "type": "公告",
+   "date": "2027-01-01",
+   "img": "https://l1-prod-plat-server-rgn1.jimi-global.com/websiteManagementRgn1/img/notice/28a4bfa33929d58fc44aa95d35d9f196-1798722765241.png"
+  },
+  {
    "id": "926908404398690304",
    "title": "1.1版本更新維護公告",
    "type": "公告",
@@ -27,13 +34,6 @@
    "type": "公告",
    "date": "2026-12-25",
    "img": "https://l1-prod-plat-server-rgn1.jimi-global.com/websiteManagementRgn1/img/notice/644b951080062a66e6dbcfbfc0274fd4-1798191394734.png"
-  },
-  {
-   "id": "924365897932607488",
-   "title": "裝扮介紹 |夏兒·星夜巡禮",
-   "type": "活動",
-   "date": "2026-12-24",
-   "img": "https://l1-prod-plat-server-rgn1.jimi-global.com/websiteManagementRgn1/img/activity/d0d96d4acef820aa778dbab945a1543b-1798098920935.png"
   }
  ]
 }
